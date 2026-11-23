@@ -1,5 +1,5 @@
 {
-    "last_updated": "2026-11-20T09:48:38Z",
+    "last_updated": "2026-11-23T10:27:48Z",
     "categories": {
         "1": "tool",
         "2": "fun",
@@ -521,7 +521,7 @@
         },
         "QvQChat": {
             "package": "ErisPulse-QvQChat",
-            "version": "4.7.4",
+            "version": "4.8.0",
             "author": "wsu2059q",
             "description": "一个基于多AI协同的智能对话模块，让AI像真人一样自然参与聊天",
             "min_sdk_version": "2.3.0",
