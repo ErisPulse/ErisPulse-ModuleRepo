@@ -11,6 +11,7 @@ payload 形态：
 
 import json
 import os
+import re
 import sys
 from datetime import datetime, timezone
 
@@ -116,6 +117,17 @@ def apply_item(packages, item):
             module_info['logo'] = logo_val
         else:
             module_info.pop('logo', None)
+
+    # 平台托管域名：仅接受 plugin-*.erisdev.com 的 https 地址；空字符串 = 移除。
+    # 由工作台在域名验证通过 / 下线时下发
+    if 'erisdev_site' in edit_data:
+        site_val = str(edit_data['erisdev_site'] or '')
+        if site_val:
+            if not re.fullmatch(r'https://plugin-[a-z0-9-]+\.erisdev\.com', site_val):
+                return False, f"Invalid erisdev_site for '{module_name}': {site_val[:60]!r}"
+            module_info['erisdev_site'] = site_val
+        else:
+            module_info.pop('erisdev_site', None)
 
     # 验证状态：仅显式提交时改动。true/false 都显式落盘——
     # 字段缺失视为隐式已验证（legacy 模块），显式 false 才是未验证

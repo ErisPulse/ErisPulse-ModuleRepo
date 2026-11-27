@@ -62,6 +62,7 @@ ENTRY_FIELD_ORDER = (
     "description",
     "min_sdk_version",
     "repository",
+    "erisdev_site",
     "official",
     "verified",
     "featured",
