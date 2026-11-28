@@ -1,5 +1,5 @@
 {
-    "last_updated": "2026-11-27T16:49:10Z",
+    "last_updated": "2026-11-28T08:11:18Z",
     "categories": {
         "1": "tool",
         "2": "fun",
@@ -35,15 +35,16 @@
             "version": "2.1.3",
             "author": "wsu2059q",
             "description": "为统一的命令系统提供一个help命令，用来在平台查看现有命令",
-            "min_sdk_version": "2.2.0",
             "repository": "https://github.com/wsu2059q/ErisPulse-HelpModule",
             "official": false,
+            "verified": false,
             "featured": true,
             "category": 1,
             "tags": [
                 "帮助",
                 "命令"
             ],
+            "submitted_by_uid": "[\"github:186432158\",\"wb:u_7f47e2cfb92d\"]",
             "submitted_at": "2026-01-25T12:57:42Z"
         },
         "HelpNext": {
