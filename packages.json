@@ -1,5 +1,5 @@
 {
-    "last_updated": "2026-11-28T08:11:18Z",
+    "last_updated": "2026-11-28T08:11:42Z",
     "categories": {
         "1": "tool",
         "2": "fun",
@@ -37,7 +37,7 @@
             "description": "为统一的命令系统提供一个help命令，用来在平台查看现有命令",
             "repository": "https://github.com/wsu2059q/ErisPulse-HelpModule",
             "official": false,
-            "verified": false,
+            "verified": true,
             "featured": true,
             "category": 1,
             "tags": [
