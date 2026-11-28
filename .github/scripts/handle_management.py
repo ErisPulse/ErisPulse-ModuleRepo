@@ -34,11 +34,14 @@ def apply_item(packages, item):
     action = item.get('action')
     module_name = item.get('name')
     module_type = item.get('type', 'module')
-    # 归属身份：uids（工作台传用户全部身份：github:<id> / wb:<uid> …），兼容旧的单 uid；
-    # staff=1 表示管理员操作（工作台端已做角色校验），跳过所有权校验直接放行
-    uids = item.get('uids') or ([item['uid']] if item.get('uid') else [])
-    if isinstance(uids, str):
-        uids = [uids]
+    # 归属身份：uids（工作台传用户全部身份：github:<id> / wb:<uid> …），为 JSON 数组字符串；
+    # 兼容旧的单 uid 字符串。staff=1 表示管理员或系统操作，跳过所有权校验直接放行
+    uids_raw = item.get('uids') or ([item['uid']] if item.get('uid') else [])
+    if isinstance(uids_raw, str):
+        parsed = parse_json_field(uids_raw, None)
+        uids = parsed if isinstance(parsed, list) else [uids_raw]
+    else:
+        uids = uids_raw
     staff = bool(item.get('staff'))
 
     if not action or not module_name:
@@ -68,6 +71,13 @@ def apply_item(packages, item):
     edit_data = parse_json_field(item.get('edit_data', '{}'), {})
     if not isinstance(edit_data, dict):
         edit_data = {}
+
+    # 受控字段：仅管理员或系统操作可写。非管理员请求携带时整条拒绝
+    STAFF_ONLY_FIELDS = ('verified', 'erisdev_site', 'submitter')
+    if not staff:
+        blocked = [field for field in STAFF_ONLY_FIELDS if field in edit_data]
+        if blocked:
+            return False, f"Fields {blocked} require staff privilege for '{module_name}'"
 
     submitter_info = parse_json_field(edit_data.get('submitter', '{}'), {})
     if not isinstance(submitter_info, dict):
@@ -101,10 +111,13 @@ def apply_item(packages, item):
     if category_id is not None:
         module_info['category'] = category_id
 
-    if edit_data.get('min_sdk_version'):
-        module_info['min_sdk_version'] = edit_data['min_sdk_version']
-    elif 'min_sdk_version' in module_info:
-        del module_info['min_sdk_version']
+    # 最低 SDK 版本：显式提供才改动，未提交视为不改动
+    if 'min_sdk_version' in edit_data:
+        min_sdk = str(edit_data['min_sdk_version'] or '').strip()
+        if min_sdk:
+            module_info['min_sdk_version'] = min_sdk
+        else:
+            module_info.pop('min_sdk_version', None)
 
     # logo：https URL 或 data:image URL（≤100KB）；空字符串 = 移除
     if 'logo' in edit_data:
