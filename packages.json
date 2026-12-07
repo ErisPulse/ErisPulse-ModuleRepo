@@ -1,5 +1,5 @@
 {
-    "last_updated": "2026-12-05T10:21:34Z",
+    "last_updated": "2026-12-07T11:09:37Z",
     "categories": {
         "1": "tool",
         "2": "fun",
@@ -523,7 +523,7 @@
         },
         "QvQChat": {
             "package": "ErisPulse-QvQChat",
-            "version": "4.8.6",
+            "version": "4.8.7",
             "author": "wsu2059q",
             "description": "一个基于多AI协同的智能对话模块，让AI像真人一样自然参与聊天",
             "min_sdk_version": "2.3.0",
@@ -889,7 +889,7 @@
         },
         "Matrix": {
             "package": "ErisPulse-MatrixAdapter",
-            "version": "4.6.1",
+            "version": "4.6.2",
             "author": "wsu2059",
             "description": "ErisPulse Matrix adapter — decentralized chat via long-polling sync | ErisPulse Matrix 适配器 — 去中心化协议，Long Polling 同步",
             "min_sdk_version": "2.7.0",
