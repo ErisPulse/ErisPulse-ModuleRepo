@@ -1,5 +1,5 @@
 {
-    "last_updated": "2026-12-07T11:09:37Z",
+    "last_updated": "2026-12-07T16:10:35Z",
     "categories": {
         "1": "tool",
         "2": "fun",
@@ -727,6 +727,7 @@
             "author": "wsu2059q",
             "description": "通用语音合成模块：OpenAI 兼容接口（默认 SiliconFlow CosyVoice2），合成、直接发语音与音色克隆",
             "repository": "https://github.com/wsu2059q/ErisPulse-TTS",
+            "erisdev_site": "https://plugin-tts.erisdev.com",
             "official": false,
             "verified": true,
             "category": 5,
