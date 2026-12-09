@@ -1,5 +1,5 @@
 {
-    "last_updated": "2026-12-08T12:56:23Z",
+    "last_updated": "2026-12-09T14:27:16Z",
     "categories": {
         "1": "tool",
         "2": "fun",
@@ -12,7 +12,7 @@
     "modules": {
         "Dashboard": {
             "package": "ErisPulse-Dashboard",
-            "version": "2.9.3",
+            "version": "2.10.2",
             "author": "ErisPulse",
             "description": "Web admin panel — system monitor, module management, config editor & event stream | Web 管理面板 — 系统监控、模块管理、配置编辑、事件流查看",
             "min_sdk_version": "2.4.0",
@@ -830,7 +830,7 @@
         },
         "Discord": {
             "package": "ErisPulse-DiscordAdapter",
-            "version": "4.4.3",
+            "version": "4.4.4",
             "author": "ErisPulse",
             "description": "ErisPulse Discord adapter — Gateway WS + REST API v10 | ErisPulse Discord 适配器 — Gateway WebSocket + REST API v10",
             "min_sdk_version": "2.7.0",
@@ -860,7 +860,7 @@
         },
         "Ideaura": {
             "package": "ErisPulse-Ideaura",
-            "version": "4.3.2",
+            "version": "4.3.4",
             "author": "ErisPulse",
             "description": "ErisPulse Ideaura (Allons) adapter — multi-scenario chat platform | ErisPulse 花枫咖啡馆(Allons)适配器 — 多场景聊天平台",
             "min_sdk_version": "2.7.0",
@@ -875,7 +875,7 @@
         },
         "Kook": {
             "package": "ErisPulse-KookAdapter",
-            "version": "4.3.3",
+            "version": "4.3.6",
             "author": "ShanFish",
             "description": "ErisPulse Kook adapter — messages, KMarkdown & cards | ErisPulse Kook 适配器 — 消息收发，KMarkdown / 卡片",
             "min_sdk_version": "2.7.0",
@@ -905,7 +905,7 @@
         },
         "Minecraft": {
             "package": "ErisPulse-MinecraftAdapter",
-            "version": "0.1.2",
+            "version": "0.1.3",
             "author": "ErisPulse",
             "description": "Minecraft 服务器适配器：RCON 命令执行，日志 tail 解析聊天与进出服事件",
             "min_sdk_version": "2.7.0",
@@ -946,7 +946,7 @@
         },
         "OneBot12": {
             "package": "ErisPulse-OneBot12Adapter",
-            "version": "4.6.2",
+            "version": "4.6.3",
             "author": "wsu2059q",
             "description": "ErisPulse OneBot12 adapter — baseline protocol, multi-account & dual-mode | ErisPulse OneBot12 适配器 — 基线协议，多账户 / Server·Client 双模式",
             "min_sdk_version": "2.7.0",
@@ -961,7 +961,7 @@
         },
         "Oopz": {
             "package": "ErisPulse-OopzAdapter",
-            "version": "0.1.0",
+            "version": "0.1.3",
             "author": "wsu2059q",
             "description": "Oopz 用户账号接入适配器：WebSocket 收发频道/私信消息，支持好友申请审批与域/频道管理（非官方接口）",
             "min_sdk_version": "2.7.0",
@@ -983,7 +983,7 @@
         },
         "QQBot": {
             "package": "ErisPulse-QQBotAdapter",
-            "version": "5.3.3",
+            "version": "5.3.5",
             "author": "wsu2059",
             "description": "ErisPulse QQ Official Bot adapter — groups, DMs & channels | ErisPulse QQ 官方机器人适配器 — 群聊 / 私聊 / 频道",
             "min_sdk_version": "2.7.0",
@@ -1128,7 +1128,7 @@
         },
         "Yunhu": {
             "package": "ErisPulse-YunhuAdapter",
-            "version": "4.6.3",
+            "version": "4.6.4",
             "author": "wsu2059q",
             "description": "ErisPulse Yunhu adapter — enterprise IM over WebSocket/Webhook | ErisPulse 云湖适配器 — 企业 IM，WebSocket / Webhook 双模式",
             "min_sdk_version": "2.7.0",
