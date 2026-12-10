@@ -1,5 +1,5 @@
 {
-    "last_updated": "2026-12-10T14:19:13Z",
+    "last_updated": "2026-12-10T16:33:18Z",
     "categories": {
         "1": "tool",
         "2": "fun",
@@ -860,7 +860,7 @@
         },
         "Ideaura": {
             "package": "ErisPulse-Ideaura",
-            "version": "4.3.4",
+            "version": "4.3.5",
             "author": "ErisPulse",
             "description": "ErisPulse Ideaura (Allons) adapter — multi-scenario chat platform | ErisPulse 花枫咖啡馆(Allons)适配器 — 多场景聊天平台",
             "min_sdk_version": "2.7.0",
@@ -875,7 +875,7 @@
         },
         "Kook": {
             "package": "ErisPulse-KookAdapter",
-            "version": "4.3.6",
+            "version": "4.3.7",
             "author": "ShanFish",
             "description": "ErisPulse Kook adapter — messages, KMarkdown & cards | ErisPulse Kook 适配器 — 消息收发，KMarkdown / 卡片",
             "min_sdk_version": "2.7.0",
