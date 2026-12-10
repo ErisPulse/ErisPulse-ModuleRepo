@@ -1,5 +1,5 @@
 {
-    "last_updated": "2026-12-09T14:27:16Z",
+    "last_updated": "2026-12-10T14:19:13Z",
     "categories": {
         "1": "tool",
         "2": "fun",
@@ -1157,5 +1157,50 @@
             ],
             "submitted_at": "2026-02-14T18:05:15Z"
         }
-    }
+    },
+    "drivers": {
+        "MySQL": {
+            "package": "ErisPulse-Storage-MySQL",
+            "version": "0.1.2",
+            "author": "ErisPulse",
+            "description": "MySQL / MariaDB storage driver — async-native, fail-soft, drop-in via config | MySQL / MariaDB 存储驱动——异步原生、故障软降级、改配置即用",
+            "min_sdk_version": "2.12.1",
+            "repository": "https://github.com/ErisPulse/ErisPulse-Storage-MySQL",
+            "official": true,
+            "verified": true,
+            "category": 1,
+            "tags": [
+                "存储",
+                "驱动",
+                "mysql"
+            ],
+            "i18n": [
+                "en",
+                "zh"
+            ],
+            "submitted_at": "2026-12-10T14:19:13Z"
+        },
+        "PostgreSQL": {
+            "package": "ErisPulse-Storage-Postgres",
+            "version": "0.1.2",
+            "author": "ErisPulse",
+            "description": "PostgreSQL storage driver — async-native, fail-soft, drop-in via config | PostgreSQL 存储驱动——异步原生、故障软降级、改配置即用",
+            "min_sdk_version": "2.12.1",
+            "repository": "https://github.com/ErisPulse/ErisPulse-Storage-Postgres",
+            "official": true,
+            "verified": true,
+            "category": 1,
+            "tags": [
+                "存储",
+                "驱动",
+                "postgres"
+            ],
+            "i18n": [
+                "en",
+                "zh"
+            ],
+            "submitted_at": "2026-12-10T14:19:13Z"
+        }
+    },
+    "clis": {}
 }
