@@ -1,5 +1,4 @@
 #!/usr/bin/env python3
-# -*- coding: utf-8 -*-
 
 """
 🌟 艾莉丝的版本探知魔法阵 ~
@@ -7,11 +6,11 @@
 """
 
 import json
-import requests
 import os
-from datetime import datetime, timezone
 import re
+from datetime import UTC, datetime
 
+import requests
 from packages_lib import write_packages
 
 # 魔法咒语准备
@@ -29,7 +28,7 @@ def get_latest_pypi_version(package_name):
             version = data['info']['version']
             print(f"找到了 {package_name} 的最新版本: {version}")
             return version
-    except Exception as e:
+    except Exception as e:  # noqa: BLE001
         print(f"💢 探查 {package_name} 的 PyPI 版本时遇到了障碍: {e}")
     return None
 
@@ -47,7 +46,7 @@ def get_latest_github_release(repo_url):
                 version = data['tag_name'].lstrip('v')  # 移除可能的 'v' 前缀
                 print(f"✨ 找到了 {owner_repo} 的最新发布版本: {version}")
                 return version
-    except Exception as e:
+    except Exception as e:  # noqa: BLE001
         print(f"💢 探查 {repo_url} 的 GitHub 版本时遇到了障碍: {e}")
     return None
 
@@ -59,7 +58,7 @@ def is_version_newer(new_version, old_version):
             return tuple(map(int, (v.split('.'))))
         
         return version_to_tuple(new_version) > version_to_tuple(old_version)
-    except Exception:
+    except Exception:  # noqa: BLE001
         # 如果无法解析，保守地认为需要更新
         return new_version != old_version
 
@@ -71,13 +70,13 @@ def update_packages():
         with open('packages.json', 'r', encoding='utf-8') as f:
             packages = json.load(f)
         print("成功打开了 packages.json 魔法书!")
-    except Exception as e:
+    except Exception as e:  # noqa: BLE001
         print(f"无法打开 packages.json 魔法书: {e}")
         return
     
     updated_count = 0
     
-    for category in ['modules', 'adapters']:
+    for category in ['modules', 'adapters', 'drivers', 'clis']:
         if category in packages:
             print(f"开始探查 {category} 分类...")
             for name, info in packages[category].items():
@@ -102,11 +101,11 @@ def update_packages():
                     else:
                         print(f"✨ {name} 已经是最新版本啦~")
                         
-                except Exception as e:
+                except Exception as e:  # noqa: BLE001
                     print(f"处理 {name} 时遇到了意外: {e}")
     
     if updated_count > 0:
-        current_time = datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
+        current_time = datetime.now(UTC).strftime('%Y-%m-%dT%H:%M:%SZ')
         packages['last_updated'] = current_time
         print(f"更新时间戳: {current_time}")
         print("艾莉丝的版本探知魔法大成功!")
