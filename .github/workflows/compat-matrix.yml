@@ -30,7 +30,7 @@ jobs:
       packages: ${{ steps.detect.outputs.packages }}
       full: ${{ steps.detect.outputs.full }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Detect changes
         id: detect
@@ -59,7 +59,7 @@ jobs:
       matrix:
         package: ${{ fromJson(needs.detect.outputs.packages) }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - uses: astral-sh/setup-uv@v5
         with:
@@ -95,7 +95,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           ref: 2x
 
