@@ -62,6 +62,16 @@ Top-level keys: `modules`, `adapters`, `last_updated`, `categories`. Entry order
 
 > Modules and adapters can also be self-published at [workbench.erisdev.com](https://workbench.erisdev.com).
 
+## Compatibility matrix
+
+`compat-matrix.json` records measured package × SDK compatibility, updated incrementally by [`compat-matrix.yml`](.github/workflows/compat-matrix.yml):
+
+- Triggers: daily 03:30 UTC change probe against PyPI (package version / upload time, new SDK versions incl. dev); **no changes, no run**. `workflow_dispatch` accepts `full` (retest everything) and `packages` (comma-separated list).
+- Scope: phase 1 covers `adapters` + `drivers`; `modules` / `clis` come in phase 2.
+- Sampling: three points — last patch of the declared `min_sdk_version` minor, latest stable, current dev; without a declaration, last patch of each of the latest 3 minors. Failing cells trigger bisection inside the failing interval, max 2 levels.
+- Execution: per cell an isolated uv venv with `ErisPulse==<sdk>` + `pkg==<ver>`; entry-point smoke (load / offline instantiation / ConfigClass schema / driver registration) plus offline in-package pytest (excluding `manual/`, loopback-only sockets); packages without tests are marked `no-test-suite`. 10-minute per-cell timeout, concurrency 4.
+- Results: `pass/fail/skip` + summary + duration committed back to `2x`; unchanged cells reuse cached results. `spans.declaration_mismatch=true` means the declared minimum is above the measured contiguous passing floor (feeds the MIN_SDK lint).
+
 ## Branches
 
 `2x` is the default branch; `1x` archives the index from the ErisPulse v1 era.
