@@ -1,4 +1,4 @@
-name: Package Index / 包索引维护
+name: 🌟 艾莉丝的包管理魔法阵 ~
 
 permissions:
   contents: write
@@ -36,24 +36,24 @@ jobs:
           BOT_USER_ID=$(gh api "users/${APP_SLUG}%5Bbot%5D" --jq '.id')
           echo "bot-user-id=$BOT_USER_ID" >> $GITHUB_OUTPUT
 
-      - name: 检出仓库
+      - name: 检出魔法书
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
           token: ${{ steps.app-token.outputs.token }}
           persist-credentials: false
 
-      - name: 准备 Python 环境
+      - name: 准备魔法环境
         uses: actions/setup-python@v5
         with:
           python-version: '3.x'
 
-      - name: 安装依赖
+      - name: 学习魔法咒语
         run: |
           python -m pip install --upgrade pip
           pip install requests
 
-      - name: 检测包版本更新
+      - name: 施展版本探知魔法
         id: update
         env:
           GITHUB_TOKEN: ${{ steps.app-token.outputs.token }}
@@ -72,14 +72,14 @@ jobs:
             echo "has_updates=true" >> $GITHUB_OUTPUT
           fi
 
-      - name: 记录更新日志
+      - name: 记录魔法日志
         if: steps.update.outputs.has_updates == 'true'
         run: |
           echo "💫 艾莉丝正在记录今天的魔法发现..."
           updated_modules=$(git diff packages.json | grep '"version":' | wc -l)
           echo "📖 今日更新了 $updated_modules 个模块的版本信息"
 
-      - name: 提交并推送更新
+      - name: 保存魔法成果
         if: steps.update.outputs.has_updates == 'true'
         env:
           GH_TOKEN: ${{ steps.app-token.outputs.token }}
@@ -91,10 +91,9 @@ jobs:
           git remote set-url origin "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
           git config --unset-all http.https://github.com/.extraheader || true
           git add packages.json
-          git commit -m "✨ 艾莉丝的每日版本更新魔法 [skip ci]
+          git commit -m "chore: 每日包版本更新 / daily package version update [skip ci]
 
-          🌟 自动更新了模块版本信息
-          📖 更多详情请查阅 packages.json" || echo "No changes"
+          自动更新 packages.json 版本信息 / auto-update package versions in packages.json" || echo "No changes"
           # 竞态处理：auto-update / 管理操作 / API 直改可能同时推进 2x，
           # push 前先 rebase 到最新；packages.json 真冲突则显式报错，远端再次前进则重试
           pushed=0
@@ -110,14 +109,14 @@ jobs:
           done
           [ "$pushed" = "1" ] || { echo "::error::推送重试耗尽，远端持续更新中"; exit 1; }
 
-      - name: 更新完成通知
+      - name: 💤 今天的魔法工作完成
         if: steps.update.outputs.has_updates == 'true'
         run: |
           echo "🌟 艾莉丝今天也努力完成了版本更新的魔法"
           echo "🌙 所有更新已直接推送到 2x 分支"
           echo "💫 明天再见啦~"
 
-      - name: 无更新通知
+      - name: 无更新时的安慰信息
         if: steps.update.outputs.has_updates != 'true'
         run: |
           echo "今天没有发现需要更新的模块呢~"

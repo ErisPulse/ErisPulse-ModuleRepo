@@ -1,4 +1,4 @@
-name: Module Submit / 模块提交
+name: 📦 处理模块提交
 
 permissions:
   contents: write
@@ -69,7 +69,7 @@ jobs:
           git remote set-url origin "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
           git config --unset-all http.https://github.com/.extraheader || true
           git add packages.json
-          git diff --cached --quiet || git commit -m "📦 新模块提交: ${{ steps.process.outputs.module_name }} [skip ci]
+          git diff --cached --quiet || git commit -m "chore: 新模块提交 / new module submission: ${{ steps.process.outputs.module_name }} [skip ci]
 
           新模块提交（未验证）
           提交者: ${{ github.event.client_payload.submitted_by }}

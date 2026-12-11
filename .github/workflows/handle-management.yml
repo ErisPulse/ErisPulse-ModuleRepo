@@ -1,4 +1,4 @@
-name: Module Manage / 模块管理
+name: 🔧 处理模块管理
 
 permissions:
   contents: write
@@ -64,10 +64,10 @@ jobs:
           git remote set-url origin "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
           git config --unset-all http.https://github.com/.extraheader || true
           git add packages.json
-          git diff --cached --quiet || git commit -m "模块管理: ${{ steps.manage.outputs.action }} ${{ steps.manage.outputs.module_name }} [skip ci]
+          git diff --cached --quiet || git commit -m "chore: 模块管理 / module manage: ${{ steps.manage.outputs.action }} ${{ steps.manage.outputs.module_name }} [skip ci]
 
-          操作: ${{ steps.manage.outputs.action }}
-          模块: ${{ steps.manage.outputs.module_name }}"
+          操作 / action: ${{ steps.manage.outputs.action }}
+          模块 / module: ${{ steps.manage.outputs.module_name }}"
           # 竞态处理：auto-update / 管理操作 / API 直改可能同时推进 2x，
           # push 前先 rebase 到最新；packages.json 真冲突则显式报错，远端再次前进则重试
           pushed=0
