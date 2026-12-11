@@ -34,7 +34,7 @@ jobs:
           echo "bot-user-id=$BOT_USER_ID" >> $GITHUB_OUTPUT
 
       - name: 检出仓库
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           ref: 2x
           token: ${{ steps.app-token.outputs.token }}
