@@ -1,0 +1,28 @@
+name: CI / 持续集成
+
+on:
+  push:
+    branches: [2x]
+  pull_request:
+
+jobs:
+  lint-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          python-version: "3.13"
+
+      - name: Ruff
+        run: uvx ruff check scripts
+
+      - name: Offline tests
+        run: |
+          if [ -d tests ]; then
+            uvx --with pytest pytest tests -q --import-mode=importlib -p no:cacheprovider
+          else
+            echo "tests directory absent; offline tests skipped"
+          fi
