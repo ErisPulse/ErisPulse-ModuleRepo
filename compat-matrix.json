@@ -1,0 +1,185 @@
+{
+  "updated": "2026-12-11T05:58:44Z",
+  "sdk_columns": [
+    "2.12.1",
+    "2.13.0.dev0"
+  ],
+  "cells": {
+    "ErisPulse-DiscordAdapter@4.4.7|2.12.1": {
+      "status": "pass",
+      "summary": "smoke 2/2; pytest 37 passed in 1.18s",
+      "seconds": 6.5,
+      "tested_at": "2026-12-11T05:58:09Z"
+    },
+    "ErisPulse-DiscordAdapter@4.4.7|2.13.0.dev0": {
+      "status": "pass",
+      "summary": "smoke 2/2; pytest 37 passed in 1.00s",
+      "seconds": 8.7,
+      "tested_at": "2026-12-11T05:58:19Z"
+    },
+    "ErisPulse-Storage-MySQL@0.1.2|2.12.1": {
+      "status": "pass",
+      "summary": "smoke 3/3; no-test-suite",
+      "seconds": 15.6,
+      "tested_at": "2026-12-11T05:56:01Z"
+    },
+    "ErisPulse-Storage-MySQL@0.1.2|2.13.0.dev0": {
+      "status": "pass",
+      "summary": "smoke 3/3; no-test-suite",
+      "seconds": 7.0,
+      "tested_at": "2026-12-11T05:56:38Z"
+    }
+  },
+  "spans": {
+    "ErisPulse-DiscordAdapter": {
+      "min_tested": "2.12.1",
+      "max_tested": "2.13.0.dev0",
+      "contiguous_from": "2.12.1",
+      "contiguous_to": "2.13.0.dev0",
+      "declared_min": "2.7.0",
+      "declaration_mismatch": false
+    },
+    "ErisPulse-Storage-MySQL": {
+      "min_tested": "2.12.1",
+      "max_tested": "2.13.0.dev0",
+      "contiguous_from": "2.12.1",
+      "contiguous_to": "2.13.0.dev0",
+      "declared_min": "2.12.1",
+      "declaration_mismatch": false
+    }
+  },
+  "packages": {
+    "ErisPulse-BilibiliAdapter": {
+      "version": "0.3.3",
+      "upload_time": "2026-12-11T03:34:25.234251Z",
+      "min_sdk_version": "2.7.0",
+      "container": "adapters"
+    },
+    "ErisPulse-DiscordAdapter": {
+      "version": "4.4.7",
+      "upload_time": "2026-12-11T04:18:38.325894Z",
+      "min_sdk_version": "2.7.0",
+      "container": "adapters"
+    },
+    "ErisPulse-EmailAdapter": {
+      "version": "4.3.5",
+      "upload_time": "2026-12-11T04:17:04.268191Z",
+      "min_sdk_version": "2.7.0",
+      "container": "adapters"
+    },
+    "ErisPulse-Ideaura": {
+      "version": "4.3.5",
+      "upload_time": "2026-12-09T14:54:14.087880Z",
+      "min_sdk_version": "2.7.0",
+      "container": "adapters"
+    },
+    "ErisPulse-KookAdapter": {
+      "version": "4.3.11",
+      "upload_time": "2026-12-11T04:21:08.223939Z",
+      "min_sdk_version": "2.7.0",
+      "container": "adapters"
+    },
+    "ErisPulse-MatrixAdapter": {
+      "version": "4.6.5",
+      "upload_time": "2026-12-11T03:32:12.522343Z",
+      "min_sdk_version": "2.7.0",
+      "container": "adapters"
+    },
+    "ErisPulse-MinecraftAdapter": {
+      "version": "0.1.4",
+      "upload_time": "2026-12-11T02:03:37.325314Z",
+      "min_sdk_version": "2.7.0",
+      "container": "adapters"
+    },
+    "ErisPulse-OneBot11Adapter": {
+      "version": "4.6.6",
+      "upload_time": "2026-12-11T03:26:35.870311Z",
+      "min_sdk_version": "2.7.0",
+      "container": "adapters"
+    },
+    "ErisPulse-OneBot12Adapter": {
+      "version": "4.6.4",
+      "upload_time": "2026-12-11T03:24:47.935974Z",
+      "min_sdk_version": "2.7.0",
+      "container": "adapters"
+    },
+    "ErisPulse-OopzAdapter": {
+      "version": "0.1.4",
+      "upload_time": "2026-12-11T04:26:36.946708Z",
+      "min_sdk_version": "2.7.0",
+      "container": "adapters"
+    },
+    "ErisPulse-QQBotAdapter": {
+      "version": "5.3.8",
+      "upload_time": "2026-12-11T04:14:33.499611Z",
+      "min_sdk_version": "2.7.0",
+      "container": "adapters"
+    },
+    "ErisPulse-SandboxAdapter": {
+      "version": "4.2.6",
+      "upload_time": "2026-12-11T05:24:47.665038Z",
+      "min_sdk_version": "2.7.0",
+      "container": "adapters"
+    },
+    "ErisPulse-SnowLumaAdapter": {
+      "version": "0.3.5",
+      "upload_time": "2026-11-10T14:49:33.835245Z",
+      "min_sdk_version": "2.7.0",
+      "container": "adapters"
+    },
+    "ErisPulse-Storage-MySQL": {
+      "version": "0.1.2",
+      "upload_time": "2026-12-10T08:46:41.215991Z",
+      "min_sdk_version": "2.12.1",
+      "container": "drivers"
+    },
+    "ErisPulse-Storage-Postgres": {
+      "version": "0.1.2",
+      "upload_time": "2026-12-10T08:46:49.739875Z",
+      "min_sdk_version": "2.12.1",
+      "container": "drivers"
+    },
+    "ErisPulse-TelegramAdapter": {
+      "version": "4.3.7",
+      "upload_time": "2026-12-11T04:07:25.552921Z",
+      "min_sdk_version": "2.7.0",
+      "container": "adapters"
+    },
+    "ErisPulse-TerminalAdapter": {
+      "version": "1.2.4",
+      "upload_time": "2026-12-11T05:24:53.577752Z",
+      "min_sdk_version": "2.7.0",
+      "container": "adapters"
+    },
+    "ErisPulse-WeComAdapter": {
+      "version": "0.1.6",
+      "upload_time": "2026-12-11T05:25:00.956951Z",
+      "min_sdk_version": "2.7.0",
+      "container": "adapters"
+    },
+    "ErisPulse-WebhookAdapter": {
+      "version": "4.3.4",
+      "upload_time": "2026-12-11T05:24:55.685695Z",
+      "min_sdk_version": "2.7.0",
+      "container": "adapters"
+    },
+    "ErisPulse-WechatMpAdapter": {
+      "version": "4.3.6",
+      "upload_time": "2026-12-11T05:25:12.122201Z",
+      "min_sdk_version": "2.7.0",
+      "container": "adapters"
+    },
+    "ErisPulse-YunhuAdapter": {
+      "version": "4.6.7",
+      "upload_time": "2026-12-11T04:30:02.479170Z",
+      "min_sdk_version": "2.7.0",
+      "container": "adapters"
+    },
+    "ErisPulse-YunhuUserAdapter": {
+      "version": "4.6.4",
+      "upload_time": "2026-12-11T05:25:04.121823Z",
+      "min_sdk_version": "2.7.0",
+      "container": "adapters"
+    }
+  }
+}

@@ -1,0 +1,135 @@
+name: Compat Matrix
+
+on:
+  schedule:
+    - cron: '30 3 * * *'
+  workflow_dispatch:
+    inputs:
+      full:
+        description: '全量重测（忽略格级缓存）'
+        type: boolean
+        default: false
+      packages:
+        description: '仅测这些包（逗号分隔 PyPI 包名，留空为全部变更包）'
+        type: string
+        default: ''
+
+concurrency:
+  group: compat-matrix
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  detect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      changed: ${{ steps.detect.outputs.changed }}
+      packages: ${{ steps.detect.outputs.packages }}
+      full: ${{ steps.detect.outputs.full }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Detect changes
+        id: detect
+        run: |
+          python3 scripts/compat_matrix.py detect \
+            --packages-json packages.json \
+            --matrix compat-matrix.json \
+            ${{ (github.event_name == 'workflow_dispatch' && inputs.full) && '--full' || '' }} \
+            --packages "${{ github.event_name == 'workflow_dispatch' && inputs.packages || '' }}" \
+            --out detect.json
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: detect
+          path: detect.json
+          retention-days: 3
+
+  matrix:
+    needs: detect
+    if: needs.detect.outputs.changed == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        package: ${{ fromJson(needs.detect.outputs.packages) }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+          cache-dependency-glob: 'packages.json'
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: detect
+
+      - name: Sample SDK axis
+        run: |
+          python3 scripts/compat_matrix.py sample \
+            --detect detect.json --pkg "${{ matrix.package }}" --out cells.json
+
+      - name: Run cells
+        run: |
+          mkdir -p results
+          python3 scripts/compat_matrix.py run \
+            --plan cells.json --matrix compat-matrix.json \
+            --out "results/${{ matrix.package }}.json"
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: results-${{ matrix.package }}
+          path: results/
+          retention-days: 3
+
+  aggregate:
+    needs: [detect, matrix]
+    if: always() && needs.detect.outputs.changed == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 2x
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: detect
+
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: results-*
+          path: results
+          merge-multiple: true
+
+      - name: Aggregate matrix
+        run: |
+          python3 scripts/compat_matrix.py aggregate \
+            --detect detect.json --matrix compat-matrix.json \
+            --results-dir results --out compat-matrix.json
+
+      - name: Commit and push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add compat-matrix.json
+          if git diff --cached --quiet; then
+            echo "no matrix changes"
+            exit 0
+          fi
+          git commit -m "chore: 兼容矩阵增量更新"
+          for i in 1 2 3 4 5; do
+            if git push origin HEAD:2x; then
+              exit 0
+            fi
+            git pull --rebase origin 2x
+            sleep $((i * 5))
+          done
+          exit 1
