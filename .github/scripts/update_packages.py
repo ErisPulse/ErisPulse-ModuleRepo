@@ -77,7 +77,7 @@ def update_packages():
     
     updated_count = 0
     
-    for category in ['modules', 'adapters']:
+    for category in ['modules', 'adapters', 'drivers', 'clis']:
         if category in packages:
             print(f"开始探查 {category} 分类...")
             for name, info in packages[category].items():
