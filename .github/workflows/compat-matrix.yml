@@ -32,6 +32,8 @@ jobs:
       full: ${{ steps.detect.outputs.full }}
     steps:
       - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
 
       - name: Detect changes
         id: detect
@@ -61,6 +63,8 @@ jobs:
         package: ${{ fromJson(needs.detect.outputs.packages) }}
     steps:
       - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
 
       - uses: astral-sh/setup-uv@v7
         with:
@@ -97,6 +101,8 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
         with:
           ref: 2x
 
