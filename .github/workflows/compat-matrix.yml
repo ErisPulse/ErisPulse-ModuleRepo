@@ -43,7 +43,7 @@ jobs:
             --packages "${{ github.event_name == 'workflow_dispatch' && inputs.packages || '' }}" \
             --out detect.json
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: detect
           path: detect.json
@@ -83,7 +83,7 @@ jobs:
             --plan cells.json --matrix compat-matrix.json \
             --out "results/${{ matrix.package }}.json"
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: results-${{ matrix.package }}
