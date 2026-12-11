@@ -1,4 +1,4 @@
-name: Compat Matrix / 兼容矩阵
+name: Compat Matrix
 
 on:
   schedule:
@@ -124,7 +124,7 @@ jobs:
             echo "no matrix changes"
             exit 0
           fi
-          git commit -m "chore: 兼容矩阵增量更新"
+          git commit -m "chore: 兼容矩阵增量更新 / compat matrix incremental update"
           for i in 1 2 3 4 5; do
             if git push origin HEAD:2x; then
               exit 0
