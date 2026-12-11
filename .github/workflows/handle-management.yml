@@ -24,15 +24,6 @@ jobs:
           app-id: ${{ secrets.ERISBOT_APP_ID }}
           private-key: ${{ secrets.ERISBOT_PRIVATE_KEY }}
 
-      - name: 获取 bot 用户 ID
-        id: bot-info
-        env:
-          GH_TOKEN: ${{ steps.app-token.outputs.token }}
-          APP_SLUG: ${{ steps.app-token.outputs.app-slug }}
-        run: |
-          BOT_USER_ID=$(gh api "users/${APP_SLUG}%5Bbot%5D" --jq '.id')
-          echo "bot-user-id=$BOT_USER_ID" >> $GITHUB_OUTPUT
-
       - name: 检出仓库
         uses: actions/checkout@v7
         with:
@@ -55,13 +46,11 @@ jobs:
       - name: 提交更改
         if: success()
         env:
-          GH_TOKEN: ${{ steps.app-token.outputs.token }}
-          BOT_USER_ID: ${{ steps.bot-info.outputs.bot-user-id }}
-          APP_SLUG: ${{ steps.app-token.outputs.app-slug }}
+          APP_TOKEN: ${{ steps.app-token.outputs.token }}
         run: |
-          git config user.name "${APP_SLUG}[bot]"
-          git config user.email "${BOT_USER_ID}+${APP_SLUG}[bot]@users.noreply.github.com"
-          git remote set-url origin "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git config user.name "erispulse[bot]"
+          git config user.email "297616469+erispulse[bot]@users.noreply.github.com"
+          git remote set-url origin "https://x-access-token:${APP_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
           git config --unset-all http.https://github.com/.extraheader || true
           git add packages.json
           git diff --cached --quiet || git commit -m "chore: 模块管理 / module manage: ${{ steps.manage.outputs.action }} ${{ steps.manage.outputs.module_name }} [skip ci]
@@ -70,16 +59,17 @@ jobs:
           模块 / module: ${{ steps.manage.outputs.module_name }}"
           # 竞态处理：auto-update / 管理操作 / API 直改可能同时推进 2x，
           # push 前先 rebase 到最新；packages.json 真冲突则显式报错，远端再次前进则重试
+          # erispulse App 在 2x bypass 名单内，可直推；[skip ci] 防自触发循环
           pushed=0
-          for i in 1 2 3; do
-            git fetch origin 2x
-            if ! git rebase origin/2x; then
-              git rebase --abort
+          for i in 1 2 3 4 5; do
+            if git push origin HEAD:2x; then pushed=1; break; fi
+            if ! git pull --rebase origin 2x; then
+              git rebase --abort || true
               echo "::error::packages.json 与远端冲突，无法自动合并，请手动处理"
               exit 1
             fi
-            if git push origin HEAD:2x; then pushed=1; break; fi
             echo "远端在推送前再次更新，重新 rebase（第 $i 次）"
+            sleep $((i * 5))
           done
           [ "$pushed" = "1" ] || { echo "::error::推送重试耗尽，远端持续更新中"; exit 1; }
 
