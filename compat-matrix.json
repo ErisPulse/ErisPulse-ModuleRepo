@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-12T16:11:45Z",
+  "updated": "2026-12-12T16:16:35Z",
   "sdk_columns": [
     "2.7.1",
     "2.10.0",
@@ -505,6 +505,24 @@
       "seconds": 3.9,
       "tested_at": "2026-12-12T14:40:57Z"
     },
+    "ErisPulse-QQBotAdapter@5.3.10|2.12.3": {
+      "status": "pass",
+      "summary": "smoke 3/3; pytest 39 passed in 0.14s",
+      "seconds": 1.4,
+      "tested_at": "2026-12-12T16:16:16Z"
+    },
+    "ErisPulse-QQBotAdapter@5.3.10|2.13.0.dev0": {
+      "status": "pass",
+      "summary": "smoke 3/3; pytest 39 passed in 0.14s",
+      "seconds": 1.3,
+      "tested_at": "2026-12-12T16:16:17Z"
+    },
+    "ErisPulse-QQBotAdapter@5.3.10|2.7.1": {
+      "status": "pass",
+      "summary": "smoke 3/3; pytest 39 passed in 0.13s",
+      "seconds": 2.6,
+      "tested_at": "2026-12-12T16:16:13Z"
+    },
     "ErisPulse-QQBotAdapter@5.3.8|2.12.3": {
       "status": "pass",
       "summary": "smoke 3/3; pytest 37 passed in 0.14s",
@@ -595,6 +613,24 @@
       "seconds": 9.8,
       "tested_at": "2026-12-12T14:27:14Z"
     },
+    "ErisPulse-SandboxAdapter@4.2.8|2.12.3": {
+      "status": "pass",
+      "summary": "smoke 3/3; sdist-tests-failed (advisory, sdist origin)",
+      "seconds": 2.6,
+      "tested_at": "2026-12-12T16:16:19Z"
+    },
+    "ErisPulse-SandboxAdapter@4.2.8|2.13.0.dev0": {
+      "status": "pass",
+      "summary": "smoke 3/3; sdist-tests-failed (advisory, sdist origin)",
+      "seconds": 2.5,
+      "tested_at": "2026-12-12T16:16:21Z"
+    },
+    "ErisPulse-SandboxAdapter@4.2.8|2.7.1": {
+      "status": "pass",
+      "summary": "smoke 3/3; sdist-tests-failed (advisory, sdist origin)",
+      "seconds": 4.4,
+      "tested_at": "2026-12-12T16:16:14Z"
+    },
     "ErisPulse-SnowLumaAdapter@0.3.5|2.12.3": {
       "status": "pass",
       "summary": "smoke 3/3; no-test-suite",
@@ -653,7 +689,14 @@
       "status": "pass",
       "summary": "smoke 3/3; no-test-suite",
       "seconds": 1.3,
-      "tested_at": "2026-12-12T14:41:13Z"
+      "tested_at": "2026-12-12T14:41:13Z",
+      "storage": {
+        "status": "fail",
+        "backends": {},
+        "summary": "install: error: Distribution not found at: file:///tmp/storage-conformance-w45mxhns/sdk",
+        "sdk_ref": "Develop/v2",
+        "tested_at": "2026-12-12T16:16:16Z"
+      }
     },
     "ErisPulse-Storage-Postgres@0.1.2|2.12.3": {
       "status": "pass",
@@ -677,7 +720,14 @@
       "status": "pass",
       "summary": "smoke 3/3; no-test-suite",
       "seconds": 1.4,
-      "tested_at": "2026-12-12T14:41:15Z"
+      "tested_at": "2026-12-12T14:41:15Z",
+      "storage": {
+        "status": "fail",
+        "backends": {},
+        "summary": "install: error: Distribution not found at: file:///tmp/storage-conformance-w45mxhns/sdk",
+        "sdk_ref": "Develop/v2",
+        "tested_at": "2026-12-12T16:16:16Z"
+      }
     },
     "ErisPulse-TelegramAdapter@4.3.8|2.12.3": {
       "status": "pass",
@@ -912,6 +962,24 @@
       "summary": "smoke 2/2; pytest 28 passed in 1.30s",
       "seconds": 16.0,
       "tested_at": "2026-12-12T14:22:32Z"
+    },
+    "ErisPulse-YunhuAdapter@4.6.10|2.12.3": {
+      "status": "pass",
+      "summary": "smoke 3/3; pytest 27 passed in 0.20s",
+      "seconds": 1.4,
+      "tested_at": "2026-12-12T16:16:18Z"
+    },
+    "ErisPulse-YunhuAdapter@4.6.10|2.13.0.dev0": {
+      "status": "pass",
+      "summary": "smoke 3/3; pytest 27 passed in 0.20s",
+      "seconds": 1.4,
+      "tested_at": "2026-12-12T16:16:19Z"
+    },
+    "ErisPulse-YunhuAdapter@4.6.10|2.7.1": {
+      "status": "pass",
+      "summary": "smoke 3/3; pytest 27 passed in 0.19s",
+      "seconds": 2.6,
+      "tested_at": "2026-12-12T16:16:15Z"
     },
     "ErisPulse-YunhuAdapter@4.6.8|2.12.3": {
       "status": "fail",
@@ -1262,14 +1330,14 @@
       "container": "adapters"
     },
     "ErisPulse-QQBotAdapter": {
-      "version": "5.3.9",
-      "upload_time": "2026-12-11T12:18:32.330875Z",
+      "version": "5.3.10",
+      "upload_time": "2026-12-12T15:50:13.692648Z",
       "min_sdk_version": "2.7.1",
       "container": "adapters"
     },
     "ErisPulse-SandboxAdapter": {
-      "version": "4.2.7",
-      "upload_time": "2026-12-11T12:26:56.104584Z",
+      "version": "4.2.8",
+      "upload_time": "2026-12-12T15:49:32.089590Z",
       "min_sdk_version": "2.7.1",
       "container": "adapters"
     },
@@ -1322,8 +1390,8 @@
       "container": "adapters"
     },
     "ErisPulse-YunhuAdapter": {
-      "version": "4.6.9",
-      "upload_time": "2026-12-11T12:19:08.220978Z",
+      "version": "4.6.10",
+      "upload_time": "2026-12-12T15:49:54.966750Z",
       "min_sdk_version": "2.7.1",
       "container": "adapters"
     },
