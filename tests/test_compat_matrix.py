@@ -3,6 +3,7 @@
 import argparse
 import inspect
 import json
+from pathlib import Path
 
 import pytest
 
@@ -565,3 +566,123 @@ def test_aggregate_merges_conformance_and_storage_fields(tmp_path):
     assert driver["status"] == "pass"
     assert driver["storage"]["status"] == "pass"
     assert driver["storage"]["backends"]["mysql"] == "skip(no-dsn)"
+
+
+# ---- P4 稳健性：本地源码路径绝对化与内部错误显式失败 ----
+
+DSN_ENVS = ("ERISPULSE_STORAGE_MYSQL_HOST", "ERISPULSE_STORAGE_MYSQL_PORT",
+            "ERISPULSE_STORAGE_MYSQL_USER", "ERISPULSE_STORAGE_MYSQL_PASSWORD",
+            "ERISPULSE_STORAGE_MYSQL_DATABASE",
+            "ERISPULSE_STORAGE_POSTGRES_HOST", "ERISPULSE_STORAGE_POSTGRES_PORT",
+            "ERISPULSE_STORAGE_POSTGRES_USER", "ERISPULSE_STORAGE_POSTGRES_PASSWORD",
+            "ERISPULSE_STORAGE_POSTGRES_DATABASE")
+
+
+def _storage_sdk(tmp_path):
+    """构造含存储夹具的假 SDK 目录，返回 (root, 相对路径)。"""
+    root = tmp_path / "ws"
+    storage = root / "sdk" / "tests" / "conformance" / "storage"
+    storage.mkdir(parents=True)
+    (storage / "test_conformance.py").write_text("", encoding="utf-8")
+    return root, "sdk"
+
+
+def _fake_run(verdicts, calls):
+    """按命令前缀返回虚构结果的 subprocess.run 替身。"""
+
+    class _Result:
+        def __init__(self, rc):
+            self.returncode = rc
+            self.stdout = ""
+            self.stderr = "fake stderr" if rc else ""
+
+    def run(cmd, **kwargs):
+        calls.append((list(cmd), kwargs))
+        head = cmd[0]
+        if head == "uv" and "venv" in cmd[:3]:
+            return _Result(verdicts.get("venv", 0))
+        if head == "uv" and "install" in cmd[:3]:
+            return _Result(verdicts.get("install", 0))
+        return _Result(verdicts.get("pytest", 0))
+
+    return run
+
+
+def test_resolve_local_source_absolutizes_existing_paths(tmp_path, monkeypatch):
+    monkeypatch.chdir(tmp_path)
+    (tmp_path / "sdk-src").mkdir()
+    resolved = cm.resolve_local_source("sdk-src")
+    assert Path(resolved).is_absolute()
+    assert Path(resolved) == (tmp_path / "sdk-src").resolve()
+    # PyPI 规格与非路径值原样返回
+    assert cm.resolve_local_source("ErisPulse==2.13.0.dev0") == "ErisPulse==2.13.0.dev0"
+    assert cm.resolve_local_source("pkg-missing-dir") == "pkg-missing-dir"
+    assert cm.resolve_local_source(None) is None
+
+
+def test_storage_relative_sdk_dir_installed_as_absolute(tmp_path, monkeypatch):
+    root, rel = _storage_sdk(tmp_path)
+    monkeypatch.chdir(root)
+    for env in DSN_ENVS:
+        monkeypatch.delenv(env, raising=False)
+    calls = []
+    monkeypatch.setattr(cm.subprocess, "run", _fake_run({}, calls))
+    args = argparse.Namespace(
+        sdk_dir=rel, sdk_column="2.13.0.dev0", sdk_ref="Develop/v2",
+        drivers="", out=str(tmp_path / "storage.json"))
+    cm.cmd_storage(args)
+
+    install = next(cmd for cmd, _ in calls
+                   if cmd[:3] == ["uv", "pip", "install"])
+    target = install[install.index("-e") + 1]
+    assert Path(target).is_absolute()
+    assert Path(target) == (root / "sdk").resolve()
+    # pytest 以解析后的 SDK 目录为 cwd
+    pytest_calls = [kw for cmd, kw in calls if "pytest" in cmd]
+    assert pytest_calls and Path(pytest_calls[0]["cwd"]) == (root / "sdk").resolve()
+
+    out = json.loads((tmp_path / "storage.json").read_text(encoding="utf-8"))
+    assert out["status"] == "pass"
+    assert out["backends"]["sqlite"] == "pass"
+    assert out["backends"]["mysql"].startswith("skip(no-dsn")
+    assert out["backends"]["postgres"].startswith("skip(no-dsn")
+
+
+def test_storage_missing_fixtures_fails_explicitly(tmp_path, monkeypatch):
+    monkeypatch.chdir(tmp_path)
+    args = argparse.Namespace(
+        sdk_dir="no-such-sdk", sdk_column="2.13.0.dev0", sdk_ref="Develop/v2",
+        drivers="", out=str(tmp_path / "storage.json"))
+    with pytest.raises(SystemExit) as excinfo:
+        cm.cmd_storage(args)
+    assert excinfo.value.code not in (0, None)
+    # 内部错误不得落盘伪结果
+    assert not (tmp_path / "storage.json").exists()
+
+
+def test_storage_install_failure_fails_explicitly(tmp_path, monkeypatch):
+    root, rel = _storage_sdk(tmp_path)
+    monkeypatch.chdir(root)
+    calls = []
+    monkeypatch.setattr(cm.subprocess, "run",
+                        _fake_run({"install": 1}, calls))
+    args = argparse.Namespace(
+        sdk_dir=rel, sdk_column="2.13.0.dev0", sdk_ref="Develop/v2",
+        drivers="", out=str(tmp_path / "storage.json"))
+    with pytest.raises(SystemExit) as excinfo:
+        cm.cmd_storage(args)
+    assert excinfo.value.code not in (0, None)
+    assert not (tmp_path / "storage.json").exists()
+
+
+def test_storage_venv_failure_fails_explicitly(tmp_path, monkeypatch):
+    root, rel = _storage_sdk(tmp_path)
+    monkeypatch.chdir(root)
+    calls = []
+    monkeypatch.setattr(cm.subprocess, "run", _fake_run({"venv": 1}, calls))
+    args = argparse.Namespace(
+        sdk_dir=rel, sdk_column="2.13.0.dev0", sdk_ref="Develop/v2",
+        drivers="", out=str(tmp_path / "storage.json"))
+    with pytest.raises(SystemExit) as excinfo:
+        cm.cmd_storage(args)
+    assert excinfo.value.code not in (0, None)
