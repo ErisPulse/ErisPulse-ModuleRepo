@@ -558,7 +558,6 @@ def cmd_detect(args):
             storage_targets(columns, info, cells) if drivers_changed else [])
     storage_drivers = [f"{p}=={m['version']}"
                        for p, m in info.items() if m.get("container") == "drivers"]
-
     if args.full or new_sdks:
         matrix_packages = sorted(info)
     else:
@@ -594,7 +593,8 @@ def cmd_detect(args):
             fh.write(f"kit_version={kit_version or ''}\n")
             fh.write(f"conformance_force={'true' if conformance_force else 'false'}\n")
             fh.write(f"storage_targets={json.dumps(storage_targets_out)}\n")
-            fh.write(f"storage_drivers={json.dumps(storage_drivers)}\n")
+            # --drivers 口径为逗号分隔安装项，非 JSON 列表
+            fh.write(f"storage_drivers={','.join(storage_drivers)}\n")
     print(f"changed={result['changed']} packages={len(matrix_packages)} "
           f"new_sdks={new_sdks} tier={tier} conformance={len(conformance_packages)} "
           f"kit={kit_version} storage={len(storage_targets_out)}")

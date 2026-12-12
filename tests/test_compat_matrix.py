@@ -388,14 +388,14 @@ def test_storage_targets_only_floor_eligible_columns():
 
 
 def _detect_fixture(tmp_path, packages_json, matrix, tier="auto",
-                    conformance_force=False, packages=""):
+                    conformance_force=False, packages="", github_output=None):
     return argparse.Namespace(
         packages_json=_write(tmp_path / "packages.json", packages_json),
         matrix=_write(tmp_path / "compat-matrix.json", matrix),
         full=False,
         packages=packages,
         out=str(tmp_path / "detect.json"),
-        github_output=None,
+        github_output=github_output,
         tier=tier,
         conformance_force=conformance_force,
     )
@@ -491,6 +491,15 @@ def test_detect_tier_all_schedules_weekly_conformance_and_storage(monkeypatch, t
     assert out["conformance_packages"] == sorted([adapter, DRIVER])
     assert out["storage_targets"] == [{"column": "2.13.0.dev0", "ref": "Develop/v2"}]
     assert f"{DRIVER}==0.1.4" in out["storage_drivers"]
+
+    # GITHUB_OUTPUT 的 storage_drivers 为 --drivers 口径（逗号分隔），不是 JSON 列表
+    gh_out = tmp_path / "github_output"
+    args = _detect_fixture(tmp_path, packages_json, matrix, tier="all",
+                           github_output=str(gh_out))
+    cm.cmd_detect(args)
+    lines = dict(line.split("=", 1) for line in
+                 gh_out.read_text(encoding="utf-8").splitlines() if "=" in line)
+    assert lines["storage_drivers"] == f"{DRIVER}==0.1.4"
 
 
 def test_aggregate_merges_conformance_and_storage_fields(tmp_path):
