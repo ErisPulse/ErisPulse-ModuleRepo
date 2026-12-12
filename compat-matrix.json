@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-12T15:17:12Z",
+  "updated": "2026-12-12T16:11:45Z",
   "sdk_columns": [
     "2.7.1",
     "2.10.0",
@@ -151,20 +151,41 @@
     "ErisPulse-EmailAdapter@4.3.6|2.12.3": {
       "status": "pass",
       "summary": "smoke 3/3; pytest 16 passed in 1.52s",
-      "seconds": 7.7,
-      "tested_at": "2026-12-12T14:19:34Z"
+      "seconds": 1.8,
+      "tested_at": "2026-12-12T16:11:31Z",
+      "conformance": {
+        "status": "kit-unavailable",
+        "summary": "conformance module missing: ImportError: cannot import name 'conformance' from 'ErisPulse_Testing' (/tmp/compat-cell-2cvrtner/.venv/lib/python3.12/site-packages/ErisPulse_Testing/__init__.py)",
+        "kit_version": "0.1.0",
+        "contract": null,
+        "tested_at": "2026-12-12T16:11:33Z"
+      }
     },
     "ErisPulse-EmailAdapter@4.3.6|2.13.0.dev0": {
       "status": "pass",
       "summary": "smoke 3/3; pytest 16 passed in 1.48s",
-      "seconds": 7.3,
-      "tested_at": "2026-12-12T14:19:44Z"
+      "seconds": 0.7,
+      "tested_at": "2026-12-12T16:11:33Z",
+      "conformance": {
+        "status": "kit-unavailable",
+        "summary": "conformance module missing: ImportError: cannot import name 'conformance' from 'ErisPulse_Testing' (/tmp/compat-cell-groy98q1/.venv/lib/python3.12/site-packages/ErisPulse_Testing/__init__.py)",
+        "kit_version": "0.1.0",
+        "contract": null,
+        "tested_at": "2026-12-12T16:11:34Z"
+      }
     },
     "ErisPulse-EmailAdapter@4.3.6|2.7.1": {
       "status": "pass",
       "summary": "smoke 3/3; pytest 16 passed in 1.32s",
-      "seconds": 9.2,
-      "tested_at": "2026-12-12T14:18:43Z"
+      "seconds": 1.2,
+      "tested_at": "2026-12-12T16:11:30Z",
+      "conformance": {
+        "status": "skip",
+        "summary": "below-kit-min-sdk (2.7.1 < 2.8.5)",
+        "kit_version": null,
+        "contract": null,
+        "tested_at": "2026-12-12T16:11:30Z"
+      }
     },
     "ErisPulse-Ideaura@4.3.6|2.12.3": {
       "status": "fail",
