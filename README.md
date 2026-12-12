@@ -70,7 +70,7 @@ Top-level keys: `modules`, `adapters`, `last_updated`, `categories`. Entry order
 - Scope: phase 1 covers `adapters` + `drivers`; `modules` / `clis` come in phase 2.
 - Sampling: three points — last patch of the declared `min_sdk_version` minor, latest stable, current dev; without a declaration, last patch of each of the latest 3 minors. Failing cells trigger bisection inside the failing interval, max 2 levels.
 - Execution: per cell an isolated uv venv with `ErisPulse==<sdk>` + `pkg==<ver>`; entry-point smoke (load / offline instantiation / ConfigClass schema / driver registration) plus offline in-package pytest (excluding `manual/`, loopback-only sockets); packages without tests are marked `no-test-suite`. 10-minute per-cell timeout, concurrency 4.
-- Results: `pass/fail/skip` + summary + duration committed back to `2x`; unchanged cells reuse cached results. `spans.declaration_mismatch=true` means the declared minimum is above the measured contiguous passing floor (feeds the MIN_SDK lint).
+- Results: `pass/fail/n/a/skip` + summary + duration committed back to `2x`; unchanged cells reuse cached results. A failing cell below the package-declared `min_sdk_version` is recorded `n/a` (informational, `below-declared-floor` in the summary) and excluded from red counts and contiguous spans; only failures at or above the declared floor stay `fail`. `spans.contiguous_from` starts from the declared floor, and `spans.declaration_mismatch=true` means the declared minimum is above the measured contiguous passing floor (feeds the MIN_SDK lint).
 
 ## Branches
 
