@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-12T14:41:39Z",
+  "updated": "2026-12-12T15:17:12Z",
   "sdk_columns": [
     "2.7.1",
     "2.10.0",
@@ -275,8 +275,8 @@
       "tested_at": "2026-12-12T14:40:38Z"
     },
     "ErisPulse-MinecraftAdapter@0.1.5|2.10.0": {
-      "status": "fail",
-      "summary": "smoke 3/3; pytest: at_event_carries_group_id - AttributeError: <MinecraftAdapter.Core.MinecraftAdapter object at 0x7153b96c8c50> has no attribute 'emit_event'\nFAILED sdist/erispulse_minecraftadapter-0.1.5/tests/test_server_session_type.py::test_notice_event_group_id_unchanged - AttributeError: <MinecraftAdapter.Core.MinecraftAdapter object at 0x7153b96fe4e0> has no attribute 'emit_event'\n2 failed, 13 passed in 0.16s",
+      "status": "n/a",
+      "summary": "below-declared-floor (2.10.0 < 2.11.1); smoke 3/3; pytest: at_event_carries_group_id - AttributeError: <MinecraftAdapter.Core.MinecraftAdapter object at 0x7153b96c8c50> has no attribute 'emit_event'\nFAILED sdist/erispulse_minecraftadapter-0.1.5/tests/test_server_session_type.py::test_notice_event_group_id_unchanged - AttributeError: <MinecraftAdapter.Core.MinecraftAdapter object at 0x7153b96fe4e0> has no attribute 'emit_event'\n2 failed, 13 passed in 0.16s",
       "seconds": 1.3,
       "tested_at": "2026-12-11T09:19:34Z"
     },
@@ -299,10 +299,16 @@
       "tested_at": "2026-12-11T09:19:33Z"
     },
     "ErisPulse-MinecraftAdapter@0.1.5|2.7.1": {
-      "status": "fail",
-      "summary": "smoke 3/3; pytest: at_event_carries_group_id - AttributeError: <MinecraftAdapter.Core.MinecraftAdapter object at 0x7c5d0083fda0> has no attribute 'emit_event'\nFAILED sdist/erispulse_minecraftadapter-0.1.5/tests/test_server_session_type.py::test_notice_event_group_id_unchanged - AttributeError: <MinecraftAdapter.Core.MinecraftAdapter object at 0x7c5d00841b50> has no attribute 'emit_event'\n2 failed, 13 passed in 0.14s",
+      "status": "n/a",
+      "summary": "below-declared-floor (2.7.1 < 2.11.1); smoke 3/3; pytest: at_event_carries_group_id - AttributeError: <MinecraftAdapter.Core.MinecraftAdapter object at 0x7c5d0083fda0> has no attribute 'emit_event'\nFAILED sdist/erispulse_minecraftadapter-0.1.5/tests/test_server_session_type.py::test_notice_event_group_id_unchanged - AttributeError: <MinecraftAdapter.Core.MinecraftAdapter object at 0x7c5d00841b50> has no attribute 'emit_event'\n2 failed, 13 passed in 0.14s",
       "seconds": 2.2,
       "tested_at": "2026-12-11T09:19:29Z"
+    },
+    "ErisPulse-MinecraftAdapter@0.1.6|2.11.2": {
+      "status": "pass",
+      "summary": "smoke 3/3; pytest 18 passed in 0.19s",
+      "seconds": 2.5,
+      "tested_at": "2026-12-12T15:16:30Z"
     },
     "ErisPulse-MinecraftAdapter@0.1.6|2.12.3": {
       "status": "pass",
@@ -359,14 +365,14 @@
       "tested_at": "2026-12-12T14:40:43Z"
     },
     "ErisPulse-OneBot12Adapter@4.6.6|2.10.0": {
-      "status": "fail",
-      "summary": "smoke 3/3; pytest:  'current_event_account' from 'ErisPulse.runtime.context' (/tmp/compat-cell-uovk1ncf/.venv/lib/python3.12/site-packages/ErisPulse/runtime/context.py)\n=========================== short test summary info ============================\nERROR sdist/erispulse_onebot12adapter-4.6.6/tests/test_send_contract.py\n!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n1 error in 0.19s",
+      "status": "n/a",
+      "summary": "below-declared-floor (2.10.0 < 2.12.3); smoke 3/3; pytest:  'current_event_account' from 'ErisPulse.runtime.context' (/tmp/compat-cell-uovk1ncf/.venv/lib/python3.12/site-packages/ErisPulse/runtime/context.py)\n=========================== short test summary info ============================\nERROR sdist/erispulse_onebot12adapter-4.6.6/tests/test_send_contract.py\n!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n1 error in 0.19s",
       "seconds": 1.5,
       "tested_at": "2026-12-11T09:19:43Z"
     },
     "ErisPulse-OneBot12Adapter@4.6.6|2.11.1": {
-      "status": "fail",
-      "summary": "smoke 3/3; pytest:  'current_event_account' from 'ErisPulse.runtime.context' (/tmp/compat-cell-m048hciy/.venv/lib/python3.12/site-packages/ErisPulse/runtime/context.py)\n=========================== short test summary info ============================\nERROR sdist/erispulse_onebot12adapter-4.6.6/tests/test_send_contract.py\n!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n1 error in 0.19s",
+      "status": "n/a",
+      "summary": "below-declared-floor (2.11.1 < 2.12.3); smoke 3/3; pytest:  'current_event_account' from 'ErisPulse.runtime.context' (/tmp/compat-cell-m048hciy/.venv/lib/python3.12/site-packages/ErisPulse/runtime/context.py)\n=========================== short test summary info ============================\nERROR sdist/erispulse_onebot12adapter-4.6.6/tests/test_send_contract.py\n!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n1 error in 0.19s",
       "seconds": 1.6,
       "tested_at": "2026-12-11T09:19:44Z"
     },
@@ -383,8 +389,8 @@
       "tested_at": "2026-12-11T09:19:41Z"
     },
     "ErisPulse-OneBot12Adapter@4.6.6|2.7.1": {
-      "status": "fail",
-      "summary": "smoke 3/3; pytest:  'current_event_account' from 'ErisPulse.runtime.context' (/tmp/compat-cell-i4j6vt5a/.venv/lib/python3.12/site-packages/ErisPulse/runtime/context.py)\n=========================== short test summary info ============================\nERROR sdist/erispulse_onebot12adapter-4.6.6/tests/test_send_contract.py\n!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n1 error in 0.15s",
+      "status": "n/a",
+      "summary": "below-declared-floor (2.7.1 < 2.12.3); smoke 3/3; pytest:  'current_event_account' from 'ErisPulse.runtime.context' (/tmp/compat-cell-i4j6vt5a/.venv/lib/python3.12/site-packages/ErisPulse/runtime/context.py)\n=========================== short test summary info ============================\nERROR sdist/erispulse_onebot12adapter-4.6.6/tests/test_send_contract.py\n!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n1 error in 0.15s",
       "seconds": 2.9,
       "tested_at": "2026-12-11T09:19:37Z"
     },
@@ -617,8 +623,8 @@
       "tested_at": "2026-12-11T05:56:38Z"
     },
     "ErisPulse-Storage-MySQL@0.1.4|2.12.3": {
-      "status": "fail",
-      "summary": "install: error: No solution found when resolving dependencies\n  cause: Because erispulse-storage-mysql>=0.1.4 depends on erispulse>=2.13.0.dev0 and you require erispulse==2.12.3, we can conclude that your requirements and erispulse-storage-mysql>=0.1.4 are incompatible.\n         And because you require erispulse-storage-mysql==0.1.4, we can conclude that your requirements are unsatisfiable.",
+      "status": "n/a",
+      "summary": "below-declared-floor (2.12.3 < 2.13.0.dev0); install: error: No solution found when resolving dependencies\n  cause: Because erispulse-storage-mysql>=0.1.4 depends on erispulse>=2.13.0.dev0 and you require erispulse==2.12.3, we can conclude that your requirements and erispulse-storage-mysql>=0.1.4 are incompatible.\n         And because you require erispulse-storage-mysql==0.1.4, we can conclude that your requirements are unsatisfiable.",
       "seconds": 0.9,
       "tested_at": "2026-12-12T14:41:12Z"
     },
@@ -641,8 +647,8 @@
       "tested_at": "2026-12-11T09:20:07Z"
     },
     "ErisPulse-Storage-Postgres@0.1.4|2.12.3": {
-      "status": "fail",
-      "summary": "install: error: No solution found when resolving dependencies\n  cause: Because erispulse-storage-postgres>=0.1.4 depends on erispulse>=2.13.0.dev0 and you require erispulse==2.12.3, we can conclude that your requirements and erispulse-storage-postgres>=0.1.4 are incompatible.\n         And because you require erispulse-storage-postgres==0.1.4, we can conclude that your requirements are unsatisfiable.",
+      "status": "n/a",
+      "summary": "below-declared-floor (2.12.3 < 2.13.0.dev0); install: error: No solution found when resolving dependencies\n  cause: Because erispulse-storage-postgres>=0.1.4 depends on erispulse>=2.13.0.dev0 and you require erispulse==2.12.3, we can conclude that your requirements and erispulse-storage-postgres>=0.1.4 are incompatible.\n         And because you require erispulse-storage-postgres==0.1.4, we can conclude that your requirements are unsatisfiable.",
       "seconds": 1.0,
       "tested_at": "2026-12-12T14:41:14Z"
     },
@@ -1007,10 +1013,10 @@
     "ErisPulse-DiscordAdapter": {
       "min_tested": "2.7.1",
       "max_tested": "2.13.0.dev0",
-      "contiguous_from": "2.7.1",
+      "contiguous_from": "2.12.3",
       "contiguous_to": "2.13.0.dev0",
-      "declared_min": "2.7.0",
-      "declaration_mismatch": false
+      "declared_min": "2.12.1",
+      "declaration_mismatch": true
     },
     "ErisPulse-EmailAdapter": {
       "min_tested": "2.7.1",
@@ -1025,7 +1031,7 @@
       "max_tested": "2.13.0.dev0",
       "contiguous_from": "2.7.1",
       "contiguous_to": "2.13.0.dev0",
-      "declared_min": "2.7.0",
+      "declared_min": "2.7.1",
       "declaration_mismatch": false
     },
     "ErisPulse-KookAdapter": {
@@ -1033,7 +1039,7 @@
       "max_tested": "2.13.0.dev0",
       "contiguous_from": "2.7.1",
       "contiguous_to": "2.13.0.dev0",
-      "declared_min": "2.7.0",
+      "declared_min": "2.7.1",
       "declaration_mismatch": false
     },
     "ErisPulse-MatrixAdapter": {
@@ -1041,32 +1047,32 @@
       "max_tested": "2.13.0.dev0",
       "contiguous_from": "2.7.1",
       "contiguous_to": "2.13.0.dev0",
-      "declared_min": "2.7.0",
+      "declared_min": "2.7.1",
       "declaration_mismatch": false
     },
     "ErisPulse-MinecraftAdapter": {
       "min_tested": "2.7.1",
       "max_tested": "2.13.0.dev0",
-      "contiguous_from": "2.7.1",
+      "contiguous_from": "2.11.2",
       "contiguous_to": "2.13.0.dev0",
-      "declared_min": "2.7.0",
-      "declaration_mismatch": false
+      "declared_min": "2.11.1",
+      "declaration_mismatch": true
     },
     "ErisPulse-OneBot11Adapter": {
       "min_tested": "2.7.1",
       "max_tested": "2.13.0.dev0",
       "contiguous_from": "2.7.1",
       "contiguous_to": "2.13.0.dev0",
-      "declared_min": "2.7.0",
+      "declared_min": "2.7.1",
       "declaration_mismatch": false
     },
     "ErisPulse-OneBot12Adapter": {
       "min_tested": "2.7.1",
       "max_tested": "2.13.0.dev0",
-      "contiguous_from": "2.7.1",
+      "contiguous_from": "2.12.3",
       "contiguous_to": "2.13.0.dev0",
-      "declared_min": "2.7.0",
-      "declaration_mismatch": false
+      "declared_min": "2.12.3",
+      "declaration_mismatch": true
     },
     "ErisPulse-OopzAdapter": {
       "min_tested": "2.7.1",
@@ -1081,7 +1087,7 @@
       "max_tested": "2.13.0.dev0",
       "contiguous_from": "2.7.1",
       "contiguous_to": "2.13.0.dev0",
-      "declared_min": "2.7.0",
+      "declared_min": "2.7.1",
       "declaration_mismatch": false
     },
     "ErisPulse-SandboxAdapter": {
@@ -1121,7 +1127,7 @@
       "max_tested": "2.13.0.dev0",
       "contiguous_from": "2.7.1",
       "contiguous_to": "2.13.0.dev0",
-      "declared_min": "2.7.0",
+      "declared_min": "2.7.1",
       "declaration_mismatch": false
     },
     "ErisPulse-TerminalAdapter": {
@@ -1129,7 +1135,7 @@
       "max_tested": "2.13.0.dev0",
       "contiguous_from": "2.7.1",
       "contiguous_to": "2.13.0.dev0",
-      "declared_min": "2.7.0",
+      "declared_min": "2.7.1",
       "declaration_mismatch": false
     },
     "ErisPulse-WeComAdapter": {
@@ -1183,7 +1189,7 @@
     "ErisPulse-DiscordAdapter": {
       "version": "4.4.9",
       "upload_time": "2026-12-11T14:02:23.560372Z",
-      "min_sdk_version": "2.7.0",
+      "min_sdk_version": "2.12.1",
       "container": "adapters"
     },
     "ErisPulse-EmailAdapter": {
@@ -1195,37 +1201,37 @@
     "ErisPulse-Ideaura": {
       "version": "4.3.7",
       "upload_time": "2026-12-11T12:24:19.916167Z",
-      "min_sdk_version": "2.7.0",
+      "min_sdk_version": "2.7.1",
       "container": "adapters"
     },
     "ErisPulse-KookAdapter": {
       "version": "4.3.12",
       "upload_time": "2026-12-11T12:15:42.233759Z",
-      "min_sdk_version": "2.7.0",
+      "min_sdk_version": "2.7.1",
       "container": "adapters"
     },
     "ErisPulse-MatrixAdapter": {
       "version": "4.6.7",
       "upload_time": "2026-12-11T12:15:44.169453Z",
-      "min_sdk_version": "2.7.0",
+      "min_sdk_version": "2.7.1",
       "container": "adapters"
     },
     "ErisPulse-MinecraftAdapter": {
       "version": "0.1.6",
       "upload_time": "2026-12-11T12:17:18.501940Z",
-      "min_sdk_version": "2.7.0",
+      "min_sdk_version": "2.11.1",
       "container": "adapters"
     },
     "ErisPulse-OneBot11Adapter": {
       "version": "4.6.9",
       "upload_time": "2026-12-11T12:19:37.743948Z",
-      "min_sdk_version": "2.7.0",
+      "min_sdk_version": "2.7.1",
       "container": "adapters"
     },
     "ErisPulse-OneBot12Adapter": {
       "version": "4.6.8",
       "upload_time": "2026-12-11T14:22:25.827759Z",
-      "min_sdk_version": "2.7.0",
+      "min_sdk_version": "2.12.3",
       "container": "adapters"
     },
     "ErisPulse-OopzAdapter": {
@@ -1237,7 +1243,7 @@
     "ErisPulse-QQBotAdapter": {
       "version": "5.3.9",
       "upload_time": "2026-12-11T12:18:32.330875Z",
-      "min_sdk_version": "2.7.0",
+      "min_sdk_version": "2.7.1",
       "container": "adapters"
     },
     "ErisPulse-SandboxAdapter": {
@@ -1267,13 +1273,13 @@
     "ErisPulse-TelegramAdapter": {
       "version": "4.3.9",
       "upload_time": "2026-12-11T12:15:48.308091Z",
-      "min_sdk_version": "2.7.0",
+      "min_sdk_version": "2.7.1",
       "container": "adapters"
     },
     "ErisPulse-TerminalAdapter": {
       "version": "1.2.6",
       "upload_time": "2026-12-11T12:34:56.237986Z",
-      "min_sdk_version": "2.7.0",
+      "min_sdk_version": "2.7.1",
       "container": "adapters"
     },
     "ErisPulse-WeComAdapter": {
