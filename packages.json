@@ -1,5 +1,5 @@
 {
-    "last_updated": "2026-12-11T17:48:26Z",
+    "last_updated": "2026-12-12T16:40:02Z",
     "categories": {
         "1": "tool",
         "2": "fun",
@@ -12,7 +12,7 @@
     "modules": {
         "Dashboard": {
             "package": "ErisPulse-Dashboard",
-            "version": "2.10.5",
+            "version": "2.10.7",
             "author": "ErisPulse",
             "description": "Web admin panel — system monitor, module management, config editor & event stream | Web 管理面板 — 系统监控、模块管理、配置编辑、事件流查看",
             "min_sdk_version": "2.4.0",
@@ -32,7 +32,7 @@
         },
         "HelpModule": {
             "package": "ErisPulse-HelpModule",
-            "version": "2.1.3",
+            "version": "2.1.5",
             "author": "wsu2059q",
             "description": "为统一的命令系统提供一个help命令，用来在平台查看现有命令",
             "min_sdk_version": "2.2.0",
@@ -50,7 +50,7 @@
         },
         "HelpNext": {
             "package": "ErisPulse-HelpNext",
-            "version": "0.1.2",
+            "version": "0.1.3",
             "author": "YingXinche",
             "description": "Modern help command module, session-aware listing & full i18n (requires ErisPulse 2.8.0+) | 现代化帮助命令模块，会话感知列表与完整多语言（需 ErisPulse 2.8.0+）",
             "min_sdk_version": "2.8.0",
@@ -89,7 +89,7 @@
         },
         "Cron": {
             "package": "ErisPulse-Cron",
-            "version": "2.1.1",
+            "version": "2.1.2",
             "author": "wsu2059q",
             "description": "ErisPulse 定时任务调度模块 - 支持一次性/间隔/Cron定时，回调传参，SQLite持久化",
             "min_sdk_version": "2.4.3",
@@ -104,7 +104,7 @@
         },
         "AdapterConfig": {
             "package": "ErisPulse-AdapterConfig",
-            "version": "1.0.0",
+            "version": "1.0.1",
             "author": "ErisPulse",
             "description": "Dashboard extension for visually configuring adapter parameters | Dashboard 适配器配置扩展 — 可视化界面快速配置适配器参数",
             "min_sdk_version": "2.0.0",
@@ -120,7 +120,7 @@
         },
         "AdminControl": {
             "package": "ErisPulse-AdminControl",
-            "version": "2.0.0",
+            "version": "2.0.1",
             "author": "wsu2059q",
             "description": "ErisPulse 管理控制模块 - 提供框架管理和命令执行功能",
             "min_sdk_version": "2.3.4-dev.3",
@@ -151,7 +151,7 @@
         },
         "BiliParser": {
             "package": "ErisPulse-BiliParser",
-            "version": "1.2.0",
+            "version": "1.2.1",
             "author": "wsu2059q",
             "description": "B站视频解析模块，自动解析消息中的B站视频链接并展示详细信息",
             "min_sdk_version": "2.4.0",
@@ -166,7 +166,7 @@
         },
         "ChatSonar": {
             "package": "ErisPulse-ChatSonar",
-            "version": "2.1.0",
+            "version": "2.1.1",
             "author": "wsu2059q",
             "description": "消息声呐 - 可视化群聊社交距离与岛屿群落",
             "min_sdk_version": "2.4.0",
@@ -206,7 +206,7 @@
         },
         "CopyCat": {
             "package": "ErisPulse-CopyCat",
-            "version": "1.0.1",
+            "version": "1.0.2",
             "author": "樱城の心",
             "description": "复读机模块 - 检测群聊/私聊中连续重复消息并自动复读",
             "min_sdk_version": "2.4.6",
@@ -225,7 +225,7 @@
         },
         "DashChat": {
             "package": "ErisPulse-DashChat",
-            "version": "1.0.0",
+            "version": "1.0.1",
             "author": "樱城の心",
             "description": "跨平台实时消息收发模块，提供一个类即时通讯的聊天界面，支持用户在仪表盘内与各个平台进行对话",
             "min_sdk_version": "2.5.0",
@@ -246,7 +246,7 @@
         },
         "DFAFilter": {
             "package": "ErisPulse-DFAFilter",
-            "version": "2.0.0",
+            "version": "2.0.1",
             "author": "wsu2059q",
             "description": "基于DFA算法的敏感词过滤模块，支持实时检测、自动替换和动态更新词库",
             "min_sdk_version": "2.1.14-alpha.1",
@@ -261,7 +261,7 @@
         },
         "Echo": {
             "package": "ErisPulse-Echo",
-            "version": "1.0.0",
+            "version": "1.0.1",
             "author": "樱城の心",
             "description": "Echo - 回显消息内容，支持文本、图片等多种类型，支持引用回显",
             "min_sdk_version": "2.4.0",
@@ -279,7 +279,7 @@
         },
         "EditVideoPlayer": {
             "package": "ErisPulse-EditVideoPlayer",
-            "version": "1.0.1",
+            "version": "1.2.1",
             "author": "wsu2059q",
             "description": "一个通用的视频播放器模块，可将视频转换为点阵字符并在支持消息编辑的平台上播放",
             "min_sdk_version": "2.1.14-alpha.1",
@@ -294,7 +294,7 @@
         },
         "EmailForwarder": {
             "package": "ErisPulse-EmailForwarder",
-            "version": "1.0.1",
+            "version": "1.0.2",
             "author": "wsu2059q",
             "description": "监听邮件适配器并将邮件转发到其他平台的 ErisPulse 模块",
             "min_sdk_version": "2.3.0",
@@ -310,7 +310,7 @@
         },
         "ErisPulse-ApiMCP": {
             "package": "ErisPulse-ApiMCP",
-            "version": "0.1.0",
+            "version": "0.1.1",
             "author": "wsu2059q",
             "description": "把 ErisPulse 机器人运行时能力经 MCP 开放给 AI 客户端：收发消息、调用模块、管理适配器、观测事件流、检索框架文档`把 ErisPulse 機器人執行時能力經 MCP 開放給 AI 用戶端：收發訊息、呼叫模組、管理適配器、觀測事件流、檢索框架文件`Expose an ErisPulse bot runtime over MCP to AI clients: messaging, module calls, adapter management, event streams, and framework docs search`ErisPulse ボットの機能を MCP 経由で AI クライアントに公開：メッセージ送受信、モジュール呼び出し、イベント購読、ドキュメント検索`Открывает рантайм бота ErisPulse через MCP для AI-клиентов: сообщения, вызов модулей, события, поиск по документации",
             "repository": "https://github.com/wsu2059q/ErisPulse-ApiMCP",
@@ -337,7 +337,7 @@
         },
         "Feedback": {
             "package": "ErisPulse-Feedback",
-            "version": "1.1.2",
+            "version": "1.2.1",
             "author": "wsu2059",
             "description": "ErisPulse 反馈系统模块，支持反馈提交、状态管理、多群聊反馈组和数据导入导出",
             "min_sdk_version": "2.3.0",
@@ -353,7 +353,7 @@
         },
         "GitHubParser": {
             "package": "ErisPulse-GitHubParser",
-            "version": "3.0.0",
+            "version": "3.0.1",
             "author": "wsu2059q",
             "description": "GitHub链接解析模块，自动解析消息中的仓库/Issue/PR信息并以最佳格式展示",
             "min_sdk_version": "2.1.10",
@@ -368,7 +368,7 @@
         },
         "GitHubWebhook": {
             "package": "ErisPulse-GitHubWebhook",
-            "version": "1.4.0",
+            "version": "1.4.1",
             "author": "wsu2059",
             "description": "GitHub Webhook 聚合器模块，支持将 GitHub 事件转发到聊天平台",
             "min_sdk_version": "2.3.0",
@@ -475,7 +475,7 @@
         },
         "MyServer": {
             "package": "ErisPulse-MyServer",
-            "version": "2.0.1",
+            "version": "2.1.0",
             "author": "樱城の心",
             "description": "服务器管理模块 - 支持远程监控、WebSocket终端、Dashboard管理",
             "min_sdk_version": "2.4.5",
@@ -508,7 +508,7 @@
         },
         "OpenAI": {
             "package": "ErisPulse-OpenAI",
-            "version": "2.1.3",
+            "version": "2.1.4",
             "author": "wsu2059q",
             "description": "A unified OpenAI API wrapper module for ErisPulse | OpenAI 通用接口封装模块",
             "min_sdk_version": "2.0.0",
@@ -523,7 +523,7 @@
         },
         "QvQChat": {
             "package": "ErisPulse-QvQChat",
-            "version": "4.8.13",
+            "version": "4.8.14",
             "author": "wsu2059q",
             "description": "一个基于多AI协同的智能对话模块，让AI像真人一样自然参与聊天",
             "min_sdk_version": "2.3.0",
@@ -580,7 +580,7 @@
         },
         "Raffle": {
             "package": "ErisPulse-Raffle",
-            "version": "1.0.2",
+            "version": "1.0.3",
             "author": "ErisPulse",
             "description": "General raffle module with Dashboard visualization, keyword signup & draw animation | 通用抽奖模块 — Dashboard 可视化管理、群聊关键词报名、开奖动画、广播通知",
             "min_sdk_version": "2.4.0",
@@ -596,7 +596,7 @@
         },
         "RateLimiter": {
             "package": "ErisPulse-RateLimiter",
-            "version": "1.0.0",
+            "version": "1.0.2",
             "author": "樱城の心",
             "description": "ErisPulse message rate limiting module to prevent spam, supports fixed/sliding window, multi-dimensional limiting, and whitelist immunity | ErisPulse 消息速率限制模块，防止刷屏，支持固定/滑动窗口、多维度限流、白名单免疫",
             "min_sdk_version": "2.5.3",
@@ -640,7 +640,7 @@
         },
         "RssReader": {
             "package": "ErisPulse-RssReader",
-            "version": "1.2.0",
+            "version": "1.2.1",
             "author": "wsu2059q",
             "description": "RSS订阅器模块——在聊天中订阅任意RSS/Atom源，自动推送更新",
             "min_sdk_version": "2.0.0",
@@ -656,7 +656,7 @@
         },
         "ServerStatusMonitor": {
             "package": "ErisPulse-ServerStatusMonitor",
-            "version": "1.1.1",
+            "version": "1.1.2",
             "author": "wsu2059q",
             "description": "系统信息查询模块-平台模块",
             "repository": "https://github.com/wsu2059q/ErisPulse-ServerStatusMonitor",
@@ -758,7 +758,7 @@
         },
         "UniBind": {
             "package": "ErisPulse-UniBind",
-            "version": "1.0.0",
+            "version": "1.0.1",
             "author": "wsu2059q",
             "description": "跨平台用户身份绑定模块，通过验证码关联不同平台的同一用户",
             "min_sdk_version": "2.4.3",
@@ -787,7 +787,7 @@
         },
         "XiaomiMarathon": {
             "package": "ErisPulse-XiaomiMarathon",
-            "version": "1.0.1",
+            "version": "1.0.2",
             "author": "wsu2059q",
             "description": "小米马拉松模拟器",
             "min_sdk_version": "2.1.10",
@@ -803,7 +803,7 @@
     "adapters": {
         "Bilibili": {
             "package": "ErisPulse-BilibiliAdapter",
-            "version": "0.3.5",
+            "version": "0.3.6",
             "author": "ErisPulse",
             "description": "哔哩哔哩私信适配器：扫码/Cookie 双登录，私信收发与图片消息，多账户支持",
             "min_sdk_version": "2.11.1",
@@ -961,7 +961,7 @@
         },
         "Oopz": {
             "package": "ErisPulse-OopzAdapter",
-            "version": "0.1.5",
+            "version": "0.1.6",
             "author": "wsu2059q",
             "description": "Oopz 用户账号接入适配器：WebSocket 收发频道/私信消息，支持好友申请审批与域/频道管理（非官方接口）",
             "min_sdk_version": "2.7.1",
@@ -983,7 +983,7 @@
         },
         "QQBot": {
             "package": "ErisPulse-QQBotAdapter",
-            "version": "5.3.9",
+            "version": "5.3.11",
             "author": "wsu2059",
             "description": "ErisPulse QQ Official Bot adapter — groups, DMs & channels | ErisPulse QQ 官方机器人适配器 — 群聊 / 私聊 / 频道",
             "min_sdk_version": "2.7.1",
@@ -998,7 +998,7 @@
         },
         "sandbox": {
             "package": "ErisPulse-SandboxAdapter",
-            "version": "4.2.7",
+            "version": "4.2.8",
             "author": "ErisPulse",
             "description": "ErisPulse Sandbox adapter — test your Bot in a web UI, zero setup | ErisPulse 沙箱适配器 — 网页 UI 调试，零平台接入即测即用",
             "min_sdk_version": "2.7.1",
@@ -1128,7 +1128,7 @@
         },
         "Yunhu": {
             "package": "ErisPulse-YunhuAdapter",
-            "version": "4.6.9",
+            "version": "4.6.10",
             "author": "wsu2059q",
             "description": "ErisPulse Yunhu adapter — enterprise IM over WebSocket/Webhook | ErisPulse 云湖适配器 — 企业 IM，WebSocket / Webhook 双模式",
             "min_sdk_version": "2.7.1",
@@ -1161,7 +1161,7 @@
     "drivers": {
         "MySQL": {
             "package": "ErisPulse-Storage-MySQL",
-            "version": "0.1.3",
+            "version": "0.1.4",
             "author": "ErisPulse",
             "description": "MySQL / MariaDB storage driver — async-native, fail-soft, drop-in via config | MySQL / MariaDB 存储驱动——异步原生、故障软降级、改配置即用",
             "min_sdk_version": "2.13.0.dev0",
@@ -1182,7 +1182,7 @@
         },
         "PostgreSQL": {
             "package": "ErisPulse-Storage-Postgres",
-            "version": "0.1.3",
+            "version": "0.1.4",
             "author": "ErisPulse",
             "description": "PostgreSQL storage driver — async-native, fail-soft, drop-in via config | PostgreSQL 存储驱动——异步原生、故障软降级、改配置即用",
             "min_sdk_version": "2.13.0.dev0",
