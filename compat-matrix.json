@@ -1,9 +1,10 @@
 {
-  "updated": "2026-12-12T14:30:55Z",
+  "updated": "2026-12-12T14:41:39Z",
   "sdk_columns": [
     "2.7.1",
     "2.10.0",
     "2.11.1",
+    "2.11.2",
     "2.12.1",
     "2.12.3",
     "2.13.0.dev0"
@@ -63,6 +64,24 @@
       "seconds": 6.5,
       "tested_at": "2026-12-12T14:29:40Z"
     },
+    "ErisPulse-BilibiliAdapter@0.3.6|2.11.2": {
+      "status": "pass",
+      "summary": "smoke 3/3; no-test-suite",
+      "seconds": 3.5,
+      "tested_at": "2026-12-12T14:40:23Z"
+    },
+    "ErisPulse-BilibiliAdapter@0.3.6|2.12.3": {
+      "status": "pass",
+      "summary": "smoke 3/3; no-test-suite",
+      "seconds": 1.4,
+      "tested_at": "2026-12-12T14:40:26Z"
+    },
+    "ErisPulse-BilibiliAdapter@0.3.6|2.13.0.dev0": {
+      "status": "pass",
+      "summary": "smoke 3/3; no-test-suite",
+      "seconds": 1.4,
+      "tested_at": "2026-12-12T14:40:28Z"
+    },
     "ErisPulse-DiscordAdapter@4.4.7|2.12.1": {
       "status": "pass",
       "summary": "smoke 2/2; pytest 37 passed in 1.18s",
@@ -74,6 +93,24 @@
       "summary": "smoke 2/2; pytest 37 passed in 1.00s",
       "seconds": 8.7,
       "tested_at": "2026-12-11T05:58:19Z"
+    },
+    "ErisPulse-DiscordAdapter@4.4.9|2.12.3": {
+      "status": "pass",
+      "summary": "smoke 2/2; pytest 37 passed in 0.21s",
+      "seconds": 1.3,
+      "tested_at": "2026-12-12T14:40:28Z"
+    },
+    "ErisPulse-DiscordAdapter@4.4.9|2.13.0.dev0": {
+      "status": "pass",
+      "summary": "smoke 2/2; pytest 37 passed in 0.21s",
+      "seconds": 1.3,
+      "tested_at": "2026-12-12T14:40:30Z"
+    },
+    "ErisPulse-DiscordAdapter@4.4.9|2.7.1": {
+      "status": "pass",
+      "summary": "smoke 2/2; pytest 37 passed in 0.19s",
+      "seconds": 2.4,
+      "tested_at": "2026-12-12T14:40:26Z"
     },
     "ErisPulse-EmailAdapter@4.3.5|2.12.3": {
       "status": "fail",
@@ -147,6 +184,24 @@
       "seconds": 1.9,
       "tested_at": "2026-12-11T09:19:19Z"
     },
+    "ErisPulse-Ideaura@4.3.7|2.12.3": {
+      "status": "pass",
+      "summary": "smoke 3/3; no-test-suite",
+      "seconds": 1.0,
+      "tested_at": "2026-12-12T14:40:24Z"
+    },
+    "ErisPulse-Ideaura@4.3.7|2.13.0.dev0": {
+      "status": "pass",
+      "summary": "smoke 3/3; no-test-suite",
+      "seconds": 0.9,
+      "tested_at": "2026-12-12T14:40:25Z"
+    },
+    "ErisPulse-Ideaura@4.3.7|2.7.1": {
+      "status": "pass",
+      "summary": "smoke 3/3; no-test-suite",
+      "seconds": 2.4,
+      "tested_at": "2026-12-12T14:40:22Z"
+    },
     "ErisPulse-KookAdapter@4.3.11|2.12.3": {
       "status": "pass",
       "summary": "smoke 3/3; no-test-suite",
@@ -165,6 +220,24 @@
       "seconds": 1.7,
       "tested_at": "2026-12-11T09:19:14Z"
     },
+    "ErisPulse-KookAdapter@4.3.12|2.12.3": {
+      "status": "pass",
+      "summary": "smoke 3/3; no-test-suite",
+      "seconds": 1.0,
+      "tested_at": "2026-12-12T14:40:25Z"
+    },
+    "ErisPulse-KookAdapter@4.3.12|2.13.0.dev0": {
+      "status": "pass",
+      "summary": "smoke 3/3; no-test-suite",
+      "seconds": 0.8,
+      "tested_at": "2026-12-12T14:40:26Z"
+    },
+    "ErisPulse-KookAdapter@4.3.12|2.7.1": {
+      "status": "pass",
+      "summary": "smoke 3/3; no-test-suite",
+      "seconds": 2.4,
+      "tested_at": "2026-12-12T14:40:23Z"
+    },
     "ErisPulse-MatrixAdapter@4.6.6|2.12.3": {
       "status": "pass",
       "summary": "smoke 2/2; pytest 41 passed in 0.58s",
@@ -182,6 +255,24 @@
       "summary": "smoke 2/2; pytest 41 passed in 0.57s",
       "seconds": 5.4,
       "tested_at": "2026-12-11T09:19:28Z"
+    },
+    "ErisPulse-MatrixAdapter@4.6.7|2.12.3": {
+      "status": "pass",
+      "summary": "smoke 2/2; pytest 41 passed in 0.38s",
+      "seconds": 2.3,
+      "tested_at": "2026-12-12T14:40:42Z"
+    },
+    "ErisPulse-MatrixAdapter@4.6.7|2.13.0.dev0": {
+      "status": "pass",
+      "summary": "smoke 2/2; pytest 41 passed in 0.52s",
+      "seconds": 2.5,
+      "tested_at": "2026-12-12T14:40:44Z"
+    },
+    "ErisPulse-MatrixAdapter@4.6.7|2.7.1": {
+      "status": "pass",
+      "summary": "smoke 2/2; pytest 41 passed in 0.37s",
+      "seconds": 4.0,
+      "tested_at": "2026-12-12T14:40:38Z"
     },
     "ErisPulse-MinecraftAdapter@0.1.5|2.10.0": {
       "status": "fail",
@@ -213,6 +304,24 @@
       "seconds": 2.2,
       "tested_at": "2026-12-11T09:19:29Z"
     },
+    "ErisPulse-MinecraftAdapter@0.1.6|2.12.3": {
+      "status": "pass",
+      "summary": "smoke 3/3; pytest 18 passed in 0.22s",
+      "seconds": 1.5,
+      "tested_at": "2026-12-12T14:40:43Z"
+    },
+    "ErisPulse-MinecraftAdapter@0.1.6|2.13.0.dev0": {
+      "status": "pass",
+      "summary": "smoke 3/3; pytest 18 passed in 0.23s",
+      "seconds": 1.6,
+      "tested_at": "2026-12-12T14:40:45Z"
+    },
+    "ErisPulse-MinecraftAdapter@0.1.6|2.7.1": {
+      "status": "pass",
+      "summary": "smoke 3/3; sdist-tests-failed (advisory, sdist origin)",
+      "seconds": 2.7,
+      "tested_at": "2026-12-12T14:40:40Z"
+    },
     "ErisPulse-OneBot11Adapter@4.6.8|2.12.3": {
       "status": "pass",
       "summary": "smoke 3/3; no-test-suite",
@@ -230,6 +339,24 @@
       "summary": "smoke 3/3; no-test-suite",
       "seconds": 2.2,
       "tested_at": "2026-12-11T09:19:35Z"
+    },
+    "ErisPulse-OneBot11Adapter@4.6.9|2.12.3": {
+      "status": "pass",
+      "summary": "smoke 3/3; no-test-suite",
+      "seconds": 0.8,
+      "tested_at": "2026-12-12T14:40:45Z"
+    },
+    "ErisPulse-OneBot11Adapter@4.6.9|2.13.0.dev0": {
+      "status": "pass",
+      "summary": "smoke 3/3; no-test-suite",
+      "seconds": 0.8,
+      "tested_at": "2026-12-12T14:40:46Z"
+    },
+    "ErisPulse-OneBot11Adapter@4.6.9|2.7.1": {
+      "status": "pass",
+      "summary": "smoke 3/3; no-test-suite",
+      "seconds": 2.0,
+      "tested_at": "2026-12-12T14:40:43Z"
     },
     "ErisPulse-OneBot12Adapter@4.6.6|2.10.0": {
       "status": "fail",
@@ -260,6 +387,24 @@
       "summary": "smoke 3/3; pytest:  'current_event_account' from 'ErisPulse.runtime.context' (/tmp/compat-cell-i4j6vt5a/.venv/lib/python3.12/site-packages/ErisPulse/runtime/context.py)\n=========================== short test summary info ============================\nERROR sdist/erispulse_onebot12adapter-4.6.6/tests/test_send_contract.py\n!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n1 error in 0.15s",
       "seconds": 2.9,
       "tested_at": "2026-12-11T09:19:37Z"
+    },
+    "ErisPulse-OneBot12Adapter@4.6.8|2.12.3": {
+      "status": "pass",
+      "summary": "smoke 3/3; pytest 42 passed in 0.25s",
+      "seconds": 1.5,
+      "tested_at": "2026-12-12T14:40:51Z"
+    },
+    "ErisPulse-OneBot12Adapter@4.6.8|2.13.0.dev0": {
+      "status": "pass",
+      "summary": "smoke 3/3; pytest 42 passed in 0.25s",
+      "seconds": 1.5,
+      "tested_at": "2026-12-12T14:40:52Z"
+    },
+    "ErisPulse-OneBot12Adapter@4.6.8|2.7.1": {
+      "status": "pass",
+      "summary": "smoke 3/3; sdist-tests-unrunnable (collection error)",
+      "seconds": 2.5,
+      "tested_at": "2026-12-12T14:40:48Z"
     },
     "ErisPulse-OopzAdapter@0.1.4|2.12.3": {
       "status": "fail",
@@ -315,6 +460,24 @@
       "seconds": 9.0,
       "tested_at": "2026-12-12T14:28:30Z"
     },
+    "ErisPulse-OopzAdapter@0.1.6|2.12.3": {
+      "status": "pass",
+      "summary": "smoke 3/3; pytest 108 passed in 0.71s",
+      "seconds": 2.4,
+      "tested_at": "2026-12-12T14:41:01Z"
+    },
+    "ErisPulse-OopzAdapter@0.1.6|2.13.0.dev0": {
+      "status": "pass",
+      "summary": "smoke 3/3; pytest 108 passed in 0.72s",
+      "seconds": 2.6,
+      "tested_at": "2026-12-12T14:41:04Z"
+    },
+    "ErisPulse-OopzAdapter@0.1.6|2.7.1": {
+      "status": "pass",
+      "summary": "smoke 3/3; pytest 108 passed in 0.69s",
+      "seconds": 3.9,
+      "tested_at": "2026-12-12T14:40:57Z"
+    },
     "ErisPulse-QQBotAdapter@5.3.8|2.12.3": {
       "status": "pass",
       "summary": "smoke 3/3; pytest 37 passed in 0.14s",
@@ -332,6 +495,24 @@
       "summary": "smoke 3/3; pytest 37 passed in 0.15s",
       "seconds": 3.0,
       "tested_at": "2026-12-11T09:19:50Z"
+    },
+    "ErisPulse-QQBotAdapter@5.3.9|2.12.3": {
+      "status": "pass",
+      "summary": "smoke 3/3; pytest 37 passed in 0.22s",
+      "seconds": 2.0,
+      "tested_at": "2026-12-12T14:41:04Z"
+    },
+    "ErisPulse-QQBotAdapter@5.3.9|2.13.0.dev0": {
+      "status": "pass",
+      "summary": "smoke 3/3; pytest 37 passed in 0.23s",
+      "seconds": 2.0,
+      "tested_at": "2026-12-12T14:41:06Z"
+    },
+    "ErisPulse-QQBotAdapter@5.3.9|2.7.1": {
+      "status": "pass",
+      "summary": "smoke 3/3; pytest 37 passed in 0.21s",
+      "seconds": 3.5,
+      "tested_at": "2026-12-12T14:41:00Z"
     },
     "ErisPulse-SandboxAdapter@4.2.6|2.12.3": {
       "status": "fail",
@@ -405,6 +586,24 @@
       "seconds": 1.7,
       "tested_at": "2026-12-11T09:20:06Z"
     },
+    "ErisPulse-SnowLumaAdapter@0.3.6|2.12.3": {
+      "status": "pass",
+      "summary": "smoke 3/3; no-test-suite",
+      "seconds": 1.0,
+      "tested_at": "2026-12-12T14:41:01Z"
+    },
+    "ErisPulse-SnowLumaAdapter@0.3.6|2.13.0.dev0": {
+      "status": "pass",
+      "summary": "smoke 3/3; no-test-suite",
+      "seconds": 0.9,
+      "tested_at": "2026-12-12T14:41:02Z"
+    },
+    "ErisPulse-SnowLumaAdapter@0.3.6|2.7.1": {
+      "status": "pass",
+      "summary": "smoke 3/3; no-test-suite",
+      "seconds": 2.0,
+      "tested_at": "2026-12-12T14:40:59Z"
+    },
     "ErisPulse-Storage-MySQL@0.1.2|2.12.1": {
       "status": "pass",
       "summary": "smoke 3/3; no-test-suite",
@@ -417,6 +616,18 @@
       "seconds": 7.0,
       "tested_at": "2026-12-11T05:56:38Z"
     },
+    "ErisPulse-Storage-MySQL@0.1.4|2.12.3": {
+      "status": "fail",
+      "summary": "install: error: No solution found when resolving dependencies\n  cause: Because erispulse-storage-mysql>=0.1.4 depends on erispulse>=2.13.0.dev0 and you require erispulse==2.12.3, we can conclude that your requirements and erispulse-storage-mysql>=0.1.4 are incompatible.\n         And because you require erispulse-storage-mysql==0.1.4, we can conclude that your requirements are unsatisfiable.",
+      "seconds": 0.9,
+      "tested_at": "2026-12-12T14:41:12Z"
+    },
+    "ErisPulse-Storage-MySQL@0.1.4|2.13.0.dev0": {
+      "status": "pass",
+      "summary": "smoke 3/3; no-test-suite",
+      "seconds": 1.3,
+      "tested_at": "2026-12-12T14:41:13Z"
+    },
     "ErisPulse-Storage-Postgres@0.1.2|2.12.3": {
       "status": "pass",
       "summary": "smoke 3/3; no-test-suite",
@@ -428,6 +639,18 @@
       "summary": "smoke 3/3; no-test-suite",
       "seconds": 0.9,
       "tested_at": "2026-12-11T09:20:07Z"
+    },
+    "ErisPulse-Storage-Postgres@0.1.4|2.12.3": {
+      "status": "fail",
+      "summary": "install: error: No solution found when resolving dependencies\n  cause: Because erispulse-storage-postgres>=0.1.4 depends on erispulse>=2.13.0.dev0 and you require erispulse==2.12.3, we can conclude that your requirements and erispulse-storage-postgres>=0.1.4 are incompatible.\n         And because you require erispulse-storage-postgres==0.1.4, we can conclude that your requirements are unsatisfiable.",
+      "seconds": 1.0,
+      "tested_at": "2026-12-12T14:41:14Z"
+    },
+    "ErisPulse-Storage-Postgres@0.1.4|2.13.0.dev0": {
+      "status": "pass",
+      "summary": "smoke 3/3; no-test-suite",
+      "seconds": 1.4,
+      "tested_at": "2026-12-12T14:41:15Z"
     },
     "ErisPulse-TelegramAdapter@4.3.8|2.12.3": {
       "status": "pass",
@@ -447,6 +670,24 @@
       "seconds": 2.8,
       "tested_at": "2026-12-11T09:20:05Z"
     },
+    "ErisPulse-TelegramAdapter@4.3.9|2.12.3": {
+      "status": "pass",
+      "summary": "smoke 2/2; pytest 34 passed in 0.14s",
+      "seconds": 1.4,
+      "tested_at": "2026-12-12T14:41:22Z"
+    },
+    "ErisPulse-TelegramAdapter@4.3.9|2.13.0.dev0": {
+      "status": "pass",
+      "summary": "smoke 2/2; pytest 34 passed in 0.15s",
+      "seconds": 1.4,
+      "tested_at": "2026-12-12T14:41:23Z"
+    },
+    "ErisPulse-TelegramAdapter@4.3.9|2.7.1": {
+      "status": "pass",
+      "summary": "smoke 2/2; pytest 34 passed in 0.11s",
+      "seconds": 2.6,
+      "tested_at": "2026-12-12T14:41:19Z"
+    },
     "ErisPulse-TerminalAdapter@1.2.5|2.12.3": {
       "status": "pass",
       "summary": "smoke 3/3; pytest 18 passed in 0.16s",
@@ -464,6 +705,24 @@
       "summary": "smoke 3/3; pytest 18 passed in 0.16s",
       "seconds": 2.9,
       "tested_at": "2026-12-11T09:20:09Z"
+    },
+    "ErisPulse-TerminalAdapter@1.2.6|2.12.3": {
+      "status": "pass",
+      "summary": "smoke 3/3; pytest 21 passed in 0.18s",
+      "seconds": 1.6,
+      "tested_at": "2026-12-12T14:41:25Z"
+    },
+    "ErisPulse-TerminalAdapter@1.2.6|2.13.0.dev0": {
+      "status": "pass",
+      "summary": "smoke 3/3; pytest 21 passed in 0.19s",
+      "seconds": 1.5,
+      "tested_at": "2026-12-12T14:41:26Z"
+    },
+    "ErisPulse-TerminalAdapter@1.2.6|2.7.1": {
+      "status": "pass",
+      "summary": "smoke 3/3; pytest 21 passed in 0.18s",
+      "seconds": 2.8,
+      "tested_at": "2026-12-12T14:41:22Z"
     },
     "ErisPulse-WeComAdapter@0.1.7|2.12.3": {
       "status": "fail",
@@ -738,19 +997,17 @@
   },
   "spans": {
     "ErisPulse-BilibiliAdapter": {
+      "min_tested": "2.11.2",
+      "max_tested": "2.13.0.dev0",
+      "contiguous_from": "2.11.2",
+      "contiguous_to": "2.13.0.dev0",
+      "declared_min": "2.11.1",
+      "declaration_mismatch": false
+    },
+    "ErisPulse-DiscordAdapter": {
       "min_tested": "2.7.1",
       "max_tested": "2.13.0.dev0",
       "contiguous_from": "2.7.1",
-      "contiguous_to": "2.12.3",
-      "declared_min": "2.11.1",
-      "declaration_mismatch": true,
-      "blocked_on": "upstream-fix",
-      "note": "2.13.0.dev0 失败：SDK 2.13 移除 apscheduler 传递依赖，BilibiliAdapter 未自声明依赖（No module named 'apscheduler.schedulers'），待上游修复版本发布后增量刷新"
-    },
-    "ErisPulse-DiscordAdapter": {
-      "min_tested": "2.12.1",
-      "max_tested": "2.13.0.dev0",
-      "contiguous_from": "2.12.1",
       "contiguous_to": "2.13.0.dev0",
       "declared_min": "2.7.0",
       "declaration_mismatch": false
@@ -766,8 +1023,8 @@
     "ErisPulse-Ideaura": {
       "min_tested": "2.7.1",
       "max_tested": "2.13.0.dev0",
-      "contiguous_from": null,
-      "contiguous_to": null,
+      "contiguous_from": "2.7.1",
+      "contiguous_to": "2.13.0.dev0",
       "declared_min": "2.7.0",
       "declaration_mismatch": false
     },
@@ -790,7 +1047,7 @@
     "ErisPulse-MinecraftAdapter": {
       "min_tested": "2.7.1",
       "max_tested": "2.13.0.dev0",
-      "contiguous_from": "2.11.1",
+      "contiguous_from": "2.7.1",
       "contiguous_to": "2.13.0.dev0",
       "declared_min": "2.7.0",
       "declaration_mismatch": false
@@ -806,7 +1063,7 @@
     "ErisPulse-OneBot12Adapter": {
       "min_tested": "2.7.1",
       "max_tested": "2.13.0.dev0",
-      "contiguous_from": "2.12.3",
+      "contiguous_from": "2.7.1",
       "contiguous_to": "2.13.0.dev0",
       "declared_min": "2.7.0",
       "declaration_mismatch": false
@@ -844,19 +1101,19 @@
       "declaration_mismatch": false
     },
     "ErisPulse-Storage-MySQL": {
-      "min_tested": "2.12.1",
+      "min_tested": "2.12.3",
       "max_tested": "2.13.0.dev0",
-      "contiguous_from": "2.12.1",
+      "contiguous_from": "2.13.0.dev0",
       "contiguous_to": "2.13.0.dev0",
-      "declared_min": "2.12.1",
+      "declared_min": "2.13.0.dev0",
       "declaration_mismatch": false
     },
     "ErisPulse-Storage-Postgres": {
       "min_tested": "2.12.3",
       "max_tested": "2.13.0.dev0",
-      "contiguous_from": "2.12.3",
+      "contiguous_from": "2.13.0.dev0",
       "contiguous_to": "2.13.0.dev0",
-      "declared_min": "2.12.1",
+      "declared_min": "2.13.0.dev0",
       "declaration_mismatch": false
     },
     "ErisPulse-TelegramAdapter": {
@@ -918,14 +1175,14 @@
   },
   "packages": {
     "ErisPulse-BilibiliAdapter": {
-      "version": "0.3.5",
-      "upload_time": "2026-12-11T12:22:38.869436Z",
+      "version": "0.3.6",
+      "upload_time": "2026-12-12T14:36:33.664827Z",
       "min_sdk_version": "2.11.1",
       "container": "adapters"
     },
     "ErisPulse-DiscordAdapter": {
-      "version": "4.4.7",
-      "upload_time": "2026-12-11T04:18:38.325894Z",
+      "version": "4.4.9",
+      "upload_time": "2026-12-11T14:02:23.560372Z",
       "min_sdk_version": "2.7.0",
       "container": "adapters"
     },
@@ -936,50 +1193,50 @@
       "container": "adapters"
     },
     "ErisPulse-Ideaura": {
-      "version": "4.3.6",
-      "upload_time": "2026-12-11T05:57:56.322932Z",
+      "version": "4.3.7",
+      "upload_time": "2026-12-11T12:24:19.916167Z",
       "min_sdk_version": "2.7.0",
       "container": "adapters"
     },
     "ErisPulse-KookAdapter": {
-      "version": "4.3.11",
-      "upload_time": "2026-12-11T04:21:08.223939Z",
+      "version": "4.3.12",
+      "upload_time": "2026-12-11T12:15:42.233759Z",
       "min_sdk_version": "2.7.0",
       "container": "adapters"
     },
     "ErisPulse-MatrixAdapter": {
-      "version": "4.6.6",
-      "upload_time": "2026-12-11T05:57:34.781999Z",
+      "version": "4.6.7",
+      "upload_time": "2026-12-11T12:15:44.169453Z",
       "min_sdk_version": "2.7.0",
       "container": "adapters"
     },
     "ErisPulse-MinecraftAdapter": {
-      "version": "0.1.5",
-      "upload_time": "2026-12-11T05:57:55.658387Z",
+      "version": "0.1.6",
+      "upload_time": "2026-12-11T12:17:18.501940Z",
       "min_sdk_version": "2.7.0",
       "container": "adapters"
     },
     "ErisPulse-OneBot11Adapter": {
-      "version": "4.6.8",
-      "upload_time": "2026-12-11T07:42:53.145203Z",
+      "version": "4.6.9",
+      "upload_time": "2026-12-11T12:19:37.743948Z",
       "min_sdk_version": "2.7.0",
       "container": "adapters"
     },
     "ErisPulse-OneBot12Adapter": {
-      "version": "4.6.6",
-      "upload_time": "2026-12-11T07:42:53.624461Z",
+      "version": "4.6.8",
+      "upload_time": "2026-12-11T14:22:25.827759Z",
       "min_sdk_version": "2.7.0",
       "container": "adapters"
     },
     "ErisPulse-OopzAdapter": {
-      "version": "0.1.5",
-      "upload_time": "2026-12-11T12:18:21.973887Z",
+      "version": "0.1.6",
+      "upload_time": "2026-12-12T14:36:28.844435Z",
       "min_sdk_version": "2.7.1",
       "container": "adapters"
     },
     "ErisPulse-QQBotAdapter": {
-      "version": "5.3.8",
-      "upload_time": "2026-12-11T04:14:33.499611Z",
+      "version": "5.3.9",
+      "upload_time": "2026-12-11T12:18:32.330875Z",
       "min_sdk_version": "2.7.0",
       "container": "adapters"
     },
@@ -990,32 +1247,32 @@
       "container": "adapters"
     },
     "ErisPulse-SnowLumaAdapter": {
-      "version": "0.3.5",
-      "upload_time": "2026-11-10T14:49:33.835245Z",
+      "version": "0.3.6",
+      "upload_time": "2026-12-11T14:19:59.860052Z",
       "min_sdk_version": "2.7.0",
       "container": "adapters"
     },
     "ErisPulse-Storage-MySQL": {
-      "version": "0.1.2",
-      "upload_time": "2026-12-10T08:46:41.215991Z",
-      "min_sdk_version": "2.12.1",
+      "version": "0.1.4",
+      "upload_time": "2026-12-12T05:42:51.201645Z",
+      "min_sdk_version": "2.13.0.dev0",
       "container": "drivers"
     },
     "ErisPulse-Storage-Postgres": {
-      "version": "0.1.2",
-      "upload_time": "2026-12-10T08:46:49.739875Z",
-      "min_sdk_version": "2.12.1",
+      "version": "0.1.4",
+      "upload_time": "2026-12-12T05:42:51.597388Z",
+      "min_sdk_version": "2.13.0.dev0",
       "container": "drivers"
     },
     "ErisPulse-TelegramAdapter": {
-      "version": "4.3.8",
-      "upload_time": "2026-12-11T05:57:47.166285Z",
+      "version": "4.3.9",
+      "upload_time": "2026-12-11T12:15:48.308091Z",
       "min_sdk_version": "2.7.0",
       "container": "adapters"
     },
     "ErisPulse-TerminalAdapter": {
-      "version": "1.2.5",
-      "upload_time": "2026-12-11T07:42:56.489088Z",
+      "version": "1.2.6",
+      "upload_time": "2026-12-11T12:34:56.237986Z",
       "min_sdk_version": "2.7.0",
       "container": "adapters"
     },
