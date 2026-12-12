@@ -66,8 +66,9 @@ epsdk install Weather
 
 `compat-matrix.json` 記錄包 × SDK 版本的實測兼容性，由 [`compat-matrix.yml`](.github/workflows/compat-matrix.yml) 增量更新：
 
-- 觸發：每日 03:30 UTC 探測 PyPI 包版本/上傳時間與 SDK 新版本（含 dev），**無變更不跑**；`workflow_dispatch` 支持 `full`（全量重測）與 `packages`（逗號分隔包名列表）。
+- 觸發：每日 03:30 UTC 探測 PyPI 包版本/上傳時間與 SDK 新版本（含 dev），**無變更不跑**；每週（週一 04:00 UTC）全量刷新 conformance + 真庫存儲檔；`workflow_dispatch` 支持 `full`（全量重測）、`packages`（逗號分隔包名）、`tier`（`auto` / `smoke` / `conformance` / `storage` / `all`）與 `conformance_force`。
 - 範圍：首期 `adapters` + `drivers`；`modules` / `clis` 二期。
+- 檔位：`smoke` 為每日基線（入口點冒煙 + 聲明地板，開銷低）。`conformance` 檔由包版本變更（cells 已測版本 vs `packages.json`）或每週觸發：格在既有 smoke 上裝對應 SDK 列與最新發佈 `ErisPulse-Testing`，按容器跑 `assert_adapter_contract` / `assert_module_contract`；結果寫入格 `conformance` 欄位，不改 `status` 語義（kit 發佈早於套件時記 `kit-unavailable`）。`storage` 檔由存儲驅動版本變更或每週觸發：從 SDK 倉對應 `v<version>` tag 或 `Develop/v2` 拉 `tests/conformance/storage` 夾具，真庫 DSN 經 secrets 注入，缺 DSN 的後端 skip 明示；結果寫入格 `storage` 欄位。
 - 採樣：三點式——聲明 `min_sdk_version` 所在 minor 的末 patch、最新穩定、當前 dev；無聲明取最近 3 個 minor 各末 patch。格失敗在失敗區間二分補點，最多 2 層。
 - 執行：每格獨立 uv venv 裝 `ErisPulse==<sdk>` + `pkg==<ver>`；入口點冒煙（加載/離線實例化/ConfigClass schema/驅動註冊）+ 包內離線 pytest（排除 `manual/`、僅回環禁外網）；無測試標 `no-test-suite`。單格 10 分鐘超時，並發 4。
 - 結果：`pass/fail/n/a/skip` + 摘要 + 耗時提交回 `2x`；未變格復用緩存。低於包聲明 `min_sdk_version` 的失敗格記 `n/a`（informational，摘要註 `below-declared-floor`），不計入紅統計與連續通過區間；僅 ≥ 聲明地板的失敗維持 `fail`。`spans.contiguous_from` 從聲明地板起算，`spans.declaration_mismatch=true` 表示聲明最低版本高於實測連續通過下界（餵 MIN_SDK lint）。

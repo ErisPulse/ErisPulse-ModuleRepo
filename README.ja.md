@@ -66,8 +66,9 @@ epsdk install Weather
 
 `compat-matrix.json` はパッケージ × SDK バージョンの実測互換性を記録し、[`compat-matrix.yml`](.github/workflows/compat-matrix.yml) が差分更新します：
 
-- トリガー：毎日 03:30 UTC に PyPI のパッケージバージョン/アップロード時刻と SDK 新バージョン（dev 含む）を確認し、**変更がなければ実行しない**。`workflow_dispatch` は `full`（全量再テスト）と `packages`（カンマ区切りパッケージ名リスト）に対応。
+- トリガー：毎日 03:30 UTC に PyPI のパッケージバージョン/アップロード時刻と SDK 新バージョン（dev 含む）を確認し、**変更がなければ実行しない**。毎週（月曜 04:00 UTC）に conformance + 実 DB ストレージ档を全量更新。`workflow_dispatch` は `full`（全量再テスト）、`packages`（カンマ区切りパッケージ名リスト）、`tier`（`auto` / `smoke` / `conformance` / `storage` / `all`）、`conformance_force` に対応。
 - 範囲：第1期は `adapters` + `drivers`。`modules` / `clis` は第2期。
+- レベル：`smoke` は毎日のベースライン（エントリーポイントのスモーク + 宣言フロア、低コスト）。`conformance` レベルはパッケージバージョン変更（cells の実測バージョン vs `packages.json`）または毎週トリガー：セルは既存 smoke の上に対応 SDK 列と最新リリースの `ErisPulse-Testing` をインストールし、コンテナ種別に応じて `assert_adapter_contract` / `assert_module_contract` を実行。結果はセルの `conformance` フィールドに書き込み、`status` の意味は変えない（kit のリリースがスイートより古い場合は `kit-unavailable`）。`storage` レベルはストレージドライバーのバージョン変更または毎週トリガー：SDK リポジトリの対応 `v<version>` タグまたは `Develop/v2` から `tests/conformance/storage` フィクスチャを取得し、実 DB の DSN は secrets から注入、DSN のないバックエンドは明示的に skip。結果はセルの `storage` フィールドに書き込む。
 - サンプリング：3点式——宣言された `min_sdk_version` が属する minor の最終 patch、最新安定版、現在の dev。宣言がなければ直近3つの minor の各最終 patch。セルが失敗したら失敗区間内で二分探索により点を補い、最大2層。
 - 実行：セルごとに独立した uv venv で `ErisPulse==<sdk>` + `pkg==<ver>` をインストール。エントリーポイントのスモーク（ロード/オフラインインスタンス化/ConfigClass schema/ドライバー登録）+ パッケージ内のオフライン pytest（`manual/` を除外、ループバックのみで外部ネットワーク禁止）。テストがない場合は `no-test-suite` と表記。1セル10分タイムアウト、並行度4。
 - 結果：`pass/fail/n/a/skip` + サマリー + 所要時間を `2x` にコミットして回す。未変更セルはキャッシュを再利用。パッケージ宣言の `min_sdk_version` 未満で失敗したセルは `n/a`（informational、サマリーに `below-declared-floor`）として記録し、赤集計と連続合格区間に含めない。宣言フロア以上の失敗のみ `fail` のまま。`spans.contiguous_from` は宣言フロアから起算し、`spans.declaration_mismatch=true` は宣言された最低バージョンが実測の連続合格下限より高いことを示す（MIN_SDK lint に供給）。

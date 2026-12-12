@@ -1,4 +1,4 @@
-"""compat_matrix harness 的离线单元测试：smoke 实例化契约、sdist 测试退化口径、声明地板 n/a 口径、span 根因备注。"""
+"""compat_matrix harness 的离线单元测试：smoke 实例化契约、sdist 测试退化口径、声明地板 n/a 口径、span 根因备注、分层档位判定。"""
 
 import argparse
 import inspect
@@ -265,6 +265,7 @@ def test_detect_explicit_packages_force_rerun(monkeypatch, tmp_path):
     }
     monkeypatch.setattr(cm, "sdk_releases", lambda: ["2.7.1", "2.11.1"])
     monkeypatch.setattr(cm, "pypi_latest", lambda name: ("1.0.0", "u"))
+    monkeypatch.setattr(cm, "kit_latest", lambda: ("0.2.0", None))
     args = argparse.Namespace(
         packages_json=_write(tmp_path / "packages.json", packages_json),
         matrix=_write(tmp_path / "compat-matrix.json", matrix),
@@ -290,6 +291,7 @@ def test_detect_unchanged_without_explicit_packages(monkeypatch, tmp_path):
     }
     monkeypatch.setattr(cm, "sdk_releases", lambda: ["2.7.1", "2.11.1"])
     monkeypatch.setattr(cm, "pypi_latest", lambda name: ("1.0.0", "u"))
+    monkeypatch.setattr(cm, "kit_latest", lambda: ("0.2.0", None))
     args = argparse.Namespace(
         packages_json=_write(tmp_path / "packages.json", packages_json),
         matrix=_write(tmp_path / "compat-matrix.json", matrix),
@@ -302,3 +304,255 @@ def test_detect_unchanged_without_explicit_packages(monkeypatch, tmp_path):
     out = json.loads((tmp_path / "detect.json").read_text(encoding="utf-8"))
     assert out["changed"] is False
     assert out["matrix_packages"] == []
+
+
+# ---- P4 分层编排：conformance 档（契约断言）判定与缓存 ----
+
+DRIVER = "ErisPulse-Storage-MySQL"
+
+
+def test_conformance_skip_reason_by_container_and_kit_floor():
+    # 驱动/CLI 无对应契约断言函数：整格 skip 并注明容器类型
+    assert cm.conformance_skip_reason("drivers", "2.13.0.dev0") == \
+        "no-contract-for-container:drivers"
+    # SDK 列低于 ErisPulse-Testing 声明的最低框架版本：skip 而非 fail
+    reason = cm.conformance_skip_reason("adapters", "2.7.1")
+    assert reason.startswith("below-kit-min-sdk")
+    assert "2.8.5" in reason
+    # 可执行档位
+    assert cm.conformance_skip_reason("adapters", "2.12.3") is None
+    assert cm.conformance_skip_reason("modules", "2.13.0.dev0") is None
+
+
+def test_cell_conformance_reusable_keyed_by_kit_version():
+    cell = {"status": "pass", "conformance": {"status": "pass", "kit_version": "0.2.0"}}
+    assert cm.cell_conformance_reusable(cell, "0.2.0", False) is True
+    # kit 新版本发布 → 缓存失效，格需重跑契约
+    assert cm.cell_conformance_reusable(cell, "0.3.0", False) is False
+    # 强制重跑忽略缓存
+    assert cm.cell_conformance_reusable(cell, "0.2.0", True) is False
+    assert cm.cell_conformance_reusable({}, "0.2.0", False) is False
+    running = {"conformance": {"status": "running", "kit_version": "0.2.0"}}
+    assert cm.cell_conformance_reusable(running, "0.2.0", False) is False
+
+
+def test_parse_probe_output_kit_unavailable():
+    out = cm.parse_probe_output(
+        'noise line\n'
+        '{"status": "kit-unavailable", "summary": "ModuleNotFoundError: conformance"}\n')
+    assert out["status"] == "kit-unavailable"
+    assert "conformance" in out["summary"]
+    # 输出不可解析按 fail 兜底（契约探针异常不得静默）
+    assert cm.parse_probe_output("boom")["status"] == "fail"
+    assert cm.parse_probe_output("")["status"] == "fail"
+    # 未知状态值不采信
+    assert cm.parse_probe_output('{"status": "running"}')["status"] == "fail"
+
+
+def test_storage_ref_maps_prerelease_to_develop_branch():
+    assert cm.storage_ref("2.13.0.dev0") == "Develop/v2"
+    assert cm.storage_ref("2.12.3") == "v2.12.3"
+
+
+def test_storage_backend_plan_skips_missing_dsn():
+    plan = cm.storage_backend_plan({"ERISPULSE_STORAGE_MYSQL_HOST": "db.internal"})
+    assert plan["sqlite"] == "run"
+    assert plan["mysql"] == "run"
+    assert plan["postgres"].startswith("skip(no-dsn")
+    assert "ERISPULSE_STORAGE_POSTGRES_HOST" in plan["postgres"]
+    full = cm.storage_backend_plan({
+        "ERISPULSE_STORAGE_MYSQL_HOST": "m",
+        "ERISPULSE_STORAGE_POSTGRES_HOST": "p",
+    })
+    assert set(full.values()) == {"run"}
+
+
+def _driver_meta(version="0.1.4"):
+    return {"version": version, "upload_time": "u",
+            "min_sdk_version": "2.13.0.dev0", "container": "drivers"}
+
+
+def test_storage_targets_only_floor_eligible_columns():
+    columns = ["2.12.3", "2.13.0.dev0"]
+    cells = {f"{DRIVER}@0.1.4|2.13.0.dev0": {"status": "pass"}}
+    targets = cm.storage_targets(columns, {DRIVER: _driver_meta()}, cells)
+    # 驱动声明地板 2.13.0.dev0：2.12.3 列不跑；缺结果的 dev 列入选并映射分支
+    assert targets == [{"column": "2.13.0.dev0", "ref": "Develop/v2"}]
+    # 已有定论结果 → 无变更不跑
+    cells[f"{DRIVER}@0.1.4|2.13.0.dev0"]["storage"] = {"status": "pass"}
+    assert cm.storage_targets(columns, {DRIVER: _driver_meta()}, cells) == []
+    # 周刷新忽略缓存
+    assert cm.storage_targets(columns, {DRIVER: _driver_meta()}, cells,
+                              include_cached=True) == \
+        [{"column": "2.13.0.dev0", "ref": "Develop/v2"}]
+
+
+def _detect_fixture(tmp_path, packages_json, matrix, tier="auto",
+                    conformance_force=False, packages=""):
+    return argparse.Namespace(
+        packages_json=_write(tmp_path / "packages.json", packages_json),
+        matrix=_write(tmp_path / "compat-matrix.json", matrix),
+        full=False,
+        packages=packages,
+        out=str(tmp_path / "detect.json"),
+        github_output=None,
+        tier=tier,
+        conformance_force=conformance_force,
+    )
+
+
+def test_detect_auto_tier_marks_version_diff_for_conformance(monkeypatch, tmp_path):
+    pkg = "ErisPulse-DemoAdapter"
+    packages_json = {"adapters": {"Demo": {
+        "package": pkg, "version": "1.0.0", "min_sdk_version": "2.11.1"}}}
+    matrix = {
+        "sdk_columns": ["2.7.1", "2.11.1"],
+        "cells": {f"{pkg}@1.0.0|2.11.1": {"status": "pass"}},
+        "packages": {pkg: {"version": "1.0.0", "upload_time": "u"}},
+    }
+    monkeypatch.setattr(cm, "sdk_releases", lambda: ["2.7.1", "2.11.1"])
+    monkeypatch.setattr(cm, "pypi_latest", lambda name: ("1.0.0", "u"))
+    monkeypatch.setattr(cm, "kit_latest", lambda: ("0.2.0", None))
+
+    # cells 已测版本 == packages.json 版本 → 不触发 conformance
+    args = _detect_fixture(tmp_path, packages_json, matrix)
+    cm.cmd_detect(args)
+    out = json.loads((tmp_path / "detect.json").read_text(encoding="utf-8"))
+    assert out["conformance_packages"] == []
+    assert out["changed"] is False
+
+    # 包发新版（cells 里只有旧版本）→ conformance 档随之触发
+    matrix["cells"] = {f"{pkg}@0.9.0|2.11.1": {"status": "pass"}}
+    monkeypatch.setattr(cm, "pypi_latest", lambda name: ("1.0.0", "new-upload"))
+    args = _detect_fixture(tmp_path, packages_json, matrix)
+    cm.cmd_detect(args)
+    out = json.loads((tmp_path / "detect.json").read_text(encoding="utf-8"))
+    assert out["conformance_packages"] == [pkg]
+    assert out["changed"] is True
+    assert pkg in out["matrix_packages"]
+    assert out["kit"]["version"] == "0.2.0"
+    assert out["storage_targets"] == []
+
+
+def test_detect_smoke_tier_never_schedules_conformance(monkeypatch, tmp_path):
+    pkg = "ErisPulse-DemoAdapter"
+    packages_json = {"adapters": {"Demo": {
+        "package": pkg, "version": "2.0.0", "min_sdk_version": "2.11.1"}}}
+    matrix = {
+        "sdk_columns": ["2.11.1"],
+        "cells": {f"{pkg}@1.0.0|2.11.1": {"status": "pass"}},
+        "packages": {pkg: {"version": "1.0.0", "upload_time": "u"}},
+    }
+    monkeypatch.setattr(cm, "sdk_releases", lambda: ["2.11.1"])
+    monkeypatch.setattr(cm, "pypi_latest", lambda name: ("2.0.0", "u"))
+
+    def explode():
+        raise AssertionError("smoke tier must not query the conformance kit")
+
+    monkeypatch.setattr(cm, "kit_latest", explode)
+    args = _detect_fixture(tmp_path, packages_json, matrix, tier="smoke")
+    cm.cmd_detect(args)
+    out = json.loads((tmp_path / "detect.json").read_text(encoding="utf-8"))
+    assert out["conformance_packages"] == []
+    assert out["kit"]["version"] is None
+    assert out["changed"] is True
+
+
+def test_detect_tier_all_schedules_weekly_conformance_and_storage(monkeypatch, tmp_path):
+    adapter = "ErisPulse-DemoAdapter"
+    packages_json = {
+        "adapters": {"Demo": {"package": adapter, "version": "1.0.0",
+                              "min_sdk_version": "2.11.1"}},
+        "drivers": {"MySQL": {"package": DRIVER, "version": "0.1.4",
+                              "min_sdk_version": "2.13.0.dev0"}},
+    }
+    matrix = {
+        "sdk_columns": ["2.11.1", "2.13.0.dev0"],
+        "cells": {
+            f"{adapter}@1.0.0|2.11.1": {"status": "pass"},
+            f"{adapter}@1.0.0|2.13.0.dev0": {
+                "status": "pass",
+                "conformance": {"status": "pass", "kit_version": "0.2.0"}},
+            f"{DRIVER}@0.1.4|2.13.0.dev0": {"status": "pass"},
+        },
+        "packages": {adapter: {"version": "1.0.0", "upload_time": "u"},
+                     DRIVER: {"version": "0.1.4", "upload_time": "u"}},
+    }
+    monkeypatch.setattr(cm, "sdk_releases", lambda: ["2.11.1", "2.13.0.dev0"])
+    monkeypatch.setattr(cm, "pypi_latest",
+                        lambda name: ("1.0.0", "u") if name == adapter else ("0.1.4", "u"))
+    monkeypatch.setattr(cm, "kit_latest", lambda: ("0.2.0", None))
+
+    # 包与 SDK 均无变化，tier=all 仍全量排 conformance 档并刷新存储列
+    args = _detect_fixture(tmp_path, packages_json, matrix, tier="all")
+    cm.cmd_detect(args)
+    out = json.loads((tmp_path / "detect.json").read_text(encoding="utf-8"))
+    assert out["changed"] is True
+    assert out["conformance_packages"] == sorted([adapter, DRIVER])
+    assert out["storage_targets"] == [{"column": "2.13.0.dev0", "ref": "Develop/v2"}]
+    assert f"{DRIVER}==0.1.4" in out["storage_drivers"]
+
+
+def test_aggregate_merges_conformance_and_storage_fields(tmp_path):
+    pkg = "ErisPulse-DemoAdapter"
+    adapter_cell = f"{pkg}@1.0.0|2.12.3"
+    driver_cell = f"{DRIVER}@0.1.4|2.13.0.dev0"
+    matrix = {
+        "updated": "2026-01-01T00:00:00Z",
+        "sdk_columns": ["2.12.3", "2.13.0.dev0"],
+        "cells": {
+            adapter_cell: {"status": "pass", "summary": "smoke 3/3",
+                           "seconds": 1, "tested_at": "t"},
+            driver_cell: {"status": "pass", "summary": "smoke 3/3",
+                          "seconds": 1, "tested_at": "t"},
+        },
+        "spans": {},
+        "packages": {pkg: {"version": "1.0.0", "upload_time": "u",
+                           "min_sdk_version": "2.11.1", "container": "adapters"},
+                     DRIVER: {"version": "0.1.4", "upload_time": "u",
+                              "min_sdk_version": "2.13.0.dev0", "container": "drivers"}},
+    }
+    results = tmp_path / "results"
+    results.mkdir()
+    _write(results / f"{pkg}.json", {
+        "pkg": pkg, "version": "1.0.0",
+        "cells": {"2.12.3": {
+            "status": "pass", "summary": "smoke 3/3", "seconds": 1,
+            "tested_at": "t2",
+            "conformance": {"status": "kit-unavailable",
+                            "summary": "conformance module missing",
+                            "kit_version": "0.1.0"}}}})
+    storage = tmp_path / "storage"
+    storage.mkdir()
+    _write(storage / "2.13.0.dev0.json", {
+        "sdk_column": "2.13.0.dev0", "sdk_ref": "Develop/v2",
+        "status": "pass", "tested_at": "t3", "summary": "sqlite:pass; mysql:skip(no-dsn)",
+        "backends": {"sqlite": "pass", "mysql": "skip(no-dsn)",
+                     "postgres": "skip(no-dsn)"}})
+    detect = {"packages": {}, "new_sdk_versions": []}
+    args = argparse.Namespace(
+        matrix=_write(tmp_path / "compat-matrix.json", matrix),
+        detect=_write(tmp_path / "detect.json", detect),
+        results_dir=str(results),
+        storage_dir=str(storage),
+        out=_write(tmp_path / "out.json", {}),
+        packages_json=_write(tmp_path / "packages.json", {
+            "adapters": {"Demo": {"package": pkg, "version": "1.0.0",
+                                  "min_sdk_version": "2.11.1"}},
+            "drivers": {"MySQL": {"package": DRIVER, "version": "0.1.4",
+                                  "min_sdk_version": "2.13.0.dev0"}},
+        }),
+    )
+    cm.cmd_aggregate(args)
+    out = json.loads((tmp_path / "out.json").read_text(encoding="utf-8"))
+
+    cell = out["cells"][adapter_cell]
+    # conformance 红/不可用不污染 smoke 判定
+    assert cell["status"] == "pass"
+    assert cell["conformance"]["status"] == "kit-unavailable"
+    assert cell["conformance"]["kit_version"] == "0.1.0"
+    # storage 结果并入驱动格，smoke 判定保持
+    driver = out["cells"][driver_cell]
+    assert driver["status"] == "pass"
+    assert driver["storage"]["status"] == "pass"
+    assert driver["storage"]["backends"]["mysql"] == "skip(no-dsn)"
