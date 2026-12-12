@@ -1,8 +1,9 @@
-name: Compat Matrix
+name: Compat Matrix / 兼容矩阵
 
 on:
   schedule:
     - cron: '30 3 * * *'
+    - cron: '0 4 * * 1'
   workflow_dispatch:
     inputs:
       full:
@@ -13,6 +14,20 @@ on:
         description: '仅测这些包（逗号分隔 PyPI 包名，留空为全部变更包）'
         type: string
         default: ''
+      tier:
+        description: '档位：auto=变更驱动 / smoke / conformance / storage / all'
+        type: choice
+        options:
+          - auto
+          - smoke
+          - conformance
+          - storage
+          - all
+        default: auto
+      conformance_force:
+        description: '强制重跑 conformance（忽略 kit 版本缓存）'
+        type: boolean
+        default: false
 
 concurrency:
   group: compat-matrix
@@ -30,10 +45,23 @@ jobs:
       changed: ${{ steps.detect.outputs.changed }}
       packages: ${{ steps.detect.outputs.packages }}
       full: ${{ steps.detect.outputs.full }}
+      storage_targets: ${{ steps.detect.outputs.storage_targets }}
+      storage_drivers: ${{ steps.detect.outputs.storage_drivers }}
     steps:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
+
+      - name: Resolve tier
+        id: tier
+        run: |
+          if [ "${{ github.event_name }}" = "schedule" ] && [ "${{ github.event.schedule }}" = "0 4 * * 1" ]; then
+            echo "tier=all" >> "$GITHUB_OUTPUT"
+          elif [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "tier=${{ inputs.tier }}" >> "$GITHUB_OUTPUT"
+          else
+            echo "tier=auto" >> "$GITHUB_OUTPUT"
+          fi
 
       - name: Detect changes
         id: detect
@@ -41,6 +69,8 @@ jobs:
           python3 scripts/compat_matrix.py detect \
             --packages-json packages.json \
             --matrix compat-matrix.json \
+            --tier "${{ steps.tier.outputs.tier }}" \
+            ${{ github.event_name == 'workflow_dispatch' && inputs.conformance_force && '--conformance-force' || '' }} \
             ${{ (github.event_name == 'workflow_dispatch' && inputs.full) && '--full' || '' }} \
             --packages "${{ github.event_name == 'workflow_dispatch' && inputs.packages || '' }}" \
             --out detect.json
@@ -55,7 +85,7 @@ jobs:
     needs: detect
     if: needs.detect.outputs.changed == 'true'
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 90
     strategy:
       fail-fast: false
       max-parallel: 4
@@ -80,7 +110,7 @@ jobs:
           python3 scripts/compat_matrix.py sample \
             --detect detect.json --pkg "${{ matrix.package }}" --out cells.json
 
-      - name: Run cells
+      - name: Run cells (smoke + conformance tier)
         run: |
           mkdir -p results
           python3 scripts/compat_matrix.py run \
@@ -94,8 +124,62 @@ jobs:
           path: results/
           retention-days: 3
 
+  storage:
+    needs: detect
+    if: needs.detect.outputs.storage_targets != '' && needs.detect.outputs.storage_targets != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        target: ${{ fromJson(needs.detect.outputs.storage_targets) }}
+    env:
+      ERISPULSE_STORAGE_MYSQL_HOST: ${{ secrets.STORAGE_MYSQL_HOST }}
+      ERISPULSE_STORAGE_MYSQL_PORT: ${{ secrets.STORAGE_MYSQL_PORT }}
+      ERISPULSE_STORAGE_MYSQL_USER: ${{ secrets.STORAGE_MYSQL_USER }}
+      ERISPULSE_STORAGE_MYSQL_PASSWORD: ${{ secrets.STORAGE_MYSQL_PASSWORD }}
+      ERISPULSE_STORAGE_MYSQL_DATABASE: ${{ secrets.STORAGE_MYSQL_DATABASE }}
+      ERISPULSE_STORAGE_POSTGRES_HOST: ${{ secrets.STORAGE_POSTGRES_HOST }}
+      ERISPULSE_STORAGE_POSTGRES_PORT: ${{ secrets.STORAGE_POSTGRES_PORT }}
+      ERISPULSE_STORAGE_POSTGRES_USER: ${{ secrets.STORAGE_POSTGRES_USER }}
+      ERISPULSE_STORAGE_POSTGRES_PASSWORD: ${{ secrets.STORAGE_POSTGRES_PASSWORD }}
+      ERISPULSE_STORAGE_POSTGRES_DATABASE: ${{ secrets.STORAGE_POSTGRES_DATABASE }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: actions/checkout@v7
+        with:
+          repository: ErisPulse/ErisPulse
+          ref: ${{ matrix.target.ref }}
+          path: sdk
+          persist-credentials: false
+
+      - uses: astral-sh/setup-uv@v7
+        with:
+          enable-cache: true
+          cache-dependency-glob: 'packages.json'
+
+      - name: Run storage conformance
+        run: |
+          python3 scripts/compat_matrix.py storage \
+            --sdk-dir sdk \
+            --sdk-column "${{ matrix.target.column }}" \
+            --sdk-ref "${{ matrix.target.ref }}" \
+            --drivers "${{ needs.detect.outputs.storage_drivers }}" \
+            --out storage.json
+
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: storage-${{ matrix.target.column }}
+          path: storage.json
+          retention-days: 3
+
   aggregate:
-    needs: [detect, matrix]
+    needs: [detect, matrix, storage]
     if: always() && needs.detect.outputs.changed == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -115,11 +199,20 @@ jobs:
           path: results
           merge-multiple: true
 
+      - uses: actions/download-artifact@v4
+        if: needs.storage.result == 'success'
+        with:
+          pattern: storage-*
+          path: storage
+          merge-multiple: true
+
       - name: Aggregate matrix
         run: |
+          STORAGE_ARGS=""
+          if [ -d storage ]; then STORAGE_ARGS="--storage-dir storage"; fi
           python3 scripts/compat_matrix.py aggregate \
             --detect detect.json --matrix compat-matrix.json \
-            --results-dir results --out compat-matrix.json
+            --results-dir results $STORAGE_ARGS --out compat-matrix.json
 
       - name: Generate App Token
         id: app-token
