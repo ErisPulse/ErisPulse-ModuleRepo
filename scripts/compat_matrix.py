@@ -442,13 +442,15 @@ def parse_probe_output(text):
 
 def conformance_result(status, summary, kit_version=None, contract=None):
     """构造格的 conformance 结果字典。"""
-    return {
+    result = {
         "status": status,
         "summary": (summary or "")[:800],
         "kit_version": kit_version,
-        "contract": contract,
         "tested_at": now_iso(),
     }
+    if contract:
+        result["contract"] = contract
+    return result
 
 
 def storage_ref(version):
