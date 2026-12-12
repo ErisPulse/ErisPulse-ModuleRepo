@@ -39,8 +39,33 @@ ENTRY_GROUPS = (
 )
 TEST_DEPS = ("pytest", "pytest-asyncio", "pytest-socket")
 
+# 与 SDK AdapterManager.register 的实例化契约一致：
+# __init__ 除 self 外有参数 → 注入 SDK 单例；无参数 → 裸实例化
+INSTANTIATE_SNIPPET = r"""
+def _instantiate(cls, sdk_obj):
+    params = [
+        p
+        for p in inspect.signature(cls.__init__).parameters.values()
+        if p.name != "self"
+    ]
+    return cls(sdk_obj) if params else cls()
+"""
+
+# 已知红的根因备注：仅在对应包最新列仍失败时附加到 span，上游修复后重跑即消失
+SPAN_NOTES = {
+    "ErisPulse-BilibiliAdapter": {
+        "blocked_on": "upstream-fix",
+        "note": (
+            "2.13.0.dev0 失败：SDK 2.13 移除 apscheduler 传递依赖，"
+            "BilibiliAdapter 未自声明依赖（No module named 'apscheduler.schedulers'），"
+            "待上游修复版本发布后增量刷新"
+        ),
+    },
+}
+
 SMOKE_CODE = r"""
 import importlib.metadata as md
+import inspect
 import json
 
 GROUPS = (
@@ -90,6 +115,16 @@ try:
 except Exception as e:
     checks.append({"name": "schema-builder", "ok": False, "detail": str(e)[:300]})
 
+sdk_obj = None
+try:
+    from ErisPulse import sdk as _sdk
+    sdk_obj = _sdk
+except Exception as e:
+    checks.append({"name": "sdk-instance", "ok": False,
+                   "detail": f"{type(e).__name__}: {e}"[:300]})
+
+__INSTANTIATE_SNIPPET__
+
 for key, (ep, obj) in loaded.items():
     candidates = []
     if isinstance(obj, type):
@@ -99,7 +134,8 @@ for key, (ep, obj) in loaded.items():
                           if isinstance(v, type) and hasattr(v, "ConfigClass"))
     for cls in candidates:
         if ep.group in ("erispulse.adapter", "erispulse.module"):
-            check(f"instantiate:{ep.name}", lambda cls=cls: type(cls()).__name__)
+            check(f"instantiate:{ep.name}",
+                  lambda cls=cls: type(_instantiate(cls, sdk_obj)).__name__)
         cfg = getattr(cls, "ConfigClass", None)
         if cfg is not None and builder is not None:
             check(f"config-schema:{ep.name}", lambda cfg=cfg: len(builder(cfg)))
@@ -116,6 +152,7 @@ if any(ep.group in ("erispulse.driver.storage", "erispulse.storage.backends")
 
 print(json.dumps({"checks": checks}))
 """
+SMOKE_CODE = SMOKE_CODE.replace("__INSTANTIATE_SNIPPET__", INSTANTIATE_SNIPPET.strip())
 
 FIND_TESTS_CODE = r"""
 import importlib.metadata as md
@@ -366,6 +403,28 @@ def tail(text, limit=400):
     return text[-limit:]
 
 
+def is_collection_error(output):
+    """pytest 输出是否因测试收集失败中断（区别于真实用例失败）。"""
+    low = (output or "").lower()
+    return "during collection" in low or "error collecting" in low
+
+
+def classify_pytest(returncode, output, origin):
+    """判定 pytest 运行结果口径。
+
+    安装产物（``dist``）内的测试失败一律真信号；sdist 只是源码分发切片，
+    缺打包上下文（conftest/文档/夹具）属 harness 口径问题，结果为 advisory，
+    不进入格判定（smoke-only 口径）。
+    """
+    if returncode == 0:
+        return "pytest"
+    if returncode == 5:
+        return "no-test-suite"
+    if origin == "sdist":
+        return "sdist-advisory"
+    return "fail"
+
+
 def run_cell(pkg, version, sdk, sdk_source=None, timeout=CELL_TIMEOUT):
     started = time.monotonic()
     deadline = started + timeout
@@ -416,17 +475,23 @@ def run_cell(pkg, version, sdk, sdk_source=None, timeout=CELL_TIMEOUT):
                 return result
             summary = f"smoke {len(checks)}/{len(checks)}"
 
-            tests_dirs = find_tests(sh, py, pkg, version, td)
+            tests_dirs, tests_origin = find_tests(sh, py, pkg, version, td)
             if tests_dirs:
                 cmd = [str(py), "-m", "pytest", *tests_dirs, "-q",
                        "-p", "no:cacheprovider", "--allow-hosts", "127.0.0.1,::1"]
                 for d in tests_dirs:
                     cmd += ["--ignore", str(Path(d) / "manual")]
                 r = sh(cmd)
-                if r.returncode == 0:
+                verdict = classify_pytest(r.returncode, r.stdout + r.stderr, tests_origin)
+                if verdict == "pytest":
                     summary += "; pytest " + tail(r.stdout, 120).splitlines()[-1]
-                elif r.returncode == 5:
+                elif verdict == "no-test-suite":
                     summary += "; no-test-suite"
+                elif verdict == "sdist-advisory":
+                    if is_collection_error(r.stdout + r.stderr):
+                        summary += "; sdist-tests-unrunnable (collection error)"
+                    else:
+                        summary += "; sdist-tests-failed (advisory, sdist origin)"
                 else:
                     result["summary"] = summary + "; pytest: " + tail(r.stdout or r.stderr)
                     return result
@@ -446,6 +511,7 @@ def run_cell(pkg, version, sdk, sdk_source=None, timeout=CELL_TIMEOUT):
 
 
 def find_tests(sh, py, pkg, version, td):
+    """定位测试目录，返回 (dirs, origin)；origin 为 dist（安装产物）或 sdist。"""
     r = sh([str(py), "-c", FIND_TESTS_CODE, pkg])
     dirs = []
     if r.returncode == 0:
@@ -454,13 +520,13 @@ def find_tests(sh, py, pkg, version, td):
         except Exception:  # noqa: BLE001 — 解析失败回落 sdist 探测
             dirs = []
     if dirs:
-        return dirs
+        return dirs, "dist"
     try:
         data = http_json(PYPI_JSON.format(name=pkg))
         files = (data.get("releases") or {}).get(version) or data.get("urls") or []
         sdist = next((u for u in files if u.get("packagetype") == "sdist"), None)
         if sdist is None:
-            return []
+            return [], ""
         archive = td / "sdist.bin"
         req = urllib.request.Request(sdist["url"], headers={"User-Agent": "erispulse-compat-matrix"})
         with urllib.request.urlopen(req, timeout=60) as resp:
@@ -480,9 +546,9 @@ def find_tests(sh, py, pkg, version, td):
             if Path(root).name == "tests":
                 found.append(root)
                 subdirs.clear()
-        return found
+        return found, "sdist"
     except Exception:  # noqa: BLE001 — sdist 探测失败视为无测试套件
-        return []
+        return [], ""
 
 
 def bisect_midpoints(tested, releases):
@@ -567,6 +633,16 @@ def compute_spans(cells, pkg, version, declared):
     }
 
 
+def apply_span_note(pkg, span, cells, version):
+    """最新列仍红且包在 SPAN_NOTES 中登记时，把根因备注附加到 span。"""
+    latest = span.get("max_tested")
+    cell = cells.get(f"{pkg}@{version}|{latest}") or {}
+    note = SPAN_NOTES.get(pkg)
+    if note and cell.get("status") not in (None, "pass"):
+        span.update(note)
+    return span
+
+
 def cmd_aggregate(args):
     matrix = load_json(args.matrix, {}) or {}
     detect = load_json(args.detect, {}) or {}
@@ -600,7 +676,7 @@ def cmd_aggregate(args):
     for pkg, info in packages.items():
         span = compute_spans(cells, pkg, info["version"], info.get("min_sdk_version"))
         if span:
-            spans[pkg] = span
+            spans[pkg] = apply_span_note(pkg, span, cells, info["version"])
 
     out = {
         "updated": now_iso(),
