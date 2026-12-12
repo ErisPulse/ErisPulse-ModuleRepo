@@ -70,7 +70,7 @@ epsdk install Weather
 - 範圍：首期 `adapters` + `drivers`；`modules` / `clis` 二期。
 - 採樣：三點式——聲明 `min_sdk_version` 所在 minor 的末 patch、最新穩定、當前 dev；無聲明取最近 3 個 minor 各末 patch。格失敗在失敗區間二分補點，最多 2 層。
 - 執行：每格獨立 uv venv 裝 `ErisPulse==<sdk>` + `pkg==<ver>`；入口點冒煙（加載/離線實例化/ConfigClass schema/驅動註冊）+ 包內離線 pytest（排除 `manual/`、僅回環禁外網）；無測試標 `no-test-suite`。單格 10 分鐘超時，並發 4。
-- 結果：`pass/fail/skip` + 摘要 + 耗時提交回 `2x`；未變格復用緩存。`spans.declaration_mismatch=true` 表示聲明最低版本高於實測連續通過下界（餵 MIN_SDK lint）。
+- 結果：`pass/fail/n/a/skip` + 摘要 + 耗時提交回 `2x`；未變格復用緩存。低於包聲明 `min_sdk_version` 的失敗格記 `n/a`（informational，摘要註 `below-declared-floor`），不計入紅統計與連續通過區間；僅 ≥ 聲明地板的失敗維持 `fail`。`spans.contiguous_from` 從聲明地板起算，`spans.declaration_mismatch=true` 表示聲明最低版本高於實測連續通過下界（餵 MIN_SDK lint）。
 
 ## 分支
 

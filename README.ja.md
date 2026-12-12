@@ -70,7 +70,7 @@ epsdk install Weather
 - 範囲：第1期は `adapters` + `drivers`。`modules` / `clis` は第2期。
 - サンプリング：3点式——宣言された `min_sdk_version` が属する minor の最終 patch、最新安定版、現在の dev。宣言がなければ直近3つの minor の各最終 patch。セルが失敗したら失敗区間内で二分探索により点を補い、最大2層。
 - 実行：セルごとに独立した uv venv で `ErisPulse==<sdk>` + `pkg==<ver>` をインストール。エントリーポイントのスモーク（ロード/オフラインインスタンス化/ConfigClass schema/ドライバー登録）+ パッケージ内のオフライン pytest（`manual/` を除外、ループバックのみで外部ネットワーク禁止）。テストがない場合は `no-test-suite` と表記。1セル10分タイムアウト、並行度4。
-- 結果：`pass/fail/skip` + サマリー + 所要時間を `2x` にコミットして回す。未変更セルはキャッシュを再利用。`spans.declaration_mismatch=true` は宣言された最低バージョンが実測の連続合格下限より高いことを示す（MIN_SDK lint に供給）。
+- 結果：`pass/fail/n/a/skip` + サマリー + 所要時間を `2x` にコミットして回す。未変更セルはキャッシュを再利用。パッケージ宣言の `min_sdk_version` 未満で失敗したセルは `n/a`（informational、サマリーに `below-declared-floor`）として記録し、赤集計と連続合格区間に含めない。宣言フロア以上の失敗のみ `fail` のまま。`spans.contiguous_from` は宣言フロアから起算し、`spans.declaration_mismatch=true` は宣言された最低バージョンが実測の連続合格下限より高いことを示す（MIN_SDK lint に供給）。
 
 ## ブランチ
 

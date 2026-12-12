@@ -4,7 +4,12 @@
     detect     对比 PyPI 与 compat-matrix.json，输出变更包 / 新 SDK 版本与矩阵包清单
     sample     为单个包生成 SDK 采样轴（声明 min 末 patch / 最新稳定 / 当前 dev；无声明走 N-2 窗口）
     run        执行单格（--pkg/--sdk）或整包计划（--plan，含失败区间二分补点，最多 2 层）
-    aggregate  合并格结果到 compat-matrix.json（格级缓存复用未变格），计算 spans 与声明失实标记
+    aggregate  合并格结果到 compat-matrix.json（格级缓存复用未变格），按声明地板复核格判定，
+               计算 spans 与声明失实标记
+
+格判定口径：run 只采集事实（pass/fail）；aggregate 引入 packages.json 的声明地板——
+SDK 版本低于包声明 ``min_sdk_version`` 且失败属声明外预期，记 ``n/a``（informational，
+summary 注 ``below-declared-floor``），不计入连续通过区间与红统计；≥ 地板的失败维持 ``fail``。
 
 仅依赖标准库；装包与 venv 由 uv 完成。包内测试离线执行（pytest-socket 仅放行回环，禁外网）。
 """
@@ -38,6 +43,7 @@ ENTRY_GROUPS = (
     "erispulse.cli.commands",
 )
 TEST_DEPS = ("pytest", "pytest-asyncio", "pytest-socket")
+BELOW_FLOOR_TAG = "below-declared-floor"
 
 # 与 SDK AdapterManager.register 的实例化契约一致：
 # __init__ 除 self 外有参数 → 注入 SDK 单例；无参数 → 裸实例化
@@ -313,6 +319,8 @@ def cmd_detect(args):
         selected = [p.strip() for p in selected if p.strip()]
         info = {p: m for p, m in info.items() if p in selected or m["entry"] in selected}
         changed_packages = [p for p in changed_packages if p in info]
+        # 显式列出包名即要求本轮重跑：版本未变也进入矩阵
+        changed_packages = sorted(set(changed_packages) | set(info))
 
     if args.full or new_sdks:
         matrix_packages = sorted(info)
@@ -601,17 +609,36 @@ def cmd_run(args):
               f"({r['seconds']}s) {r['summary']}")
 
 
-def compute_spans(cells, pkg, version, declared):
-    prefix = f"{pkg}@{version}|"
-    tested = {k[len(prefix):]: c for k, c in cells.items() if k.startswith(prefix)}
-    if not tested:
-        return None
-    ordered = sorted(tested, key=vkey)
+def apply_declared_floor(cell, sdk, declared):
+    """按包声明地板复核单格判定。
+
+    SDK 版本低于包声明 ``min_sdk_version`` 且格失败属声明外预期，改记 ``n/a``
+    （informational，summary 注 ``below-declared-floor``）；≥ 地板的失败维持
+    ``fail``；通过格与无声明包原样返回。重复应用幂等。
+
+    :param cell: 格结果字典（原地更新 ``status`` / ``summary``）
+    :param sdk: 该格 SDK 版本
+    :param declared: 包声明的最低 SDK 版本；None 表示无声明
+    :return: 传入的格字典
+    """
+    if cell.get("status") != "fail" or not declared:
+        return cell
+    if vkey(sdk) >= vkey(declared):
+        return cell
+    summary = cell.get("summary") or ""
+    if not summary.startswith(BELOW_FLOOR_TAG):
+        cell["summary"] = f"{BELOW_FLOOR_TAG} ({sdk} < {declared}); {summary}"
+    cell["status"] = "n/a"
+    return cell
+
+
+def _best_pass_run(tested, versions):
+    """返回给定版本序列内最长的连续 pass 区间 (from, to)。"""
     best_from = best_to = None
     best_len = 0
     cur_from = None
     start_i = 0
-    for i, v in enumerate(ordered):
+    for i, v in enumerate(versions):
         if tested[v]["status"] == "pass":
             if cur_from is None:
                 cur_from = v
@@ -621,8 +648,32 @@ def compute_spans(cells, pkg, version, declared):
                 best_from, best_to = cur_from, v
         else:
             cur_from = None
-    contiguous_from, contiguous_to = best_from, best_to
-    mismatch = bool(declared and contiguous_from and vkey(declared) > vkey(contiguous_from))
+    return best_from, best_to
+
+
+def compute_spans(cells, pkg, version, declared):
+    """按声明地板计算包的连续通过区间。
+
+    ``contiguous_from`` / ``contiguous_to`` 只统计 ≥ 声明地板的格：低于地板的
+    pass 不进区间、失败（n/a）不破坏区间。``declaration_mismatch`` 用全区间实测
+    连续通过下界：声明地板高于该下界（即实测在声明外仍通过）时置 True，
+    供 MIN_SDK 声明收敛参考。无声明时按全区间计算。
+
+    :param cells: 全矩阵格字典（键 ``pkg@version|sdk``）
+    :param pkg: 包名
+    :param version: 包版本
+    :param declared: 包声明的最低 SDK 版本；None 表示无声明
+    :return: span 字典；该包版本无格时返回 None
+    """
+    prefix = f"{pkg}@{version}|"
+    tested = {k[len(prefix):]: c for k, c in cells.items() if k.startswith(prefix)}
+    if not tested:
+        return None
+    ordered = sorted(tested, key=vkey)
+    scoped = [v for v in ordered if not (declared and vkey(v) < vkey(declared))]
+    contiguous_from, contiguous_to = _best_pass_run(tested, scoped)
+    pass_floor, _ = _best_pass_run(tested, ordered)
+    mismatch = bool(declared and pass_floor and vkey(declared) > vkey(pass_floor))
     return {
         "min_tested": ordered[0],
         "max_tested": ordered[-1],
@@ -638,7 +689,7 @@ def apply_span_note(pkg, span, cells, version):
     latest = span.get("max_tested")
     cell = cells.get(f"{pkg}@{version}|{latest}") or {}
     note = SPAN_NOTES.get(pkg)
-    if note and cell.get("status") not in (None, "pass"):
+    if note and cell.get("status") == "fail":
         span.update(note)
     return span
 
@@ -672,6 +723,19 @@ def cmd_aggregate(args):
         }
     columns.update(detect.get("new_sdk_versions") or [])
 
+    # 声明地板以 packages.json 为准；矩阵 packages 段同步镜像，格判定再按包复核
+    floors = {}
+    for pkg, meta in read_packages(args.packages_json).items():
+        if meta.get("min_sdk_version"):
+            floors[pkg] = meta["min_sdk_version"]
+    for pkg, floor in floors.items():
+        if pkg in packages:
+            packages[pkg]["min_sdk_version"] = floor
+    for key, cell in cells.items():
+        pkg = key.split("@", 1)[0]
+        declared = floors.get(pkg) or (packages.get(pkg) or {}).get("min_sdk_version")
+        apply_declared_floor(cell, key.rsplit("|", 1)[-1], declared)
+
     spans = dict(matrix.get("spans") or {})
     for pkg, info in packages.items():
         span = compute_spans(cells, pkg, info["version"], info.get("min_sdk_version"))
@@ -687,8 +751,10 @@ def cmd_aggregate(args):
     }
     write_json(args.out, out)
     mismatched = [p for p, s in spans.items() if s.get("declaration_mismatch")]
+    na = sum(1 for c in out["cells"].values() if c.get("status") == "n/a")
+    red = sum(1 for c in out["cells"].values() if c.get("status") == "fail")
     print(f"cells={len(out['cells'])} columns={len(out['sdk_columns'])} "
-          f"declaration_mismatch={mismatched}")
+          f"n/a={na} fail={red} declaration_mismatch={mismatched}")
 
 
 def main():
@@ -724,6 +790,7 @@ def main():
     p = sub.add_parser("aggregate", help="合并格结果并计算 spans")
     p.add_argument("--detect", default="detect.json")
     p.add_argument("--matrix", default="compat-matrix.json")
+    p.add_argument("--packages-json", default="packages.json")
     p.add_argument("--results-dir", default="results")
     p.add_argument("--out", default="compat-matrix.json")
     p.set_defaults(fn=cmd_aggregate)
