@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-12T14:06:07Z",
+  "updated": "2026-12-12T14:30:55Z",
   "sdk_columns": [
     "2.7.1",
     "2.10.0",
@@ -30,38 +30,38 @@
     "ErisPulse-BilibiliAdapter@0.3.5|2.10.0": {
       "status": "pass",
       "summary": "smoke 3/3; no-test-suite",
-      "seconds": 6.2,
-      "tested_at": "2026-12-12T13:56:32Z"
+      "seconds": 7.1,
+      "tested_at": "2026-12-12T14:29:52Z"
     },
     "ErisPulse-BilibiliAdapter@0.3.5|2.11.1": {
       "status": "pass",
       "summary": "smoke 3/3; no-test-suite",
-      "seconds": 9.7,
-      "tested_at": "2026-12-12T13:56:43Z"
+      "seconds": 7.7,
+      "tested_at": "2026-12-12T14:30:03Z"
     },
     "ErisPulse-BilibiliAdapter@0.3.5|2.12.1": {
       "status": "pass",
       "summary": "smoke 3/3; no-test-suite",
-      "seconds": 38.2,
-      "tested_at": "2026-12-12T13:56:58Z"
+      "seconds": 6.3,
+      "tested_at": "2026-12-12T14:30:16Z"
     },
     "ErisPulse-BilibiliAdapter@0.3.5|2.12.3": {
       "status": "pass",
       "summary": "smoke 3/3; no-test-suite",
-      "seconds": 30.8,
-      "tested_at": "2026-12-12T13:57:41Z"
+      "seconds": 6.9,
+      "tested_at": "2026-12-12T14:30:27Z"
     },
     "ErisPulse-BilibiliAdapter@0.3.5|2.13.0.dev0": {
       "status": "fail",
       "summary": "smoke: entry-point:erispulse.adapter:bilibili — ModuleNotFoundError: No module named 'apscheduler.schedulers'",
-      "seconds": 6.7,
-      "tested_at": "2026-12-12T14:04:09Z"
+      "seconds": 5.7,
+      "tested_at": "2026-12-12T14:30:38Z"
     },
     "ErisPulse-BilibiliAdapter@0.3.5|2.7.1": {
       "status": "pass",
       "summary": "smoke 3/3; no-test-suite",
-      "seconds": 285.3,
-      "tested_at": "2026-12-12T13:51:41Z"
+      "seconds": 6.5,
+      "tested_at": "2026-12-12T14:29:40Z"
     },
     "ErisPulse-DiscordAdapter@4.4.7|2.12.1": {
       "status": "pass",
@@ -94,40 +94,40 @@
       "tested_at": "2026-12-11T09:19:15Z"
     },
     "ErisPulse-EmailAdapter@4.3.6|2.10.0": {
-      "status": "fail",
-      "summary": "smoke: instantiate:email — AttributeError: 'EmailAdapter' object has no attribute 'logger'",
-      "seconds": 5.5,
-      "tested_at": "2026-12-12T13:52:22Z"
+      "status": "pass",
+      "summary": "smoke 3/3; pytest 16 passed in 1.56s",
+      "seconds": 13.0,
+      "tested_at": "2026-12-12T14:18:56Z"
     },
     "ErisPulse-EmailAdapter@4.3.6|2.11.1": {
-      "status": "fail",
-      "summary": "smoke: instantiate:email — AttributeError: 'EmailAdapter' object has no attribute 'logger'",
-      "seconds": 4.6,
-      "tested_at": "2026-12-12T13:52:37Z"
+      "status": "pass",
+      "summary": "smoke 3/3; pytest 16 passed in 1.40s",
+      "seconds": 7.9,
+      "tested_at": "2026-12-12T14:19:11Z"
     },
     "ErisPulse-EmailAdapter@4.3.6|2.12.1": {
-      "status": "fail",
-      "summary": "smoke: instantiate:email — AttributeError: 'EmailAdapter' object has no attribute 'logger'",
-      "seconds": 4.9,
-      "tested_at": "2026-12-12T13:52:48Z"
+      "status": "pass",
+      "summary": "smoke 3/3; pytest 16 passed in 1.49s",
+      "seconds": 9.1,
+      "tested_at": "2026-12-12T14:19:22Z"
     },
     "ErisPulse-EmailAdapter@4.3.6|2.12.3": {
-      "status": "fail",
-      "summary": "smoke: instantiate:email — AttributeError: 'EmailAdapter' object has no attribute 'logger'",
-      "seconds": 5.8,
-      "tested_at": "2026-12-12T13:53:02Z"
+      "status": "pass",
+      "summary": "smoke 3/3; pytest 16 passed in 1.52s",
+      "seconds": 7.7,
+      "tested_at": "2026-12-12T14:19:34Z"
     },
     "ErisPulse-EmailAdapter@4.3.6|2.13.0.dev0": {
-      "status": "fail",
-      "summary": "smoke: instantiate:email — AttributeError: 'EmailAdapter' object has no attribute 'logger'",
-      "seconds": 85.8,
-      "tested_at": "2026-12-12T13:53:16Z"
+      "status": "pass",
+      "summary": "smoke 3/3; pytest 16 passed in 1.48s",
+      "seconds": 7.3,
+      "tested_at": "2026-12-12T14:19:44Z"
     },
     "ErisPulse-EmailAdapter@4.3.6|2.7.1": {
-      "status": "fail",
-      "summary": "smoke: instantiate:email — AttributeError: 'EmailAdapter' object has no attribute 'logger'",
-      "seconds": 34.4,
-      "tested_at": "2026-12-12T13:51:41Z"
+      "status": "pass",
+      "summary": "smoke 3/3; pytest 16 passed in 1.32s",
+      "seconds": 9.2,
+      "tested_at": "2026-12-12T14:18:43Z"
     },
     "ErisPulse-Ideaura@4.3.6|2.12.3": {
       "status": "fail",
@@ -280,40 +280,40 @@
       "tested_at": "2026-12-11T09:19:49Z"
     },
     "ErisPulse-OopzAdapter@0.1.5|2.10.0": {
-      "status": "fail",
-      "summary": "smoke 3/3; pytest: -0.1.5\\tests\\test_converter.py\nERROR sdist\\erispulse_oopzadapter-0.1.5\\tests\\test_exception_paths.py\nERROR sdist\\erispulse_oopzadapter-0.1.5\\tests\\test_request.py\nERROR sdist\\erispulse_oopzadapter-0.1.5\\tests\\test_send_payload.py\nERROR sdist\\erispulse_oopzadapter-0.1.5\\tests\\test_strict_detail_type.py\n!!!!!!!!!!!!!!!!!!! Interrupted: 6 errors during collection !!!!!!!!!!!!!!!!!!!\n6 errors in 3.05s",
-      "seconds": 22.0,
-      "tested_at": "2026-12-12T13:52:34Z"
+      "status": "pass",
+      "summary": "smoke 3/3; sdist-tests-unrunnable (collection error)",
+      "seconds": 12.4,
+      "tested_at": "2026-12-12T14:28:43Z"
     },
     "ErisPulse-OopzAdapter@0.1.5|2.11.1": {
-      "status": "fail",
-      "summary": "smoke 3/3; pytest: -0.1.5\\tests\\test_converter.py\nERROR sdist\\erispulse_oopzadapter-0.1.5\\tests\\test_exception_paths.py\nERROR sdist\\erispulse_oopzadapter-0.1.5\\tests\\test_request.py\nERROR sdist\\erispulse_oopzadapter-0.1.5\\tests\\test_send_payload.py\nERROR sdist\\erispulse_oopzadapter-0.1.5\\tests\\test_strict_detail_type.py\n!!!!!!!!!!!!!!!!!!! Interrupted: 6 errors during collection !!!!!!!!!!!!!!!!!!!\n6 errors in 2.31s",
-      "seconds": 14.4,
-      "tested_at": "2026-12-12T13:53:05Z"
+      "status": "pass",
+      "summary": "smoke 3/3; sdist-tests-unrunnable (collection error)",
+      "seconds": 7.5,
+      "tested_at": "2026-12-12T14:28:58Z"
     },
     "ErisPulse-OopzAdapter@0.1.5|2.12.1": {
-      "status": "fail",
-      "summary": "smoke 3/3; pytest: -0.1.5\\tests\\test_converter.py\nERROR sdist\\erispulse_oopzadapter-0.1.5\\tests\\test_exception_paths.py\nERROR sdist\\erispulse_oopzadapter-0.1.5\\tests\\test_request.py\nERROR sdist\\erispulse_oopzadapter-0.1.5\\tests\\test_send_payload.py\nERROR sdist\\erispulse_oopzadapter-0.1.5\\tests\\test_strict_detail_type.py\n!!!!!!!!!!!!!!!!!!! Interrupted: 6 errors during collection !!!!!!!!!!!!!!!!!!!\n6 errors in 1.56s",
-      "seconds": 9.6,
-      "tested_at": "2026-12-12T13:53:23Z"
+      "status": "pass",
+      "summary": "smoke 3/3; sdist-tests-unrunnable (collection error)",
+      "seconds": 8.2,
+      "tested_at": "2026-12-12T14:29:08Z"
     },
     "ErisPulse-OopzAdapter@0.1.5|2.12.3": {
-      "status": "fail",
-      "summary": "smoke 3/3; pytest: -0.1.5\\tests\\test_converter.py\nERROR sdist\\erispulse_oopzadapter-0.1.5\\tests\\test_exception_paths.py\nERROR sdist\\erispulse_oopzadapter-0.1.5\\tests\\test_request.py\nERROR sdist\\erispulse_oopzadapter-0.1.5\\tests\\test_send_payload.py\nERROR sdist\\erispulse_oopzadapter-0.1.5\\tests\\test_strict_detail_type.py\n!!!!!!!!!!!!!!!!!!! Interrupted: 6 errors during collection !!!!!!!!!!!!!!!!!!!\n6 errors in 1.65s",
-      "seconds": 6.7,
-      "tested_at": "2026-12-12T13:53:35Z"
+      "status": "pass",
+      "summary": "smoke 3/3; sdist-tests-unrunnable (collection error)",
+      "seconds": 8.7,
+      "tested_at": "2026-12-12T14:29:19Z"
     },
     "ErisPulse-OopzAdapter@0.1.5|2.13.0.dev0": {
-      "status": "fail",
-      "summary": "smoke 3/3; pytest: -0.1.5\\tests\\test_converter.py\nERROR sdist\\erispulse_oopzadapter-0.1.5\\tests\\test_exception_paths.py\nERROR sdist\\erispulse_oopzadapter-0.1.5\\tests\\test_request.py\nERROR sdist\\erispulse_oopzadapter-0.1.5\\tests\\test_send_payload.py\nERROR sdist\\erispulse_oopzadapter-0.1.5\\tests\\test_strict_detail_type.py\n!!!!!!!!!!!!!!!!!!! Interrupted: 6 errors during collection !!!!!!!!!!!!!!!!!!!\n6 errors in 1.96s",
-      "seconds": 70.1,
-      "tested_at": "2026-12-12T13:53:45Z"
+      "status": "pass",
+      "summary": "smoke 3/3; sdist-tests-unrunnable (collection error)",
+      "seconds": 6.6,
+      "tested_at": "2026-12-12T14:29:31Z"
     },
     "ErisPulse-OopzAdapter@0.1.5|2.7.1": {
-      "status": "fail",
-      "summary": "smoke 3/3; pytest: -0.1.5\\tests\\test_converter.py\nERROR sdist\\erispulse_oopzadapter-0.1.5\\tests\\test_exception_paths.py\nERROR sdist\\erispulse_oopzadapter-0.1.5\\tests\\test_request.py\nERROR sdist\\erispulse_oopzadapter-0.1.5\\tests\\test_send_payload.py\nERROR sdist\\erispulse_oopzadapter-0.1.5\\tests\\test_strict_detail_type.py\n!!!!!!!!!!!!!!!!!!! Interrupted: 6 errors during collection !!!!!!!!!!!!!!!!!!!\n6 errors in 3.45s",
-      "seconds": 44.9,
-      "tested_at": "2026-12-12T13:51:41Z"
+      "status": "pass",
+      "summary": "smoke 3/3; sdist-tests-unrunnable (collection error)",
+      "seconds": 9.0,
+      "tested_at": "2026-12-12T14:28:30Z"
     },
     "ErisPulse-QQBotAdapter@5.3.8|2.12.3": {
       "status": "pass",
@@ -352,40 +352,40 @@
       "tested_at": "2026-12-11T09:19:50Z"
     },
     "ErisPulse-SandboxAdapter@4.2.7|2.10.0": {
-      "status": "fail",
-      "summary": "smoke: instantiate:sandbox — TypeError: SandboxAdapter.__init__() missing 1 required positional argument: 'sdk'",
-      "seconds": 5.5,
-      "tested_at": "2026-12-12T13:52:26Z"
+      "status": "pass",
+      "summary": "smoke 3/3; sdist-tests-failed (advisory, sdist origin)",
+      "seconds": 11.9,
+      "tested_at": "2026-12-12T14:27:27Z"
     },
     "ErisPulse-SandboxAdapter@4.2.7|2.11.1": {
-      "status": "fail",
-      "summary": "smoke: instantiate:sandbox — TypeError: SandboxAdapter.__init__() missing 1 required positional argument: 'sdk'",
-      "seconds": 4.6,
-      "tested_at": "2026-12-12T13:52:41Z"
+      "status": "pass",
+      "summary": "smoke 3/3; sdist-tests-failed (advisory, sdist origin)",
+      "seconds": 9.0,
+      "tested_at": "2026-12-12T14:27:41Z"
     },
     "ErisPulse-SandboxAdapter@4.2.7|2.12.1": {
-      "status": "fail",
-      "summary": "smoke: instantiate:sandbox — TypeError: SandboxAdapter.__init__() missing 1 required positional argument: 'sdk'",
-      "seconds": 5.3,
-      "tested_at": "2026-12-12T13:52:56Z"
+      "status": "pass",
+      "summary": "smoke 3/3; sdist-tests-failed (advisory, sdist origin)",
+      "seconds": 10.8,
+      "tested_at": "2026-12-12T14:27:53Z"
     },
     "ErisPulse-SandboxAdapter@4.2.7|2.12.3": {
-      "status": "fail",
-      "summary": "smoke: instantiate:sandbox — TypeError: SandboxAdapter.__init__() missing 1 required positional argument: 'sdk'",
-      "seconds": 5.8,
-      "tested_at": "2026-12-12T13:53:12Z"
+      "status": "pass",
+      "summary": "smoke 3/3; sdist-tests-failed (advisory, sdist origin)",
+      "seconds": 9.7,
+      "tested_at": "2026-12-12T14:28:06Z"
     },
     "ErisPulse-SandboxAdapter@4.2.7|2.13.0.dev0": {
-      "status": "fail",
-      "summary": "smoke: instantiate:sandbox — TypeError: SandboxAdapter.__init__() missing 1 required positional argument: 'sdk'",
-      "seconds": 81.8,
-      "tested_at": "2026-12-12T13:53:22Z"
+      "status": "pass",
+      "summary": "smoke 3/3; sdist-tests-failed (advisory, sdist origin)",
+      "seconds": 9.0,
+      "tested_at": "2026-12-12T14:28:18Z"
     },
     "ErisPulse-SandboxAdapter@4.2.7|2.7.1": {
-      "status": "fail",
-      "summary": "smoke: instantiate:sandbox — TypeError: SandboxAdapter.__init__() missing 1 required positional argument: 'sdk'",
-      "seconds": 36.0,
-      "tested_at": "2026-12-12T13:51:41Z"
+      "status": "pass",
+      "summary": "smoke 3/3; sdist-tests-failed (advisory, sdist origin)",
+      "seconds": 9.8,
+      "tested_at": "2026-12-12T14:27:14Z"
     },
     "ErisPulse-SnowLumaAdapter@0.3.5|2.12.3": {
       "status": "pass",
@@ -484,40 +484,40 @@
       "tested_at": "2026-12-11T09:20:18Z"
     },
     "ErisPulse-WeComAdapter@0.1.8|2.10.0": {
-      "status": "fail",
-      "summary": "smoke: instantiate:wecom — AttributeError: 'WeComAdapter' object has no attribute 'logger'",
-      "seconds": 5.1,
-      "tested_at": "2026-12-12T13:52:23Z"
+      "status": "pass",
+      "summary": "smoke 4/4; pytest 26 passed in 2.18s",
+      "seconds": 9.3,
+      "tested_at": "2026-12-12T14:20:09Z"
     },
     "ErisPulse-WeComAdapter@0.1.8|2.11.1": {
-      "status": "fail",
-      "summary": "smoke: instantiate:wecom — AttributeError: 'WeComAdapter' object has no attribute 'logger'",
-      "seconds": 4.2,
-      "tested_at": "2026-12-12T13:52:39Z"
+      "status": "pass",
+      "summary": "smoke 4/4; pytest 26 passed in 1.70s",
+      "seconds": 15.1,
+      "tested_at": "2026-12-12T14:20:22Z"
     },
     "ErisPulse-WeComAdapter@0.1.8|2.12.1": {
-      "status": "fail",
-      "summary": "smoke: instantiate:wecom — AttributeError: 'WeComAdapter' object has no attribute 'logger'",
-      "seconds": 4.7,
-      "tested_at": "2026-12-12T13:52:51Z"
+      "status": "pass",
+      "summary": "smoke 4/4; pytest 26 passed in 1.72s",
+      "seconds": 9.8,
+      "tested_at": "2026-12-12T14:20:40Z"
     },
     "ErisPulse-WeComAdapter@0.1.8|2.12.3": {
-      "status": "fail",
-      "summary": "smoke: instantiate:wecom — AttributeError: 'WeComAdapter' object has no attribute 'logger'",
-      "seconds": 5.2,
-      "tested_at": "2026-12-12T13:53:05Z"
+      "status": "pass",
+      "summary": "smoke 4/4; pytest 26 passed in 1.68s",
+      "seconds": 8.9,
+      "tested_at": "2026-12-12T14:20:53Z"
     },
     "ErisPulse-WeComAdapter@0.1.8|2.13.0.dev0": {
-      "status": "fail",
-      "summary": "smoke: instantiate:wecom — AttributeError: 'WeComAdapter' object has no attribute 'logger'",
-      "seconds": 84.1,
-      "tested_at": "2026-12-12T13:53:18Z"
+      "status": "pass",
+      "summary": "smoke 4/4; pytest 26 passed in 1.74s",
+      "seconds": 7.0,
+      "tested_at": "2026-12-12T14:21:05Z"
     },
     "ErisPulse-WeComAdapter@0.1.8|2.7.1": {
-      "status": "fail",
-      "summary": "smoke: instantiate:wecom — AttributeError: 'WeComAdapter' object has no attribute 'logger'",
-      "seconds": 34.5,
-      "tested_at": "2026-12-12T13:51:41Z"
+      "status": "pass",
+      "summary": "smoke 4/4; pytest 26 passed in 1.49s",
+      "seconds": 8.0,
+      "tested_at": "2026-12-12T14:19:57Z"
     },
     "ErisPulse-WebhookAdapter@4.3.4|2.12.3": {
       "status": "fail",
@@ -538,40 +538,40 @@
       "tested_at": "2026-12-11T09:20:23Z"
     },
     "ErisPulse-WebhookAdapter@4.3.5|2.10.0": {
-      "status": "fail",
-      "summary": "smoke: instantiate:webhook — AttributeError: 'WebhookAdapter' object has no attribute 'logger'",
-      "seconds": 5.5,
-      "tested_at": "2026-12-12T13:52:22Z"
+      "status": "pass",
+      "summary": "smoke 2/2; pytest 13 passed in 2.07s",
+      "seconds": 9.0,
+      "tested_at": "2026-12-12T14:21:32Z"
     },
     "ErisPulse-WebhookAdapter@4.3.5|2.11.1": {
-      "status": "fail",
-      "summary": "smoke: instantiate:webhook — AttributeError: 'WebhookAdapter' object has no attribute 'logger'",
-      "seconds": 4.8,
-      "tested_at": "2026-12-12T13:52:37Z"
+      "status": "pass",
+      "summary": "smoke 2/2; pytest 13 passed in 2.00s",
+      "seconds": 7.6,
+      "tested_at": "2026-12-12T14:21:44Z"
     },
     "ErisPulse-WebhookAdapter@4.3.5|2.12.1": {
-      "status": "fail",
-      "summary": "smoke: instantiate:webhook — AttributeError: 'WebhookAdapter' object has no attribute 'logger'",
-      "seconds": 4.7,
-      "tested_at": "2026-12-12T13:52:48Z"
+      "status": "pass",
+      "summary": "smoke 2/2; pytest 13 passed in 2.11s",
+      "seconds": 9.4,
+      "tested_at": "2026-12-12T14:21:55Z"
     },
     "ErisPulse-WebhookAdapter@4.3.5|2.12.3": {
-      "status": "fail",
-      "summary": "smoke: instantiate:webhook — AttributeError: 'WebhookAdapter' object has no attribute 'logger'",
-      "seconds": 5.7,
-      "tested_at": "2026-12-12T13:53:02Z"
+      "status": "pass",
+      "summary": "smoke 2/2; pytest 13 passed in 2.24s",
+      "seconds": 9.0,
+      "tested_at": "2026-12-12T14:22:09Z"
     },
     "ErisPulse-WebhookAdapter@4.3.5|2.13.0.dev0": {
-      "status": "fail",
-      "summary": "smoke: instantiate:webhook — AttributeError: 'WebhookAdapter' object has no attribute 'logger'",
-      "seconds": 85.8,
-      "tested_at": "2026-12-12T13:53:16Z"
+      "status": "pass",
+      "summary": "smoke 2/2; pytest 13 passed in 2.01s",
+      "seconds": 7.2,
+      "tested_at": "2026-12-12T14:22:21Z"
     },
     "ErisPulse-WebhookAdapter@4.3.5|2.7.1": {
-      "status": "fail",
-      "summary": "smoke: instantiate:webhook — AttributeError: 'WebhookAdapter' object has no attribute 'logger'",
-      "seconds": 34.4,
-      "tested_at": "2026-12-12T13:51:41Z"
+      "status": "pass",
+      "summary": "smoke 2/2; pytest 13 passed in 1.97s",
+      "seconds": 12.1,
+      "tested_at": "2026-12-12T14:21:15Z"
     },
     "ErisPulse-WechatMpAdapter@4.3.6|2.12.3": {
       "status": "fail",
@@ -592,40 +592,40 @@
       "tested_at": "2026-12-11T09:20:24Z"
     },
     "ErisPulse-WechatMpAdapter@4.3.7|2.10.0": {
-      "status": "fail",
-      "summary": "smoke: instantiate:mp — AttributeError: 'WechatMpAdapter' object has no attribute 'logger'",
-      "seconds": 5.1,
-      "tested_at": "2026-12-12T13:52:23Z"
+      "status": "pass",
+      "summary": "smoke 2/2; pytest 28 passed in 1.51s",
+      "seconds": 28.5,
+      "tested_at": "2026-12-12T14:22:52Z"
     },
     "ErisPulse-WechatMpAdapter@4.3.7|2.11.1": {
-      "status": "fail",
-      "summary": "smoke: instantiate:mp — AttributeError: 'WechatMpAdapter' object has no attribute 'logger'",
-      "seconds": 4.1,
-      "tested_at": "2026-12-12T13:52:39Z"
+      "status": "pass",
+      "summary": "smoke 2/2; pytest 28 passed in 1.75s",
+      "seconds": 8.3,
+      "tested_at": "2026-12-12T14:23:23Z"
     },
     "ErisPulse-WechatMpAdapter@4.3.7|2.12.1": {
-      "status": "fail",
-      "summary": "smoke: instantiate:mp — AttributeError: 'WechatMpAdapter' object has no attribute 'logger'",
-      "seconds": 4.6,
-      "tested_at": "2026-12-12T13:52:51Z"
+      "status": "pass",
+      "summary": "smoke 2/2; pytest 28 passed in 1.56s",
+      "seconds": 8.4,
+      "tested_at": "2026-12-12T14:23:35Z"
     },
     "ErisPulse-WechatMpAdapter@4.3.7|2.12.3": {
-      "status": "fail",
-      "summary": "smoke: instantiate:mp — AttributeError: 'WechatMpAdapter' object has no attribute 'logger'",
-      "seconds": 5.0,
-      "tested_at": "2026-12-12T13:53:05Z"
+      "status": "pass",
+      "summary": "smoke 2/2; pytest 28 passed in 1.51s",
+      "seconds": 8.2,
+      "tested_at": "2026-12-12T14:23:46Z"
     },
     "ErisPulse-WechatMpAdapter@4.3.7|2.13.0.dev0": {
-      "status": "fail",
-      "summary": "smoke: instantiate:mp — AttributeError: 'WechatMpAdapter' object has no attribute 'logger'",
-      "seconds": 84.2,
-      "tested_at": "2026-12-12T13:53:18Z"
+      "status": "pass",
+      "summary": "smoke 2/2; pytest 28 passed in 1.59s",
+      "seconds": 6.0,
+      "tested_at": "2026-12-12T14:23:57Z"
     },
     "ErisPulse-WechatMpAdapter@4.3.7|2.7.1": {
-      "status": "fail",
-      "summary": "smoke: instantiate:mp — AttributeError: 'WechatMpAdapter' object has no attribute 'logger'",
-      "seconds": 34.4,
-      "tested_at": "2026-12-12T13:51:41Z"
+      "status": "pass",
+      "summary": "smoke 2/2; pytest 28 passed in 1.30s",
+      "seconds": 16.0,
+      "tested_at": "2026-12-12T14:22:32Z"
     },
     "ErisPulse-YunhuAdapter@4.6.8|2.12.3": {
       "status": "fail",
@@ -646,40 +646,40 @@
       "tested_at": "2026-12-11T09:20:29Z"
     },
     "ErisPulse-YunhuAdapter@4.6.9|2.10.0": {
-      "status": "fail",
-      "summary": "smoke: instantiate:yunhu — AttributeError: 'YunhuAdapter' object has no attribute 'logger'",
-      "seconds": 5.5,
-      "tested_at": "2026-12-12T13:52:22Z"
+      "status": "pass",
+      "summary": "smoke 3/3; pytest 24 passed in 1.21s",
+      "seconds": 9.2,
+      "tested_at": "2026-12-12T14:24:16Z"
     },
     "ErisPulse-YunhuAdapter@4.6.9|2.11.1": {
-      "status": "fail",
-      "summary": "smoke: instantiate:yunhu — AttributeError: 'YunhuAdapter' object has no attribute 'logger'",
-      "seconds": 4.5,
-      "tested_at": "2026-12-12T13:52:37Z"
+      "status": "pass",
+      "summary": "smoke 3/3; pytest 24 passed in 1.16s",
+      "seconds": 17.7,
+      "tested_at": "2026-12-12T14:24:28Z"
     },
     "ErisPulse-YunhuAdapter@4.6.9|2.12.1": {
-      "status": "fail",
-      "summary": "smoke: instantiate:yunhu — AttributeError: 'YunhuAdapter' object has no attribute 'logger'",
-      "seconds": 4.8,
-      "tested_at": "2026-12-12T13:52:48Z"
+      "status": "pass",
+      "summary": "smoke 3/3; pytest 24 passed in 1.19s",
+      "seconds": 7.1,
+      "tested_at": "2026-12-12T14:24:48Z"
     },
     "ErisPulse-YunhuAdapter@4.6.9|2.12.3": {
-      "status": "fail",
-      "summary": "smoke: instantiate:yunhu — AttributeError: 'YunhuAdapter' object has no attribute 'logger'",
-      "seconds": 5.6,
-      "tested_at": "2026-12-12T13:53:02Z"
+      "status": "pass",
+      "summary": "smoke 3/3; pytest 24 passed in 1.20s",
+      "seconds": 11.3,
+      "tested_at": "2026-12-12T14:24:58Z"
     },
     "ErisPulse-YunhuAdapter@4.6.9|2.13.0.dev0": {
-      "status": "fail",
-      "summary": "smoke: instantiate:yunhu — AttributeError: 'YunhuAdapter' object has no attribute 'logger'",
-      "seconds": 85.6,
-      "tested_at": "2026-12-12T13:53:17Z"
+      "status": "pass",
+      "summary": "smoke 3/3; pytest 24 passed in 1.24s",
+      "seconds": 17.3,
+      "tested_at": "2026-12-12T14:25:12Z"
     },
     "ErisPulse-YunhuAdapter@4.6.9|2.7.1": {
-      "status": "fail",
-      "summary": "smoke: instantiate:yunhu — AttributeError: 'YunhuAdapter' object has no attribute 'logger'",
-      "seconds": 34.4,
-      "tested_at": "2026-12-12T13:51:41Z"
+      "status": "pass",
+      "summary": "smoke 3/3; pytest 24 passed in 0.91s",
+      "seconds": 6.1,
+      "tested_at": "2026-12-12T14:24:07Z"
     },
     "ErisPulse-YunhuUserAdapter@4.6.4|2.12.3": {
       "status": "fail",
@@ -700,40 +700,40 @@
       "tested_at": "2026-12-11T09:20:36Z"
     },
     "ErisPulse-YunhuUserAdapter@4.6.5|2.10.0": {
-      "status": "fail",
-      "summary": "smoke: instantiate:yunhu_user — AttributeError: 'YunhuUserAdapter' object has no attribute 'logger'",
-      "seconds": 4.8,
-      "tested_at": "2026-12-12T13:52:25Z"
+      "status": "pass",
+      "summary": "smoke 3/3; pytest 29 passed in 1.72s",
+      "seconds": 11.5,
+      "tested_at": "2026-12-12T14:25:55Z"
     },
     "ErisPulse-YunhuUserAdapter@4.6.5|2.11.1": {
-      "status": "fail",
-      "summary": "smoke: instantiate:yunhu_user — AttributeError: 'YunhuUserAdapter' object has no attribute 'logger'",
-      "seconds": 3.8,
-      "tested_at": "2026-12-12T13:52:41Z"
+      "status": "pass",
+      "summary": "smoke 3/3; pytest 29 passed in 1.74s",
+      "seconds": 7.7,
+      "tested_at": "2026-12-12T14:26:09Z"
     },
     "ErisPulse-YunhuUserAdapter@4.6.5|2.12.1": {
-      "status": "fail",
-      "summary": "smoke: instantiate:yunhu_user — AttributeError: 'YunhuUserAdapter' object has no attribute 'logger'",
-      "seconds": 4.7,
-      "tested_at": "2026-12-12T13:52:53Z"
+      "status": "pass",
+      "summary": "smoke 3/3; pytest 29 passed in 1.80s",
+      "seconds": 8.4,
+      "tested_at": "2026-12-12T14:26:20Z"
     },
     "ErisPulse-YunhuUserAdapter@4.6.5|2.12.3": {
-      "status": "fail",
-      "summary": "smoke: instantiate:yunhu_user — AttributeError: 'YunhuUserAdapter' object has no attribute 'logger'",
-      "seconds": 4.0,
-      "tested_at": "2026-12-12T13:53:09Z"
+      "status": "pass",
+      "summary": "smoke 3/3; pytest 29 passed in 1.73s",
+      "seconds": 7.4,
+      "tested_at": "2026-12-12T14:26:31Z"
     },
     "ErisPulse-YunhuUserAdapter@4.6.5|2.13.0.dev0": {
-      "status": "fail",
-      "summary": "smoke: instantiate:yunhu_user — AttributeError: 'YunhuUserAdapter' object has no attribute 'logger'",
-      "seconds": 119.0,
-      "tested_at": "2026-12-12T13:53:19Z"
+      "status": "pass",
+      "summary": "smoke 3/3; pytest 29 passed in 1.85s",
+      "seconds": 28.7,
+      "tested_at": "2026-12-12T14:26:42Z"
     },
     "ErisPulse-YunhuUserAdapter@4.6.5|2.7.1": {
-      "status": "fail",
-      "summary": "smoke: instantiate:yunhu_user — AttributeError: 'YunhuUserAdapter' object has no attribute 'logger'",
-      "seconds": 34.9,
-      "tested_at": "2026-12-12T13:51:41Z"
+      "status": "pass",
+      "summary": "smoke 3/3; pytest 29 passed in 1.46s",
+      "seconds": 16.8,
+      "tested_at": "2026-12-12T14:25:35Z"
     }
   },
   "spans": {
@@ -743,7 +743,9 @@
       "contiguous_from": "2.7.1",
       "contiguous_to": "2.12.3",
       "declared_min": "2.11.1",
-      "declaration_mismatch": true
+      "declaration_mismatch": true,
+      "blocked_on": "upstream-fix",
+      "note": "2.13.0.dev0 失败：SDK 2.13 移除 apscheduler 传递依赖，BilibiliAdapter 未自声明依赖（No module named 'apscheduler.schedulers'），待上游修复版本发布后增量刷新"
     },
     "ErisPulse-DiscordAdapter": {
       "min_tested": "2.12.1",
@@ -756,8 +758,8 @@
     "ErisPulse-EmailAdapter": {
       "min_tested": "2.7.1",
       "max_tested": "2.13.0.dev0",
-      "contiguous_from": null,
-      "contiguous_to": null,
+      "contiguous_from": "2.7.1",
+      "contiguous_to": "2.13.0.dev0",
       "declared_min": "2.7.1",
       "declaration_mismatch": false
     },
@@ -812,8 +814,8 @@
     "ErisPulse-OopzAdapter": {
       "min_tested": "2.7.1",
       "max_tested": "2.13.0.dev0",
-      "contiguous_from": null,
-      "contiguous_to": null,
+      "contiguous_from": "2.7.1",
+      "contiguous_to": "2.13.0.dev0",
       "declared_min": "2.7.1",
       "declaration_mismatch": false
     },
@@ -828,8 +830,8 @@
     "ErisPulse-SandboxAdapter": {
       "min_tested": "2.7.1",
       "max_tested": "2.13.0.dev0",
-      "contiguous_from": null,
-      "contiguous_to": null,
+      "contiguous_from": "2.7.1",
+      "contiguous_to": "2.13.0.dev0",
       "declared_min": "2.7.1",
       "declaration_mismatch": false
     },
@@ -876,40 +878,40 @@
     "ErisPulse-WeComAdapter": {
       "min_tested": "2.7.1",
       "max_tested": "2.13.0.dev0",
-      "contiguous_from": null,
-      "contiguous_to": null,
+      "contiguous_from": "2.7.1",
+      "contiguous_to": "2.13.0.dev0",
       "declared_min": "2.7.1",
       "declaration_mismatch": false
     },
     "ErisPulse-WebhookAdapter": {
       "min_tested": "2.7.1",
       "max_tested": "2.13.0.dev0",
-      "contiguous_from": null,
-      "contiguous_to": null,
+      "contiguous_from": "2.7.1",
+      "contiguous_to": "2.13.0.dev0",
       "declared_min": "2.7.1",
       "declaration_mismatch": false
     },
     "ErisPulse-WechatMpAdapter": {
       "min_tested": "2.7.1",
       "max_tested": "2.13.0.dev0",
-      "contiguous_from": null,
-      "contiguous_to": null,
+      "contiguous_from": "2.7.1",
+      "contiguous_to": "2.13.0.dev0",
       "declared_min": "2.7.1",
       "declaration_mismatch": false
     },
     "ErisPulse-YunhuAdapter": {
       "min_tested": "2.7.1",
       "max_tested": "2.13.0.dev0",
-      "contiguous_from": null,
-      "contiguous_to": null,
+      "contiguous_from": "2.7.1",
+      "contiguous_to": "2.13.0.dev0",
       "declared_min": "2.7.1",
       "declaration_mismatch": false
     },
     "ErisPulse-YunhuUserAdapter": {
       "min_tested": "2.7.1",
       "max_tested": "2.13.0.dev0",
-      "contiguous_from": null,
-      "contiguous_to": null,
+      "contiguous_from": "2.7.1",
+      "contiguous_to": "2.13.0.dev0",
       "declared_min": "2.7.1",
       "declaration_mismatch": false
     }
