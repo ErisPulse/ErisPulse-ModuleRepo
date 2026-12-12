@@ -8,7 +8,7 @@
     run        执行单格（--pkg/--sdk）或整包计划（--plan，含失败区间二分补点，最多 2 层）；
                conformance 档在 smoke 之上下装 ErisPulse-Testing 并跑契约断言
     storage    从 SDK 仓指定 tag/branch 拉 tests/conformance/storage 夹具跑真库存储一致性用例
-               （缺 DSN 的后端 skip 明示）
+               （缺 DSN 的后端 skip 明示；夹具缺失、venv/安装失败按内部错误非零退出）
     aggregate  合并格结果到 compat-matrix.json（格级缓存复用未变格），按声明地板复核格判定，
                计算 spans 与声明失实标记，并入 conformance / storage 字段
 
@@ -670,6 +670,17 @@ def tail(text, limit=400):
     return text[-limit:]
 
 
+def resolve_local_source(spec):
+    """本地源码路径解析为绝对路径；非路径规格（PyPI 版本/包名）原样返回。
+
+    格 venv 的安装命令在临时目录中执行，相对路径会失效。
+    """
+    if not spec:
+        return spec
+    path = Path(spec)
+    return str(path.resolve()) if path.exists() else spec
+
+
 def is_collection_error(output):
     """pytest 输出是否因测试收集失败中断（区别于真实用例失败）。"""
     low = (output or "").lower()
@@ -903,6 +914,8 @@ def bisect_midpoints(tested, releases):
 
 
 def cmd_run(args):
+    sdk_source = resolve_local_source(getattr(args, "sdk_source", None))
+    kit_source = resolve_local_source(getattr(args, "kit_source", None))
     if args.plan:
         plan = load_json(args.plan)
         pkg, version = plan["pkg"], plan["version"]
@@ -923,10 +936,10 @@ def cmd_run(args):
             if cached_ok and not need_probe:
                 tested[sdk] = cached["status"]
                 continue
-            r = run_cell(pkg, version, sdk, sdk_source=args.sdk_source,
+            r = run_cell(pkg, version, sdk, sdk_source=sdk_source,
                          cached=cached if cached_ok else None,
                          conformance=probe, container=container, kit=kit,
-                         kit_source=getattr(args, "kit_source", None))
+                         kit_source=kit_source)
             results[sdk] = r
             tested[sdk] = r["status"]
             suffix = ""
@@ -939,7 +952,7 @@ def cmd_run(args):
             if not mids:
                 break
             for sdk in mids:
-                r = run_cell(pkg, version, sdk, sdk_source=args.sdk_source)
+                r = run_cell(pkg, version, sdk, sdk_source=sdk_source)
                 results[sdk] = r
                 tested[sdk] = r["status"]
                 print(f"{pkg}@{version}|{sdk} (bisect) -> {r['status']} {r['summary'][:120]}")
@@ -948,10 +961,10 @@ def cmd_run(args):
         if not (args.pkg and args.pkg_version and args.sdk):
             raise SystemExit("single-cell mode requires --pkg/--pkg-version/--sdk")
         kit = {"version": getattr(args, "kit_version", None)}
-        r = run_cell(args.pkg, args.pkg_version, args.sdk, sdk_source=args.sdk_source,
+        r = run_cell(args.pkg, args.pkg_version, args.sdk, sdk_source=sdk_source,
                      conformance=getattr(args, "conformance", False),
                      container=getattr(args, "container", None), kit=kit,
-                     kit_source=getattr(args, "kit_source", None))
+                     kit_source=kit_source)
         write_json(args.out, {"pkg": args.pkg, "version": args.pkg_version,
                               "cells": {args.sdk: r}})
         suffix = ""
@@ -966,9 +979,10 @@ def cmd_storage(args):
 
     夹具在 SDK 仓根 pytest 运行（``-o addopts=`` 清空仓内 addopts 与插件耦合，
     显式开 asyncio_mode）；缺 DSN 门控环境变量的后端不执行、记 ``skip(no-dsn:...)``。
+    夹具缺失与 venv/安装失败属内部错误：不落盘伪结果，非零退出使 CI 显式红。
     """
     started = time.monotonic()
-    sdk_dir = Path(args.sdk_dir)
+    sdk_dir = Path(args.sdk_dir).resolve()
     result = {
         "sdk_column": args.sdk_column,
         "sdk_ref": args.sdk_ref,
@@ -978,70 +992,64 @@ def cmd_storage(args):
         "tested_at": now_iso(),
     }
     suite = sdk_dir / STORAGE_SUITE
-    try:
-        if not suite.is_file():
-            result["summary"] = f"fixtures-missing at {args.sdk_ref}"
-            return
-        with tempfile.TemporaryDirectory(prefix="storage-conformance-") as td:
-            td = Path(td)
-            venv = td / ".venv"
-            py = venv / ("Scripts/python.exe" if os.name == "nt" else "bin/python")
+    if not suite.is_file():
+        raise SystemExit(f"storage fixtures missing: {suite}")
+    with tempfile.TemporaryDirectory(prefix="storage-conformance-") as td:
+        td = Path(td)
+        venv = td / ".venv"
+        py = venv / ("Scripts/python.exe" if os.name == "nt" else "bin/python")
 
-            def sh(cmd, cwd=None, timeout=STORAGE_TIMEOUT):
-                return subprocess.run(cmd, check=False, capture_output=True, text=True,
-                                      encoding="utf-8", errors="replace",
-                                      timeout=timeout, cwd=str(cwd or td))
+        def sh(cmd, cwd=None, timeout=STORAGE_TIMEOUT):
+            return subprocess.run(cmd, check=False, capture_output=True, text=True,
+                                  encoding="utf-8", errors="replace",
+                                  timeout=timeout, cwd=str(cwd or td))
 
-            r = sh(["uv", "venv", str(venv), "--python", "3.12"])
-            if r.returncode != 0:
-                result.update(status="fail", summary="venv: " + tail(r.stderr))
-                return
-            install = ["uv", "pip", "install", "--python", str(py), "-e", str(sdk_dir)]
-            install.extend(spec.strip() for spec in (args.drivers or "").split(",")
-                           if spec.strip())
-            install.extend(["pytest>=7.0.0", "pytest-asyncio>=0.21.0"])
-            r = sh(install)
-            if r.returncode != 0:
-                result.update(status="fail", summary="install: " + tail(r.stderr))
-                return
+        r = sh(["uv", "venv", str(venv), "--python", "3.12"])
+        if r.returncode != 0:
+            raise SystemExit("storage venv failed: " + tail(r.stderr))
+        install = ["uv", "pip", "install", "--python", str(py), "-e", str(sdk_dir)]
+        install.extend(spec.strip() for spec in (args.drivers or "").split(",")
+                       if spec.strip())
+        install.extend(["pytest>=7.0.0", "pytest-asyncio>=0.21.0"])
+        r = sh(install)
+        if r.returncode != 0:
+            raise SystemExit("storage install failed: " + tail(r.stderr))
 
-            plan = storage_backend_plan(os.environ)
-            details = []
-            for backend, decision in plan.items():
-                if decision != "run":
-                    result["backends"][backend] = decision
-                    details.append(f"{backend}:{decision}")
-                    continue
-                cmd = [str(py), "-m", "pytest", str(STORAGE_SUITE), "-q",
-                       "-k", backend, "-o", "addopts=", "-o", "asyncio_mode=auto",
-                       "-p", "no:cacheprovider"]
-                try:
-                    r = sh(cmd, cwd=sdk_dir)
-                except subprocess.TimeoutExpired:
-                    result["backends"][backend] = "fail"
-                    details.append(f"{backend}:fail(timeout)")
-                    continue
-                status = "pass" if r.returncode == 0 else "fail"
-                result["backends"][backend] = status
-                detail = f"{backend}:{status}"
-                if status == "fail":
-                    detail += " (" + tail(r.stdout or r.stderr, 120).splitlines()[-1] + ")"
-                details.append(detail)
+        plan = storage_backend_plan(os.environ)
+        details = []
+        for backend, decision in plan.items():
+            if decision != "run":
+                result["backends"][backend] = decision
+                details.append(f"{backend}:{decision}")
+                continue
+            cmd = [str(py), "-m", "pytest", str(STORAGE_SUITE), "-q",
+                   "-k", backend, "-o", "addopts=", "-o", "asyncio_mode=auto",
+                   "-p", "no:cacheprovider"]
+            try:
+                r = sh(cmd, cwd=sdk_dir)
+            except subprocess.TimeoutExpired:
+                result["backends"][backend] = "fail"
+                details.append(f"{backend}:fail(timeout)")
+                continue
+            status = "pass" if r.returncode == 0 else "fail"
+            result["backends"][backend] = status
+            detail = f"{backend}:{status}"
+            if status == "fail":
+                detail += " (" + tail(r.stdout or r.stderr, 120).splitlines()[-1] + ")"
+            details.append(detail)
 
-            statuses = set(result["backends"].values())
-            if "fail" in statuses:
-                result["status"] = "fail"
-            elif "pass" in statuses:
-                result["status"] = "pass"
-            else:
-                result["status"] = "skip"
-            result["summary"] = "; ".join(details)[:800]
-    except Exception as e:  # noqa: BLE001 — 档位异常记入结果
-        result.update(status="fail", summary=f"{type(e).__name__}: {e}"[:400])
-    finally:
-        result["seconds"] = round(time.monotonic() - started, 1)
-        write_json(args.out, result)
-        print(f"storage {args.sdk_ref} {result['status']} {result['summary'][:160]}")
+        statuses = set(result["backends"].values())
+        if "fail" in statuses:
+            result["status"] = "fail"
+        elif "pass" in statuses:
+            result["status"] = "pass"
+        else:
+            result["status"] = "skip"
+        result["summary"] = "; ".join(details)[:800]
+
+    result["seconds"] = round(time.monotonic() - started, 1)
+    write_json(args.out, result)
+    print(f"storage {args.sdk_ref} {result['status']} {result['summary'][:160]}")
 
 
 
