@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-12T16:16:35Z",
+  "updated": "2026-12-12T16:25:45Z",
   "sdk_columns": [
     "2.7.1",
     "2.10.0",
@@ -616,20 +616,38 @@
     "ErisPulse-SandboxAdapter@4.2.8|2.12.3": {
       "status": "pass",
       "summary": "smoke 3/3; sdist-tests-failed (advisory, sdist origin)",
-      "seconds": 2.6,
-      "tested_at": "2026-12-12T16:16:19Z"
+      "seconds": 1.7,
+      "tested_at": "2026-12-12T16:25:23Z",
+      "conformance": {
+        "status": "kit-unavailable",
+        "summary": "conformance module missing: ImportError: cannot import name 'conformance' from 'ErisPulse_Testing' (/tmp/compat-cell-qqg282qx/.venv/lib/python3.12/site-packages/ErisPulse_Testing/__init__.py)",
+        "kit_version": "0.1.0",
+        "tested_at": "2026-12-12T16:25:25Z"
+      }
     },
     "ErisPulse-SandboxAdapter@4.2.8|2.13.0.dev0": {
       "status": "pass",
       "summary": "smoke 3/3; sdist-tests-failed (advisory, sdist origin)",
-      "seconds": 2.5,
-      "tested_at": "2026-12-12T16:16:21Z"
+      "seconds": 0.9,
+      "tested_at": "2026-12-12T16:25:25Z",
+      "conformance": {
+        "status": "kit-unavailable",
+        "summary": "conformance module missing: ImportError: cannot import name 'conformance' from 'ErisPulse_Testing' (/tmp/compat-cell-utrp34su/.venv/lib/python3.12/site-packages/ErisPulse_Testing/__init__.py)",
+        "kit_version": "0.1.0",
+        "tested_at": "2026-12-12T16:25:26Z"
+      }
     },
     "ErisPulse-SandboxAdapter@4.2.8|2.7.1": {
       "status": "pass",
       "summary": "smoke 3/3; sdist-tests-failed (advisory, sdist origin)",
-      "seconds": 4.4,
-      "tested_at": "2026-12-12T16:16:14Z"
+      "seconds": 1.7,
+      "tested_at": "2026-12-12T16:25:22Z",
+      "conformance": {
+        "status": "skip",
+        "summary": "below-kit-min-sdk (2.7.1 < 2.8.5)",
+        "kit_version": null,
+        "tested_at": "2026-12-12T16:25:22Z"
+      }
     },
     "ErisPulse-SnowLumaAdapter@0.3.5|2.12.3": {
       "status": "pass",
