@@ -1,5 +1,5 @@
 {
-    "last_updated": "2026-12-12T16:40:02Z",
+    "last_updated": "2026-12-13T15:43:01Z",
     "categories": {
         "1": "tool",
         "2": "fun",
@@ -12,7 +12,7 @@
     "modules": {
         "Dashboard": {
             "package": "ErisPulse-Dashboard",
-            "version": "2.10.7",
+            "version": "2.10.8",
             "author": "ErisPulse",
             "description": "Web admin panel — system monitor, module management, config editor & event stream | Web 管理面板 — 系统监控、模块管理、配置编辑、事件流查看",
             "min_sdk_version": "2.4.0",
@@ -1128,7 +1128,7 @@
         },
         "Yunhu": {
             "package": "ErisPulse-YunhuAdapter",
-            "version": "4.6.10",
+            "version": "4.7.0",
             "author": "wsu2059q",
             "description": "ErisPulse Yunhu adapter — enterprise IM over WebSocket/Webhook | ErisPulse 云湖适配器 — 企业 IM，WebSocket / Webhook 双模式",
             "min_sdk_version": "2.7.1",
@@ -1143,7 +1143,7 @@
         },
         "YunhuUser": {
             "package": "ErisPulse-YunhuUserAdapter",
-            "version": "4.6.5",
+            "version": "4.7.0",
             "author": "wsu2059q",
             "description": "ErisPulse Yunhu-User adapter — driven by user-account protocol | ErisPulse 云湖用户适配器 — 用户账户协议驱动",
             "min_sdk_version": "2.7.1",
