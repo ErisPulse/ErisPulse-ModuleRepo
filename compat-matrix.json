@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-14T20:17:03Z",
+  "updated": "2026-12-15T23:36:06Z",
   "sdk_columns": [
     "2.7.1",
     "2.10.0",
@@ -592,6 +592,42 @@
       "seconds": 2.7,
       "tested_at": "2026-12-12T14:40:40Z"
     },
+    "ErisPulse-OneBot11Adapter@4.6.10|2.12.5": {
+      "status": "pass",
+      "summary": "smoke 3/3; no-test-suite",
+      "seconds": 1.8,
+      "tested_at": "2026-12-15T23:35:31Z",
+      "conformance": {
+        "status": "kit-unavailable",
+        "summary": "conformance module missing: ImportError: cannot import name 'conformance' from 'ErisPulse_Testing' (/tmp/compat-cell-wof6n4sa/.venv/lib/python3.12/site-packages/ErisPulse_Testing/__init__.py)",
+        "kit_version": "0.1.0",
+        "tested_at": "2026-12-15T23:35:32Z"
+      }
+    },
+    "ErisPulse-OneBot11Adapter@4.6.10|2.13.0.dev2": {
+      "status": "pass",
+      "summary": "smoke 3/3; no-test-suite",
+      "seconds": 1.2,
+      "tested_at": "2026-12-15T23:35:32Z",
+      "conformance": {
+        "status": "kit-unavailable",
+        "summary": "conformance module missing: ImportError: cannot import name 'conformance' from 'ErisPulse_Testing' (/tmp/compat-cell-tc0ua18s/.venv/lib/python3.12/site-packages/ErisPulse_Testing/__init__.py)",
+        "kit_version": "0.1.0",
+        "tested_at": "2026-12-15T23:35:34Z"
+      }
+    },
+    "ErisPulse-OneBot11Adapter@4.6.10|2.7.1": {
+      "status": "pass",
+      "summary": "smoke 3/3; no-test-suite",
+      "seconds": 2.4,
+      "tested_at": "2026-12-15T23:35:28Z",
+      "conformance": {
+        "status": "skip",
+        "summary": "below-kit-min-sdk (2.7.1 < 2.8.5)",
+        "kit_version": null,
+        "tested_at": "2026-12-15T23:35:28Z"
+      }
+    },
     "ErisPulse-OneBot11Adapter@4.6.8|2.12.3": {
       "status": "pass",
       "summary": "smoke 3/3; no-test-suite",
@@ -741,6 +777,30 @@
       "summary": "smoke 3/3; sdist-tests-unrunnable (collection error)",
       "seconds": 2.5,
       "tested_at": "2026-12-12T14:40:48Z"
+    },
+    "ErisPulse-OneBot12Adapter@4.6.9|2.12.5": {
+      "status": "pass",
+      "summary": "smoke 3/3; pytest 42 passed in 0.21s",
+      "seconds": 4.7,
+      "tested_at": "2026-12-15T23:35:30Z",
+      "conformance": {
+        "status": "kit-unavailable",
+        "summary": "conformance module missing: ImportError: cannot import name 'conformance' from 'ErisPulse_Testing' (/tmp/compat-cell-rc9ubyv7/.venv/lib/python3.12/site-packages/ErisPulse_Testing/__init__.py)",
+        "kit_version": "0.1.0",
+        "tested_at": "2026-12-15T23:35:34Z"
+      }
+    },
+    "ErisPulse-OneBot12Adapter@4.6.9|2.13.0.dev2": {
+      "status": "pass",
+      "summary": "smoke 3/3; pytest 42 passed in 0.22s",
+      "seconds": 1.8,
+      "tested_at": "2026-12-15T23:35:34Z",
+      "conformance": {
+        "status": "kit-unavailable",
+        "summary": "conformance module missing: ImportError: cannot import name 'conformance' from 'ErisPulse_Testing' (/tmp/compat-cell-td6a8kj5/.venv/lib/python3.12/site-packages/ErisPulse_Testing/__init__.py)",
+        "kit_version": "0.1.0",
+        "tested_at": "2026-12-15T23:35:36Z"
+      }
     },
     "ErisPulse-OopzAdapter@0.1.4|2.12.3": {
       "status": "fail",
@@ -986,6 +1046,42 @@
         "summary": "below-kit-min-sdk (2.7.1 < 2.8.5)",
         "kit_version": null,
         "tested_at": "2026-12-14T20:15:57Z"
+      }
+    },
+    "ErisPulse-QQBotAdapter@5.4.1|2.12.5": {
+      "status": "pass",
+      "summary": "smoke 3/3; pytest 48 passed in 0.18s",
+      "seconds": 2.0,
+      "tested_at": "2026-12-15T23:35:32Z",
+      "conformance": {
+        "status": "kit-unavailable",
+        "summary": "conformance module missing: ImportError: cannot import name 'conformance' from 'ErisPulse_Testing' (/tmp/compat-cell-jc5p_vbb/.venv/lib/python3.12/site-packages/ErisPulse_Testing/__init__.py)",
+        "kit_version": "0.1.0",
+        "tested_at": "2026-12-15T23:35:34Z"
+      }
+    },
+    "ErisPulse-QQBotAdapter@5.4.1|2.13.0.dev2": {
+      "status": "pass",
+      "summary": "smoke 3/3; pytest 48 passed in 0.17s",
+      "seconds": 1.7,
+      "tested_at": "2026-12-15T23:35:34Z",
+      "conformance": {
+        "status": "kit-unavailable",
+        "summary": "conformance module missing: ImportError: cannot import name 'conformance' from 'ErisPulse_Testing' (/tmp/compat-cell-p57ig_yc/.venv/lib/python3.12/site-packages/ErisPulse_Testing/__init__.py)",
+        "kit_version": "0.1.0",
+        "tested_at": "2026-12-15T23:35:36Z"
+      }
+    },
+    "ErisPulse-QQBotAdapter@5.4.1|2.7.1": {
+      "status": "pass",
+      "summary": "smoke 3/3; pytest 48 passed in 0.18s",
+      "seconds": 3.2,
+      "tested_at": "2026-12-15T23:35:29Z",
+      "conformance": {
+        "status": "skip",
+        "summary": "below-kit-min-sdk (2.7.1 < 2.8.5)",
+        "kit_version": null,
+        "tested_at": "2026-12-15T23:35:29Z"
       }
     },
     "ErisPulse-SandboxAdapter@4.2.6|2.12.3": {
@@ -1856,6 +1952,42 @@
         "tested_at": "2026-12-14T20:16:36Z"
       }
     },
+    "ErisPulse-YunhuAdapter@4.7.1|2.12.5": {
+      "status": "pass",
+      "summary": "smoke 3/3; pytest 40 passed in 4.42s",
+      "seconds": 8.3,
+      "tested_at": "2026-12-15T23:35:38Z",
+      "conformance": {
+        "status": "kit-unavailable",
+        "summary": "conformance module missing: ImportError: cannot import name 'conformance' from 'ErisPulse_Testing' (/tmp/compat-cell-thdg5bmx/.venv/lib/python3.12/site-packages/ErisPulse_Testing/__init__.py)",
+        "kit_version": "0.1.0",
+        "tested_at": "2026-12-15T23:35:46Z"
+      }
+    },
+    "ErisPulse-YunhuAdapter@4.7.1|2.13.0.dev2": {
+      "status": "pass",
+      "summary": "smoke 3/3; pytest 40 passed in 4.42s",
+      "seconds": 6.5,
+      "tested_at": "2026-12-15T23:35:46Z",
+      "conformance": {
+        "status": "kit-unavailable",
+        "summary": "conformance module missing: ImportError: cannot import name 'conformance' from 'ErisPulse_Testing' (/tmp/compat-cell-sdx9svuf/.venv/lib/python3.12/site-packages/ErisPulse_Testing/__init__.py)",
+        "kit_version": "0.1.0",
+        "tested_at": "2026-12-15T23:35:52Z"
+      }
+    },
+    "ErisPulse-YunhuAdapter@4.7.1|2.7.1": {
+      "status": "pass",
+      "summary": "smoke 3/3; pytest 40 passed in 4.50s",
+      "seconds": 7.6,
+      "tested_at": "2026-12-15T23:35:30Z",
+      "conformance": {
+        "status": "skip",
+        "summary": "below-kit-min-sdk (2.7.1 < 2.8.5)",
+        "kit_version": null,
+        "tested_at": "2026-12-15T23:35:30Z"
+      }
+    },
     "ErisPulse-YunhuUserAdapter@4.6.4|2.12.3": {
       "status": "fail",
       "summary": "smoke: instantiate:yunhu_user — AttributeError: 'YunhuUserAdapter' object has no attribute 'logger'",
@@ -2037,12 +2169,12 @@
       "declaration_mismatch": false
     },
     "ErisPulse-OneBot12Adapter": {
-      "min_tested": "2.7.1",
+      "min_tested": "2.12.5",
       "max_tested": "2.13.0.dev2",
-      "contiguous_from": "2.12.3",
+      "contiguous_from": "2.12.5",
       "contiguous_to": "2.13.0.dev2",
       "declared_min": "2.12.3",
-      "declaration_mismatch": true
+      "declaration_mismatch": false
     },
     "ErisPulse-OopzAdapter": {
       "min_tested": "2.7.1",
@@ -2193,14 +2325,14 @@
       "container": "adapters"
     },
     "ErisPulse-OneBot11Adapter": {
-      "version": "4.6.9",
-      "upload_time": "2026-12-11T12:19:37.743948Z",
+      "version": "4.6.10",
+      "upload_time": "2026-12-15T08:18:35.569937Z",
       "min_sdk_version": "2.7.1",
       "container": "adapters"
     },
     "ErisPulse-OneBot12Adapter": {
-      "version": "4.6.8",
-      "upload_time": "2026-12-11T14:22:25.827759Z",
+      "version": "4.6.9",
+      "upload_time": "2026-12-15T08:18:28.867478Z",
       "min_sdk_version": "2.12.3",
       "container": "adapters"
     },
@@ -2211,8 +2343,8 @@
       "container": "adapters"
     },
     "ErisPulse-QQBotAdapter": {
-      "version": "5.4.0",
-      "upload_time": "2026-12-14T03:40:09.363932Z",
+      "version": "5.4.1",
+      "upload_time": "2026-12-15T01:30:59.787845Z",
       "min_sdk_version": "2.7.1",
       "container": "adapters"
     },
@@ -2271,8 +2403,8 @@
       "container": "adapters"
     },
     "ErisPulse-YunhuAdapter": {
-      "version": "4.7.0",
-      "upload_time": "2026-12-13T13:26:05.277344Z",
+      "version": "4.7.1",
+      "upload_time": "2026-12-15T08:18:31.382698Z",
       "min_sdk_version": "2.7.1",
       "container": "adapters"
     },
