@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-15T23:36:06Z",
+  "updated": "2026-12-21T10:59:48Z",
   "sdk_columns": [
     "2.7.1",
     "2.10.0",
@@ -500,6 +500,42 @@
         "summary": "below-kit-min-sdk (2.7.1 < 2.8.5)",
         "kit_version": null,
         "tested_at": "2026-12-14T20:15:34Z"
+      }
+    },
+    "ErisPulse-MatrixAdapter@4.7.0|2.12.5": {
+      "status": "pass",
+      "summary": "smoke 2/2; pytest 68 passed in 0.50s",
+      "seconds": 2.9,
+      "tested_at": "2026-12-21T10:59:25Z",
+      "conformance": {
+        "status": "kit-unavailable",
+        "summary": "conformance module missing: ImportError: cannot import name 'conformance' from 'ErisPulse_Testing' (/tmp/compat-cell-p7aw444p/.venv/lib/python3.12/site-packages/ErisPulse_Testing/__init__.py)",
+        "kit_version": "0.1.0",
+        "tested_at": "2026-12-21T10:59:28Z"
+      }
+    },
+    "ErisPulse-MatrixAdapter@4.7.0|2.13.0.dev2": {
+      "status": "pass",
+      "summary": "smoke 2/2; pytest 68 passed in 0.50s",
+      "seconds": 2.8,
+      "tested_at": "2026-12-21T10:59:28Z",
+      "conformance": {
+        "status": "kit-unavailable",
+        "summary": "conformance module missing: ImportError: cannot import name 'conformance' from 'ErisPulse_Testing' (/tmp/compat-cell-l14414ws/.venv/lib/python3.12/site-packages/ErisPulse_Testing/__init__.py)",
+        "kit_version": "0.1.0",
+        "tested_at": "2026-12-21T10:59:31Z"
+      }
+    },
+    "ErisPulse-MatrixAdapter@4.7.0|2.7.1": {
+      "status": "pass",
+      "summary": "smoke 2/2; pytest 68 passed in 0.47s",
+      "seconds": 4.7,
+      "tested_at": "2026-12-21T10:59:20Z",
+      "conformance": {
+        "status": "skip",
+        "summary": "below-kit-min-sdk (2.7.1 < 2.8.5)",
+        "kit_version": null,
+        "tested_at": "2026-12-21T10:59:20Z"
       }
     },
     "ErisPulse-MinecraftAdapter@0.1.5|2.10.0": {
@@ -1082,6 +1118,42 @@
         "summary": "below-kit-min-sdk (2.7.1 < 2.8.5)",
         "kit_version": null,
         "tested_at": "2026-12-15T23:35:29Z"
+      }
+    },
+    "ErisPulse-QQBotAdapter@5.5.0|2.12.5": {
+      "status": "pass",
+      "summary": "smoke 3/3; pytest 70 passed in 0.21s",
+      "seconds": 1.7,
+      "tested_at": "2026-12-21T10:59:27Z",
+      "conformance": {
+        "status": "kit-unavailable",
+        "summary": "conformance module missing: ImportError: cannot import name 'conformance' from 'ErisPulse_Testing' (/tmp/compat-cell-oym5u4r5/.venv/lib/python3.12/site-packages/ErisPulse_Testing/__init__.py)",
+        "kit_version": "0.1.0",
+        "tested_at": "2026-12-21T10:59:29Z"
+      }
+    },
+    "ErisPulse-QQBotAdapter@5.5.0|2.13.0.dev2": {
+      "status": "pass",
+      "summary": "smoke 3/3; pytest 70 passed in 0.22s",
+      "seconds": 1.6,
+      "tested_at": "2026-12-21T10:59:29Z",
+      "conformance": {
+        "status": "kit-unavailable",
+        "summary": "conformance module missing: ImportError: cannot import name 'conformance' from 'ErisPulse_Testing' (/tmp/compat-cell-67dds1t0/.venv/lib/python3.12/site-packages/ErisPulse_Testing/__init__.py)",
+        "kit_version": "0.1.0",
+        "tested_at": "2026-12-21T10:59:31Z"
+      }
+    },
+    "ErisPulse-QQBotAdapter@5.5.0|2.7.1": {
+      "status": "pass",
+      "summary": "smoke 3/3; pytest 70 passed in 0.19s",
+      "seconds": 2.4,
+      "tested_at": "2026-12-21T10:59:25Z",
+      "conformance": {
+        "status": "skip",
+        "summary": "below-kit-min-sdk (2.7.1 < 2.8.5)",
+        "kit_version": null,
+        "tested_at": "2026-12-21T10:59:25Z"
       }
     },
     "ErisPulse-SandboxAdapter@4.2.6|2.12.3": {
@@ -2313,8 +2385,8 @@
       "container": "adapters"
     },
     "ErisPulse-MatrixAdapter": {
-      "version": "4.6.7",
-      "upload_time": "2026-12-11T12:15:44.169453Z",
+      "version": "4.7.0",
+      "upload_time": "2026-12-21T03:29:02.740646Z",
       "min_sdk_version": "2.7.1",
       "container": "adapters"
     },
@@ -2343,8 +2415,8 @@
       "container": "adapters"
     },
     "ErisPulse-QQBotAdapter": {
-      "version": "5.4.1",
-      "upload_time": "2026-12-15T01:30:59.787845Z",
+      "version": "5.5.0",
+      "upload_time": "2026-12-21T03:26:00.216245Z",
       "min_sdk_version": "2.7.1",
       "container": "adapters"
     },
