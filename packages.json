@@ -1,5 +1,5 @@
 {
-    "last_updated": "2026-12-15T21:21:49Z",
+    "last_updated": "2026-12-21T08:34:21Z",
     "categories": {
         "1": "tool",
         "2": "fun",
@@ -12,7 +12,7 @@
     "modules": {
         "Dashboard": {
             "package": "ErisPulse-Dashboard",
-            "version": "2.10.9",
+            "version": "2.10.10",
             "author": "ErisPulse",
             "description": "Web admin panel — system monitor, module management, config editor & event stream | Web 管理面板 — 系统监控、模块管理、配置编辑、事件流查看",
             "min_sdk_version": "2.4.0",
@@ -890,7 +890,7 @@
         },
         "Matrix": {
             "package": "ErisPulse-MatrixAdapter",
-            "version": "4.6.7",
+            "version": "4.7.0",
             "author": "wsu2059",
             "description": "ErisPulse Matrix adapter — decentralized chat via long-polling sync | ErisPulse Matrix 适配器 — 去中心化协议，Long Polling 同步",
             "min_sdk_version": "2.7.1",
@@ -983,7 +983,7 @@
         },
         "QQBot": {
             "package": "ErisPulse-QQBotAdapter",
-            "version": "5.4.1",
+            "version": "5.5.0",
             "author": "wsu2059",
             "description": "ErisPulse QQ Official Bot adapter — groups, DMs & channels | ErisPulse QQ 官方机器人适配器 — 群聊 / 私聊 / 频道",
             "min_sdk_version": "2.7.1",
