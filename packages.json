@@ -1,5 +1,5 @@
 {
-    "last_updated": "2026-12-21T08:34:21Z",
+    "last_updated": "2026-12-23T13:28:25Z",
     "categories": {
         "1": "tool",
         "2": "fun",
@@ -928,6 +928,29 @@
             "submitted_by_uid": "wb:u_7f47e2cfb92d",
             "oauth_provider": "workbench",
             "submitted_at": "2026-11-01T14:23:58Z"
+        },
+        "OcAdapter": {
+            "package": "ErisPulse-OcAdapter",
+            "version": "0.1.0",
+            "author": "Teddyxiongtdx",
+            "description": "AI生成的ErisPulse 旧聊（OldChat / oc）适配器：接入 oc.mcl0.cn 开放网关",
+            "min_sdk_version": "2.7.0",
+            "repository": "https://github.com/Teddyxiongtdx/ErisPulse-OcAdapter",
+            "official": false,
+            "verified": false,
+            "category": 6,
+            "tags": [
+                "oc",
+                "旧聊",
+                "聊天软件"
+            ],
+            "i18n": [
+                "zh"
+            ],
+            "submitted_by": "Teddyxiongtdx",
+            "submitted_by_uid": "wb:u_9c1e64548463",
+            "oauth_provider": "workbench",
+            "submitted_at": "2026-12-23T13:28:25Z"
         },
         "OneBot11": {
             "package": "ErisPulse-OneBot11Adapter",
