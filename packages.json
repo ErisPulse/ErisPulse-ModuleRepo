@@ -1,5 +1,5 @@
 {
-    "last_updated": "2026-12-23T13:28:25Z",
+    "last_updated": "2026-12-24T08:28:03Z",
     "categories": {
         "1": "tool",
         "2": "fun",
@@ -72,7 +72,7 @@
         },
         "Takumi": {
             "package": "ErisPulse-Takumi",
-            "version": "1.3.0",
+            "version": "2.0.0",
             "author": "ccd2s",
             "description": "Use takumi-py to quickly render images.",
             "min_sdk_version": "2.7.0-dev.0",
