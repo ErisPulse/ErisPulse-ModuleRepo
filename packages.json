@@ -1,5 +1,5 @@
 {
-    "last_updated": "2026-12-24T08:28:03Z",
+    "last_updated": "2026-12-27T08:26:36Z",
     "categories": {
         "1": "tool",
         "2": "fun",
@@ -1006,7 +1006,7 @@
         },
         "QQBot": {
             "package": "ErisPulse-QQBotAdapter",
-            "version": "5.5.0",
+            "version": "5.5.1",
             "author": "wsu2059",
             "description": "ErisPulse QQ Official Bot adapter — groups, DMs & channels | ErisPulse QQ 官方机器人适配器 — 群聊 / 私聊 / 频道",
             "min_sdk_version": "2.7.1",
