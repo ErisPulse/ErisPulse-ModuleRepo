@@ -1,5 +1,5 @@
 {
-    "last_updated": "2026-12-27T08:26:36Z",
+    "last_updated": "2026-12-28T09:07:20Z",
     "categories": {
         "1": "tool",
         "2": "fun",
@@ -454,6 +454,31 @@
                 "调试"
             ],
             "submitted_at": "2026-04-14T06:32:31Z"
+        },
+        "LLM": {
+            "package": "ErisPulse-LLM",
+            "version": "0.1.0",
+            "author": "SanLiy",
+            "description": "基于 SlimX 的 ErisPulse 多模型 LLM 统一基础设施模块，通过 sdk.LLM 提供多厂商统一异步推理接口 | Unified multi-provider LLM infrastructure module for ErisPulse built on SlimX, exposed as sdk.LLM",
+            "min_sdk_version": "2.10.0",
+            "repository": "https://github.com/adk23333/ErisPulse-LLM",
+            "official": false,
+            "verified": false,
+            "category": 5,
+            "tags": [
+                "LLM",
+                "AI",
+                "SlimX"
+            ],
+            "i18n": [
+                "zh",
+                "en"
+            ],
+            "submitted_by": "SanLiy",
+            "submitted_by_uid": "wb:u_67cb2311456b",
+            "oauth_provider": "workbench",
+            "submitted_at": "2026-12-28T09:07:20Z",
+            "logo": "https://github.com/adk23333.png?size=128"
         },
         "MsgCounter": {
             "package": "ErisPulse-MsgCounter",
