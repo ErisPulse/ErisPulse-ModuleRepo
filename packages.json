@@ -1,5 +1,5 @@
 {
-    "last_updated": "2026-12-28T09:23:09Z",
+    "last_updated": "2026-12-28T09:23:26Z",
     "categories": {
         "1": "tool",
         "2": "fun",
@@ -962,7 +962,7 @@
             "min_sdk_version": "2.7.0",
             "repository": "https://github.com/Teddyxiongtdx/ErisPulse-OcAdapter",
             "official": false,
-            "verified": false,
+            "verified": true,
             "category": 6,
             "tags": [
                 "oc",
