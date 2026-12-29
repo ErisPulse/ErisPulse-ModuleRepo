@@ -1,5 +1,5 @@
 {
-    "last_updated": "2026-12-28T09:23:26Z",
+    "last_updated": "2026-12-29T09:15:11Z",
     "categories": {
         "1": "tool",
         "2": "fun",
@@ -457,7 +457,7 @@
         },
         "LLM": {
             "package": "ErisPulse-LLM",
-            "version": "0.1.0",
+            "version": "0.1.1",
             "author": "SanLiy",
             "description": "基于 SlimX 的 ErisPulse 多模型 LLM 统一基础设施模块，通过 sdk.LLM 提供多厂商统一异步推理接口 | Unified multi-provider LLM infrastructure module for ErisPulse built on SlimX, exposed as sdk.LLM",
             "min_sdk_version": "2.10.0",
