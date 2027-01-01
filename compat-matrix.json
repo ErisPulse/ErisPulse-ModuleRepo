@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-28T12:44:20Z",
+  "updated": "2027-01-01T11:39:00Z",
   "sdk_columns": [
     "2.7.1",
     "2.8.4",
@@ -14,7 +14,8 @@
     "2.13.0.dev0",
     "2.13.0.dev1",
     "2.13.0.dev2",
-    "2.13.0.dev3"
+    "2.13.0.dev3",
+    "2.13.0.dev4"
   ],
   "cells": {
     "ErisPulse-BilibiliAdapter@0.3.4|2.12.3": {
@@ -137,6 +138,12 @@
         "tested_at": "2026-12-28T12:42:13Z"
       }
     },
+    "ErisPulse-BilibiliAdapter@0.3.6|2.13.0.dev4": {
+      "status": "pass",
+      "summary": "smoke 3/3; no-test-suite",
+      "seconds": 3.0,
+      "tested_at": "2027-01-01T11:36:59Z"
+    },
     "ErisPulse-DiscordAdapter@4.4.7|2.12.1": {
       "status": "pass",
       "summary": "smoke 2/2; pytest 37 passed in 1.18s",
@@ -202,6 +209,12 @@
         "kit_version": "0.1.0",
         "tested_at": "2026-12-28T12:42:22Z"
       }
+    },
+    "ErisPulse-DiscordAdapter@4.4.9|2.13.0.dev4": {
+      "status": "pass",
+      "summary": "smoke 2/2; pytest 37 passed in 0.22s",
+      "seconds": 3.0,
+      "tested_at": "2027-01-01T11:36:59Z"
     },
     "ErisPulse-DiscordAdapter@4.4.9|2.7.1": {
       "status": "pass",
@@ -313,6 +326,12 @@
         "tested_at": "2026-12-28T12:42:13Z"
       }
     },
+    "ErisPulse-EmailAdapter@4.3.6|2.13.0.dev4": {
+      "status": "pass",
+      "summary": "smoke 3/3; pytest 16 passed in 0.43s",
+      "seconds": 3.0,
+      "tested_at": "2027-01-01T11:37:22Z"
+    },
     "ErisPulse-EmailAdapter@4.3.6|2.7.1": {
       "status": "pass",
       "summary": "smoke 3/3; pytest 16 passed in 1.32s",
@@ -397,6 +416,12 @@
         "tested_at": "2026-12-28T12:42:13Z"
       }
     },
+    "ErisPulse-Ideaura@4.3.7|2.13.0.dev4": {
+      "status": "pass",
+      "summary": "smoke 3/3; no-test-suite",
+      "seconds": 2.4,
+      "tested_at": "2027-01-01T11:37:22Z"
+    },
     "ErisPulse-Ideaura@4.3.7|2.7.1": {
       "status": "pass",
       "summary": "smoke 3/3; no-test-suite",
@@ -480,6 +505,12 @@
         "kit_version": "0.1.0",
         "tested_at": "2026-12-28T12:42:31Z"
       }
+    },
+    "ErisPulse-KookAdapter@4.3.12|2.13.0.dev4": {
+      "status": "pass",
+      "summary": "smoke 3/3; no-test-suite",
+      "seconds": 3.7,
+      "tested_at": "2027-01-01T11:37:16Z"
     },
     "ErisPulse-KookAdapter@4.3.12|2.7.1": {
       "status": "pass",
@@ -601,6 +632,12 @@
         "tested_at": "2026-12-28T12:42:36Z"
       }
     },
+    "ErisPulse-MatrixAdapter@4.7.0|2.13.0.dev4": {
+      "status": "pass",
+      "summary": "smoke 2/2; pytest 68 passed in 0.38s",
+      "seconds": 4.7,
+      "tested_at": "2027-01-01T11:37:14Z"
+    },
     "ErisPulse-MatrixAdapter@4.7.0|2.7.1": {
       "status": "pass",
       "summary": "smoke 2/2; pytest 68 passed in 0.47s",
@@ -709,6 +746,12 @@
         "tested_at": "2026-12-28T12:42:31Z"
       }
     },
+    "ErisPulse-MinecraftAdapter@0.1.6|2.13.0.dev4": {
+      "status": "pass",
+      "summary": "smoke 3/3; pytest 18 passed in 0.26s",
+      "seconds": 3.1,
+      "tested_at": "2027-01-01T11:37:31Z"
+    },
     "ErisPulse-MinecraftAdapter@0.1.6|2.7.1": {
       "status": "pass",
       "summary": "smoke 3/3; sdist-tests-failed (advisory, sdist origin)",
@@ -744,6 +787,12 @@
         "kit_version": "0.1.0",
         "tested_at": "2026-12-24T10:47:06Z"
       }
+    },
+    "ErisPulse-OcAdapter@0.1.0|2.13.0.dev4": {
+      "status": "pass",
+      "summary": "smoke 3/3; pytest 28 passed in 0.43s",
+      "seconds": 2.9,
+      "tested_at": "2027-01-01T11:37:28Z"
     },
     "ErisPulse-OcAdapter@0.1.0|2.7.1": {
       "status": "fail",
@@ -798,6 +847,12 @@
         "kit_version": "0.1.0",
         "tested_at": "2026-12-28T12:43:01Z"
       }
+    },
+    "ErisPulse-OneBot11Adapter@4.6.10|2.13.0.dev4": {
+      "status": "pass",
+      "summary": "smoke 3/3; no-test-suite",
+      "seconds": 1.7,
+      "tested_at": "2027-01-01T11:37:37Z"
     },
     "ErisPulse-OneBot11Adapter@4.6.10|2.7.1": {
       "status": "pass",
@@ -997,6 +1052,12 @@
         "tested_at": "2026-12-28T12:42:51Z"
       }
     },
+    "ErisPulse-OneBot12Adapter@4.6.9|2.13.0.dev4": {
+      "status": "pass",
+      "summary": "smoke 3/3; pytest 42 passed in 0.21s",
+      "seconds": 2.8,
+      "tested_at": "2027-01-01T11:37:56Z"
+    },
     "ErisPulse-OopzAdapter@0.1.4|2.12.3": {
       "status": "fail",
       "summary": "smoke 3/3; pytest: 0.1.4/tests/test_converter.py\nERROR sdist/erispulse_oopzadapter-0.1.4/tests/test_exception_paths.py\nERROR sdist/erispulse_oopzadapter-0.1.4/tests/test_request.py\nERROR sdist/erispulse_oopzadapter-0.1.4/tests/test_send_payload.py\nERROR sdist/erispulse_oopzadapter-0.1.4/tests/test_strict_detail_type.py\n!!!!!!!!!!!!!!!!!!! Interrupted: 6 errors during collection !!!!!!!!!!!!!!!!!!!!\n6 errors in 0.27s",
@@ -1104,6 +1165,12 @@
         "kit_version": "0.1.0",
         "tested_at": "2026-12-28T12:42:57Z"
       }
+    },
+    "ErisPulse-OopzAdapter@0.1.6|2.13.0.dev4": {
+      "status": "pass",
+      "summary": "smoke 3/3; pytest 108 passed in 0.69s",
+      "seconds": 4.0,
+      "tested_at": "2027-01-01T11:37:43Z"
     },
     "ErisPulse-OopzAdapter@0.1.6|2.7.1": {
       "status": "pass",
@@ -1357,6 +1424,12 @@
         "tested_at": "2026-12-27T10:36:24Z"
       }
     },
+    "ErisPulse-QQBotAdapter@5.5.1|2.13.0.dev4": {
+      "status": "pass",
+      "summary": "smoke 3/3; pytest 83 passed in 0.26s",
+      "seconds": 3.0,
+      "tested_at": "2027-01-01T11:37:44Z"
+    },
     "ErisPulse-QQBotAdapter@5.5.1|2.7.1": {
       "status": "pass",
       "summary": "smoke 3/3; pytest 83 passed in 0.26s",
@@ -1489,6 +1562,12 @@
         "tested_at": "2026-12-28T12:43:18Z"
       }
     },
+    "ErisPulse-SandboxAdapter@4.2.8|2.13.0.dev4": {
+      "status": "pass",
+      "summary": "smoke 3/3; sdist-tests-failed (advisory, sdist origin)",
+      "seconds": 3.4,
+      "tested_at": "2027-01-01T11:37:49Z"
+    },
     "ErisPulse-SandboxAdapter@4.2.8|2.7.1": {
       "status": "pass",
       "summary": "smoke 3/3; sdist-tests-failed (advisory, sdist origin)",
@@ -1572,6 +1651,12 @@
         "kit_version": "0.1.0",
         "tested_at": "2026-12-28T12:43:14Z"
       }
+    },
+    "ErisPulse-SnowLumaAdapter@0.3.6|2.13.0.dev4": {
+      "status": "pass",
+      "summary": "smoke 3/3; no-test-suite",
+      "seconds": 2.1,
+      "tested_at": "2027-01-01T11:37:59Z"
     },
     "ErisPulse-SnowLumaAdapter@0.3.6|2.7.1": {
       "status": "pass",
@@ -1662,6 +1747,12 @@
         "tested_at": "2026-12-28T12:43:25Z"
       }
     },
+    "ErisPulse-Storage-MySQL@0.1.4|2.13.0.dev4": {
+      "status": "pass",
+      "summary": "smoke 3/3; no-test-suite",
+      "seconds": 2.3,
+      "tested_at": "2027-01-01T11:38:00Z"
+    },
     "ErisPulse-Storage-Postgres@0.1.2|2.12.3": {
       "status": "pass",
       "summary": "smoke 3/3; no-test-suite",
@@ -1739,6 +1830,12 @@
         "tested_at": "2026-12-28T12:43:16Z"
       }
     },
+    "ErisPulse-Storage-Postgres@0.1.4|2.13.0.dev4": {
+      "status": "pass",
+      "summary": "smoke 3/3; no-test-suite",
+      "seconds": 2.2,
+      "tested_at": "2027-01-01T11:38:02Z"
+    },
     "ErisPulse-TelegramAdapter@4.3.8|2.12.3": {
       "status": "pass",
       "summary": "smoke 2/2; pytest 34 passed in 0.15s",
@@ -1810,6 +1907,12 @@
         "kit_version": "0.1.0",
         "tested_at": "2026-12-28T12:43:33Z"
       }
+    },
+    "ErisPulse-TelegramAdapter@4.3.9|2.13.0.dev4": {
+      "status": "pass",
+      "summary": "smoke 2/2; pytest 34 passed in 0.17s",
+      "seconds": 3.6,
+      "tested_at": "2027-01-01T11:38:09Z"
     },
     "ErisPulse-TelegramAdapter@4.3.9|2.7.1": {
       "status": "pass",
@@ -1894,6 +1997,12 @@
         "kit_version": "0.1.0",
         "tested_at": "2026-12-28T12:43:34Z"
       }
+    },
+    "ErisPulse-TerminalAdapter@1.2.6|2.13.0.dev4": {
+      "status": "pass",
+      "summary": "smoke 3/3; pytest 21 passed in 0.21s",
+      "seconds": 3.3,
+      "tested_at": "2027-01-01T11:38:15Z"
     },
     "ErisPulse-TerminalAdapter@1.2.6|2.7.1": {
       "status": "pass",
@@ -1997,6 +2106,12 @@
         "tested_at": "2026-12-28T12:43:41Z"
       }
     },
+    "ErisPulse-WeComAdapter@0.1.8|2.13.0.dev4": {
+      "status": "pass",
+      "summary": "smoke 4/4; pytest 26 passed in 0.36s",
+      "seconds": 3.7,
+      "tested_at": "2027-01-01T11:38:15Z"
+    },
     "ErisPulse-WeComAdapter@0.1.8|2.7.1": {
       "status": "pass",
       "summary": "smoke 4/4; pytest 26 passed in 1.49s",
@@ -2099,6 +2214,12 @@
         "tested_at": "2026-12-28T12:43:42Z"
       }
     },
+    "ErisPulse-WebhookAdapter@4.3.5|2.13.0.dev4": {
+      "status": "pass",
+      "summary": "smoke 2/2; pytest 13 passed in 0.47s",
+      "seconds": 4.0,
+      "tested_at": "2027-01-01T11:38:14Z"
+    },
     "ErisPulse-WebhookAdapter@4.3.5|2.7.1": {
       "status": "pass",
       "summary": "smoke 2/2; pytest 13 passed in 1.97s",
@@ -2200,6 +2321,12 @@
         "kit_version": "0.1.0",
         "tested_at": "2026-12-28T12:43:48Z"
       }
+    },
+    "ErisPulse-WechatMpAdapter@4.3.7|2.13.0.dev4": {
+      "status": "pass",
+      "summary": "smoke 2/2; pytest 28 passed in 0.40s",
+      "seconds": 3.4,
+      "tested_at": "2027-01-01T11:38:22Z"
     },
     "ErisPulse-WechatMpAdapter@4.3.7|2.7.1": {
       "status": "pass",
@@ -2381,6 +2508,12 @@
         "tested_at": "2026-12-28T12:43:52Z"
       }
     },
+    "ErisPulse-YunhuAdapter@4.7.1|2.13.0.dev4": {
+      "status": "pass",
+      "summary": "smoke 3/3; pytest 40 passed in 4.44s",
+      "seconds": 7.1,
+      "tested_at": "2027-01-01T11:38:31Z"
+    },
     "ErisPulse-YunhuAdapter@4.7.1|2.7.1": {
       "status": "pass",
       "summary": "smoke 3/3; pytest 40 passed in 4.50s",
@@ -2507,6 +2640,12 @@
         "tested_at": "2026-12-28T12:44:01Z"
       }
     },
+    "ErisPulse-YunhuUserAdapter@4.7.0|2.13.0.dev4": {
+      "status": "pass",
+      "summary": "smoke 3/3; pytest 41 passed in 0.31s",
+      "seconds": 2.8,
+      "tested_at": "2027-01-01T11:38:28Z"
+    },
     "ErisPulse-YunhuUserAdapter@4.7.0|2.7.1": {
       "status": "pass",
       "summary": "smoke 3/3; pytest 41 passed in 0.30s",
@@ -2523,185 +2662,185 @@
   "spans": {
     "ErisPulse-BilibiliAdapter": {
       "min_tested": "2.11.2",
-      "max_tested": "2.13.0.dev3",
+      "max_tested": "2.13.0.dev4",
       "contiguous_from": "2.11.2",
-      "contiguous_to": "2.13.0.dev3",
+      "contiguous_to": "2.13.0.dev4",
       "declared_min": "2.11.1",
       "declaration_mismatch": false
     },
     "ErisPulse-DiscordAdapter": {
       "min_tested": "2.7.1",
-      "max_tested": "2.13.0.dev3",
+      "max_tested": "2.13.0.dev4",
       "contiguous_from": "2.12.3",
-      "contiguous_to": "2.13.0.dev3",
+      "contiguous_to": "2.13.0.dev4",
       "declared_min": "2.12.1",
       "declaration_mismatch": true
     },
     "ErisPulse-EmailAdapter": {
       "min_tested": "2.7.1",
-      "max_tested": "2.13.0.dev3",
+      "max_tested": "2.13.0.dev4",
       "contiguous_from": "2.7.1",
-      "contiguous_to": "2.13.0.dev3",
+      "contiguous_to": "2.13.0.dev4",
       "declared_min": "2.7.1",
       "declaration_mismatch": false
     },
     "ErisPulse-Ideaura": {
       "min_tested": "2.7.1",
-      "max_tested": "2.13.0.dev3",
+      "max_tested": "2.13.0.dev4",
       "contiguous_from": "2.7.1",
-      "contiguous_to": "2.13.0.dev3",
+      "contiguous_to": "2.13.0.dev4",
       "declared_min": "2.7.1",
       "declaration_mismatch": false
     },
     "ErisPulse-KookAdapter": {
       "min_tested": "2.7.1",
-      "max_tested": "2.13.0.dev3",
+      "max_tested": "2.13.0.dev4",
       "contiguous_from": "2.7.1",
-      "contiguous_to": "2.13.0.dev3",
+      "contiguous_to": "2.13.0.dev4",
       "declared_min": "2.7.1",
       "declaration_mismatch": false
     },
     "ErisPulse-MatrixAdapter": {
       "min_tested": "2.7.1",
-      "max_tested": "2.13.0.dev3",
+      "max_tested": "2.13.0.dev4",
       "contiguous_from": "2.7.1",
-      "contiguous_to": "2.13.0.dev3",
+      "contiguous_to": "2.13.0.dev4",
       "declared_min": "2.7.1",
       "declaration_mismatch": false
     },
     "ErisPulse-MinecraftAdapter": {
       "min_tested": "2.7.1",
-      "max_tested": "2.13.0.dev3",
+      "max_tested": "2.13.0.dev4",
       "contiguous_from": "2.11.2",
-      "contiguous_to": "2.13.0.dev3",
+      "contiguous_to": "2.13.0.dev4",
       "declared_min": "2.11.1",
       "declaration_mismatch": true
     },
     "ErisPulse-OcAdapter": {
       "min_tested": "2.7.1",
-      "max_tested": "2.13.0.dev3",
+      "max_tested": "2.13.0.dev4",
       "contiguous_from": "2.8.4",
-      "contiguous_to": "2.13.0.dev3",
+      "contiguous_to": "2.13.0.dev4",
       "declared_min": "2.7.0",
       "declaration_mismatch": false
     },
     "ErisPulse-OneBot11Adapter": {
       "min_tested": "2.7.1",
-      "max_tested": "2.13.0.dev3",
+      "max_tested": "2.13.0.dev4",
       "contiguous_from": "2.7.1",
-      "contiguous_to": "2.13.0.dev3",
+      "contiguous_to": "2.13.0.dev4",
       "declared_min": "2.7.1",
       "declaration_mismatch": false
     },
     "ErisPulse-OneBot12Adapter": {
       "min_tested": "2.12.5",
-      "max_tested": "2.13.0.dev3",
+      "max_tested": "2.13.0.dev4",
       "contiguous_from": "2.12.5",
-      "contiguous_to": "2.13.0.dev3",
+      "contiguous_to": "2.13.0.dev4",
       "declared_min": "2.12.3",
       "declaration_mismatch": false
     },
     "ErisPulse-OopzAdapter": {
       "min_tested": "2.7.1",
-      "max_tested": "2.13.0.dev3",
+      "max_tested": "2.13.0.dev4",
       "contiguous_from": "2.7.1",
-      "contiguous_to": "2.13.0.dev3",
+      "contiguous_to": "2.13.0.dev4",
       "declared_min": "2.7.1",
       "declaration_mismatch": false
     },
     "ErisPulse-QQBotAdapter": {
       "min_tested": "2.7.1",
-      "max_tested": "2.13.0.dev3",
+      "max_tested": "2.13.0.dev4",
       "contiguous_from": "2.7.1",
-      "contiguous_to": "2.13.0.dev3",
+      "contiguous_to": "2.13.0.dev4",
       "declared_min": "2.7.1",
       "declaration_mismatch": false
     },
     "ErisPulse-SandboxAdapter": {
       "min_tested": "2.7.1",
-      "max_tested": "2.13.0.dev3",
+      "max_tested": "2.13.0.dev4",
       "contiguous_from": "2.7.1",
-      "contiguous_to": "2.13.0.dev3",
+      "contiguous_to": "2.13.0.dev4",
       "declared_min": "2.7.1",
       "declaration_mismatch": false
     },
     "ErisPulse-SnowLumaAdapter": {
       "min_tested": "2.7.1",
-      "max_tested": "2.13.0.dev3",
+      "max_tested": "2.13.0.dev4",
       "contiguous_from": "2.7.1",
-      "contiguous_to": "2.13.0.dev3",
+      "contiguous_to": "2.13.0.dev4",
       "declared_min": "2.7.0",
       "declaration_mismatch": false
     },
     "ErisPulse-Storage-MySQL": {
       "min_tested": "2.12.3",
-      "max_tested": "2.13.0.dev3",
+      "max_tested": "2.13.0.dev4",
       "contiguous_from": "2.13.0.dev0",
-      "contiguous_to": "2.13.0.dev3",
+      "contiguous_to": "2.13.0.dev4",
       "declared_min": "2.13.0.dev0",
       "declaration_mismatch": false
     },
     "ErisPulse-Storage-Postgres": {
       "min_tested": "2.12.3",
-      "max_tested": "2.13.0.dev3",
+      "max_tested": "2.13.0.dev4",
       "contiguous_from": "2.13.0.dev0",
-      "contiguous_to": "2.13.0.dev3",
+      "contiguous_to": "2.13.0.dev4",
       "declared_min": "2.13.0.dev0",
       "declaration_mismatch": false
     },
     "ErisPulse-TelegramAdapter": {
       "min_tested": "2.7.1",
-      "max_tested": "2.13.0.dev3",
+      "max_tested": "2.13.0.dev4",
       "contiguous_from": "2.7.1",
-      "contiguous_to": "2.13.0.dev3",
+      "contiguous_to": "2.13.0.dev4",
       "declared_min": "2.7.1",
       "declaration_mismatch": false
     },
     "ErisPulse-TerminalAdapter": {
       "min_tested": "2.7.1",
-      "max_tested": "2.13.0.dev3",
+      "max_tested": "2.13.0.dev4",
       "contiguous_from": "2.7.1",
-      "contiguous_to": "2.13.0.dev3",
+      "contiguous_to": "2.13.0.dev4",
       "declared_min": "2.7.1",
       "declaration_mismatch": false
     },
     "ErisPulse-WeComAdapter": {
       "min_tested": "2.7.1",
-      "max_tested": "2.13.0.dev3",
+      "max_tested": "2.13.0.dev4",
       "contiguous_from": "2.7.1",
-      "contiguous_to": "2.13.0.dev3",
+      "contiguous_to": "2.13.0.dev4",
       "declared_min": "2.7.1",
       "declaration_mismatch": false
     },
     "ErisPulse-WebhookAdapter": {
       "min_tested": "2.7.1",
-      "max_tested": "2.13.0.dev3",
+      "max_tested": "2.13.0.dev4",
       "contiguous_from": "2.7.1",
-      "contiguous_to": "2.13.0.dev3",
+      "contiguous_to": "2.13.0.dev4",
       "declared_min": "2.7.1",
       "declaration_mismatch": false
     },
     "ErisPulse-WechatMpAdapter": {
       "min_tested": "2.7.1",
-      "max_tested": "2.13.0.dev3",
+      "max_tested": "2.13.0.dev4",
       "contiguous_from": "2.7.1",
-      "contiguous_to": "2.13.0.dev3",
+      "contiguous_to": "2.13.0.dev4",
       "declared_min": "2.7.1",
       "declaration_mismatch": false
     },
     "ErisPulse-YunhuAdapter": {
       "min_tested": "2.7.1",
-      "max_tested": "2.13.0.dev3",
+      "max_tested": "2.13.0.dev4",
       "contiguous_from": "2.7.1",
-      "contiguous_to": "2.13.0.dev3",
+      "contiguous_to": "2.13.0.dev4",
       "declared_min": "2.7.1",
       "declaration_mismatch": false
     },
     "ErisPulse-YunhuUserAdapter": {
       "min_tested": "2.7.1",
-      "max_tested": "2.13.0.dev3",
+      "max_tested": "2.13.0.dev4",
       "contiguous_from": "2.7.1",
-      "contiguous_to": "2.13.0.dev3",
+      "contiguous_to": "2.13.0.dev4",
       "declared_min": "2.7.1",
       "declaration_mismatch": false
     }
