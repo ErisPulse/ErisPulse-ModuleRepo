@@ -1,5 +1,5 @@
 {
-    "last_updated": "2027-01-02T12:05:55Z",
+    "last_updated": "2027-01-02T12:06:40Z",
     "categories": {
         "1": "tool",
         "2": "fun",
@@ -803,7 +803,7 @@
             "description": "ErisPulse 的云湖统一黑名单客户端模块。它连接 云湖反非法活动联盟统一黑名单 的 WebSocket 接口，实时同步黑名单新增、移除与自动清理事件，并在本地维护一份可查询、 可持久化的黑名单缓存。",
             "repository": "https://github.com/Teddyxiongtdx/ErisPulse-UniBlacklist",
             "official": false,
-            "verified": false,
+            "verified": true,
             "category": 1,
             "tags": [
                 "云湖",
