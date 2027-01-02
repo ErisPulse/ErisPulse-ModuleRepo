@@ -1,5 +1,5 @@
 {
-    "last_updated": "2027-01-02T08:52:37Z",
+    "last_updated": "2027-01-02T12:05:55Z",
     "categories": {
         "1": "tool",
         "2": "fun",
@@ -795,6 +795,30 @@
                 "跨平台"
             ],
             "submitted_at": "2026-05-04T14:14:42Z"
+        },
+        "UnifiedBlacklist": {
+            "package": "ErisPulse-UnifiedBlacklist",
+            "version": "1.1.0",
+            "author": "Teddyxiongtdx",
+            "description": "ErisPulse 的云湖统一黑名单客户端模块。它连接 云湖反非法活动联盟统一黑名单 的 WebSocket 接口，实时同步黑名单新增、移除与自动清理事件，并在本地维护一份可查询、 可持久化的黑名单缓存。",
+            "repository": "https://github.com/Teddyxiongtdx/ErisPulse-UniBlacklist",
+            "official": false,
+            "verified": false,
+            "category": 1,
+            "tags": [
+                "云湖",
+                "统一黑名单",
+                "反非法",
+                "ws"
+            ],
+            "i18n": [
+                "zh"
+            ],
+            "submitted_by": "Teddyxiongtdx",
+            "submitted_by_uid": "wb:u_9c1e64548463",
+            "oauth_provider": "workbench",
+            "submitted_at": "2027-01-02T12:05:55Z",
+            "logo": "https://github.com/Teddyxiongtdx.png?size=128"
         },
         "Weather": {
             "package": "ErisPulse-Weather",
